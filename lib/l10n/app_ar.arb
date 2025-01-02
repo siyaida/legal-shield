@@ -167,5 +167,10 @@
   "determineArea": "اختر المنطقة",
   "cross": "Cross",
   "licensedCompanies": "الشركات المرخصة",
-  "more":"المزيد"
+  "more":"المزيد",
+  "requestLegalProtection": "اطلب الحماية القانونية",
+  "lawsAndRegulations": "القوانين والأنظمة",
+  "doYouHaveALegalQuestion": "هل لديك سؤال قانوني ؟ اسألني."
+
+
 }

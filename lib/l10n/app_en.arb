@@ -167,5 +167,10 @@
   "determineArea": "Determine Area",
   "cross": "Cross",
   "licensedCompanies": "Licensed Companies",
-  "more":"More"
+  "more":"More",
+  "requestLegalProtection": "Request legal protection",
+  "lawsAndRegulations": "Laws and regulations",
+  "doYouHaveALegalQuestion": "Do you have a legal question? Ask me."
+
+
 }

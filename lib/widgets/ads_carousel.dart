@@ -81,7 +81,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 _onTap(context, type: ad.type!, id: ad.destinationId!);
               },
               width: double.infinity,
-              margin: const EdgeInsets.symmetric(horizontal: 3),
+              margin: const EdgeInsets.symmetric(horizontal: 10),
               radius: MyTheme.radiusSecondary,
             );
           },

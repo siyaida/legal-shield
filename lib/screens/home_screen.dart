@@ -4,12 +4,14 @@ import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
+import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_network_image.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../widgets/ads_carousel.dart';
+import '../widgets/ai_home_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +24,39 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return KaabaScaffold(
+      alignment: const Alignment(0, 0.6),
+      bottomNavigationBar: BottomAppBar(
+        height: 133,
+        child: Column(
+          spacing: 10,
+          children: [
+            Row(
+              spacing: 10,
+              children: [
+                Expanded(
+                  child: BaseIconButton(
+                    foregroundColor: context.colorPalette.white,
+                    backgroundColor: context.colorPalette.primary,
+                    onPressed: () {},
+                    text: context.appLocalization.requestLegalProtection,
+                    icon: MyIcons.shieldCheck,
+                  ),
+                ),
+                Expanded(
+                  child: BaseIconButton(
+                    onPressed: () {},
+                    foregroundColor: context.colorPalette.secondary,
+                    backgroundColor: context.colorPalette.grey8E8,
+                    text: context.appLocalization.lawsAndRegulations,
+                    icon: MyIcons.shieldMixed,
+                  ),
+                ),
+              ],
+            ),
+            const AiHomeButton(),
+          ],
+        ),
+      ),
       appBar: AppBar(
         leadingWidth: 200,
         leading: Padding(
@@ -91,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
               itemCount: 4,
               separatorBuilder: (context, index) => const SizedBox(width: 10),
               scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
               itemBuilder: (context, index) {
                 return Container(
                   width: 170,

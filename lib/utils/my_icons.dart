@@ -4,4 +4,8 @@ class MyIcons {
   static const String logo = '${_path}logo.svg';
   static const String verify = '${_path}verify.svg';
   static const String notifications = '${_path}notification.svg';
+  static const String messagesMixed = '${_path}messages_mixed.svg';
+  static const String sendMixed = '${_path}send_mixed.svg';
+  static const String shieldCheck = '${_path}shield-check.svg';
+  static const String shieldMixed = '${_path}shield_mixed.svg';
 }

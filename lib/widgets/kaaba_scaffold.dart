@@ -7,6 +7,8 @@ class KaabaScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final Widget? bottomNavigationBar;
   final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final AlignmentGeometry alignment;
 
   const KaabaScaffold({
     super.key,
@@ -14,6 +16,8 @@ class KaabaScaffold extends StatelessWidget {
     this.appBar,
     this.bottomNavigationBar,
     this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    this.alignment = Alignment.bottomCenter,
   });
 
   @override
@@ -21,14 +25,15 @@ class KaabaScaffold extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: context.colorScheme.surface,
-        image: const DecorationImage(
-          image: AssetImage(MyImages.kaabaBackground),
-          alignment: Alignment.bottomCenter,
+        image: DecorationImage(
+          image: const AssetImage(MyImages.kaabaBackground),
+          alignment: alignment,
         ),
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: appBar,
+        floatingActionButtonLocation: floatingActionButtonLocation,
         floatingActionButton: floatingActionButton,
         bottomNavigationBar: bottomNavigationBar,
         body: body,

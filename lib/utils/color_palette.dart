@@ -18,9 +18,13 @@ class ColorPalette {
   Color get primary => const Color(0xFFBC923F);
   Color get secondary => const Color(0xFF303030);
 
+  //black
+  Color get blackC0C => const Color(0xFF0C0C0C);
+
   //grey
   Color get greyECE => const Color(0xFFECECEC);
   Color get grey9D9 => const Color(0xFFD9D9D9);
   Color get grey7E7 => const Color(0xFFE7E7E7);
   Color get greyE6E => const Color(0xFF6E6E6E);
+  Color get grey8E8 => const Color(0xFFE8E8E8);
 }
