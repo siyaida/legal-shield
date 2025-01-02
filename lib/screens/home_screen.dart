@@ -4,7 +4,10 @@ import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
+import 'package:legal_shield/widgets/custom_network_image.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
+import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../widgets/ads_carousel.dart';
 
@@ -18,7 +21,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return KaabaScaffold(
       appBar: AppBar(
         leadingWidth: 200,
         leading: Padding(
@@ -46,6 +49,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
+        actions: const [
+          NotificationsButton(),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: kScreenMargin),
@@ -77,6 +83,63 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
+          SizedBox(
+            height: 150,
+            child: ListView.separated(
+              itemCount: 4,
+              separatorBuilder: (context, index) => const SizedBox(width: 10),
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) {
+                return Container(
+                  width: 170,
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    color: context.colorPalette.grey7E7,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomNetworkImage(
+                        kFakeImage,
+                        height: 81,
+                        margin: EdgeInsets.only(bottom: 10),
+                      ),
+                      Text(
+                        "شركة نسك السعودية",
+                        style: TextStyle(
+                          color: context.colorPalette.secondary,
+                        ),
+                      ),
+                      Text(
+                        "مكة، السعودية",
+                        style: TextStyle(
+                          color: context.colorPalette.greyE6E,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: kScreenMargin, vertical: kScreenMargin),
+            child: ListBody(
+              children: [
+                Text(
+                  "نصيحة قانونية",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: context.colorPalette.primary,
+                  ),
+                ),
+                Text(
+                  "حافظ على جواز سفرك من الضياع او الفقدان وفي حال فقدانه، توجه إلى الجهات المختصة وقدم بلاغاً رسمياً عنه في اسرع وقت",
+                ),
+              ],
             ),
           ),
         ],
