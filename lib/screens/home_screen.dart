@@ -1,9 +1,11 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
+import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_network_image.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
@@ -24,6 +26,20 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return KaabaScaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () async {
+          final auth = await FirebaseAuth.instance.createUserWithEmailAndPassword(
+            email: "test@gmail.com",
+            password: "123456",
+          );
+          context.userProvider.register(
+            context,
+            auth,
+            provider: "PHONE",
+            guestRoute: null,
+          );
+        },
+      ),
       alignment: const Alignment(0, 0.6),
       bottomNavigationBar: BottomAppBar(
         height: 133,

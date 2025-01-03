@@ -1,0 +1,147 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:legal_shield/providers/user_provider.dart';
+import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/providers_extension.dart';
+import 'package:legal_shield/utils/shared_pref.dart';
+
+import '../helper/my_factory.dart';
+import '../models/message/message_model.dart';
+import '../network/my_fields.dart';
+import '../widgets/chat_bubble.dart';
+import '../widgets/chat_editor.dart';
+import '../widgets/custom_firestore_query_builder.dart';
+
+class MessagesScreen extends StatefulWidget {
+  const MessagesScreen({super.key});
+
+  @override
+  State<MessagesScreen> createState() => _MessagesScreenState();
+}
+
+class _MessagesScreenState extends State<MessagesScreen> {
+  late ScrollController _scrollController;
+  late TextEditingController _controller;
+  bool _isSendButtonActive = true;
+
+  UserProvider get _userProvider => context.userProvider;
+  CollectionReference<MessageModel> get _messagesRef => _userProvider.messagesCollectionRef;
+
+  void _sendMessage() {
+    var messageJson = MessageModel(
+      id: MyFactory.generateId,
+      prompt: _controller.text,
+      senderId: _userProvider.userUid,
+    ).toJson();
+    messageJson[MyFields.createdAt] = FieldValue.serverTimestamp();
+    _messagesRef.doc(messageJson['id']).set(MessageModel.fromJson(messageJson));
+    setState(() {
+      _controller.clear();
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _controller = TextEditingController();
+    _controller.addListener(() {
+      final text = _controller.text;
+      if (text.isEmpty) {
+        setState(() {
+          _isSendButtonActive = false;
+        });
+      }
+      if (text.isNotEmpty && !_isSendButtonActive) {
+        setState(() {
+          _isSendButtonActive = true;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomFirestoreQueryBuilder(
+      query: context.userProvider.messagesCollectionRef,
+      withBackgroundColor: true,
+      onComplete: (context, snapshot) {
+        return GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          child: Scaffold(
+            appBar: AppBar(),
+            body: Column(
+              children: [
+                Expanded(
+                  child: snapshot.docs.isEmpty
+                      ? const Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.message),
+                            Padding(
+                              padding: EdgeInsets.only(top: 10, bottom: 5),
+                              child: Text("Send your first message"),
+                            ),
+                            Text("Once he approved you will start connecting"),
+                          ],
+                        )
+                      : ListView.separated(
+                          controller: _scrollController,
+                          itemCount: snapshot.docs.length,
+                          reverse: true,
+                          separatorBuilder: (context, index) => const SizedBox(height: 10),
+                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                          itemBuilder: (context, index) {
+                            if (snapshot.hasMore && index + 1 == snapshot.docs.length) {
+                              snapshot.fetchMore();
+                            }
+
+                            if (index == snapshot.docs.length) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 40),
+                                child: context.loaders.circular(),
+                              );
+                            }
+
+                            final message = snapshot.docs[index].data();
+                            final isMe = MySharedPreferences.user?.id == message.senderId;
+
+                            return ChatBubble(
+                              message.prompt!,
+                              isMe: isMe,
+                            );
+                          },
+                        ),
+                ),
+                ChatEditor(
+                  controller: _controller,
+                  onPressed: _controller.text.isNotEmpty
+                      ? () async {
+                          _sendMessage();
+                          if (_scrollController.hasClients) {
+                            _scrollController.animateTo(
+                              _scrollController.position.minScrollExtent,
+                              duration: const Duration(milliseconds: 350),
+                              curve: Curves.easeIn,
+                            );
+                          }
+                        }
+                      : null,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
