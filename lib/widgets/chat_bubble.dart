@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/my_theme.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class ChatBubble extends StatelessWidget {
-  final String msg;
+  final String? msg;
   final bool isMe;
 
   const ChatBubble(
@@ -14,27 +15,39 @@ class ChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: isMe ? TextDirection.rtl : TextDirection.ltr,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-        margin: const EdgeInsetsDirectional.only(top: 5),
-        decoration: BoxDecoration(
-          color: context.colorScheme.primary,
-          borderRadius: const BorderRadiusDirectional.only(
-            topStart: Radius.zero,
-            topEnd: Radius.circular(MyTheme.radiusSecondary),
-            bottomStart: Radius.circular(MyTheme.radiusSecondary),
-            bottomEnd: Radius.circular(MyTheme.radiusSecondary),
-          ),
-        ),
-        child: Text(
-          msg,
-          style: TextStyle(
-            color: context.colorScheme.onPrimary,
-          ),
-          textDirection: context.isLTR ? TextDirection.ltr : TextDirection.rtl,
-        ),
+    const radius = Radius.circular(MyTheme.radiusSecondary);
+    return Align(
+      alignment: isMe ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
+      child: Builder(
+        builder: (context) {
+          if (msg == null) {
+            return LoadingAnimationWidget.staggeredDotsWave(
+              color: context.colorPalette.primary,
+              size: 50,
+            );
+          }
+          return Container(
+            constraints: BoxConstraints(maxWidth: context.mediaQuery.width / 1.2),
+            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+            margin: const EdgeInsetsDirectional.only(top: 5),
+            decoration: BoxDecoration(
+              color: isMe ? context.colorPalette.primary : context.colorPalette.greyADA,
+              borderRadius: BorderRadiusDirectional.only(
+                topStart: isMe ? Radius.zero : radius,
+                topEnd: isMe ? radius : Radius.zero,
+                bottomStart: radius,
+                bottomEnd: radius,
+              ),
+            ),
+            child: Text(
+              msg!,
+              style: TextStyle(
+                color: isMe ? context.colorScheme.onPrimary : context.colorPalette.black030,
+              ),
+              textDirection: context.isLTR ? TextDirection.ltr : TextDirection.rtl,
+            ),
+          );
+        },
       ),
     );
   }

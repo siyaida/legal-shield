@@ -8,11 +8,10 @@ part 'message_model.g.dart';
 @unfreezed
 class MessageModel with _$MessageModel {
   factory MessageModel({
-    @TimestampSerializer() DateTime? createdAt,
+    @TimestampSerializer() DateTime? createTime,
     String? id,
     String? prompt,
     String? response,
-    String? senderId,
   }) = _MessageModel;
 
   factory MessageModel.fromJson(Map<String, dynamic> json) => _$MessageModelFromJson(json);

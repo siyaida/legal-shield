@@ -20,6 +20,7 @@ class ColorPalette {
 
   //black
   Color get blackC0C => const Color(0xFF0C0C0C);
+  Color get black030 => const Color(0xFF303030);
 
   //grey
   Color get greyECE => const Color(0xFFECECEC);
@@ -27,4 +28,5 @@ class ColorPalette {
   Color get grey7E7 => const Color(0xFFE7E7E7);
   Color get greyE6E => const Color(0xFF6E6E6E);
   Color get grey8E8 => const Color(0xFFE8E8E8);
+  Color get greyADA => const Color(0xFFDADADA);
 }

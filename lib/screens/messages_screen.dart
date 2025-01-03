@@ -1,13 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/providers/user_provider.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
-import 'package:legal_shield/utils/shared_pref.dart';
 
 import '../helper/my_factory.dart';
 import '../models/message/message_model.dart';
-import '../network/my_fields.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/chat_editor.dart';
 import '../widgets/custom_firestore_query_builder.dart';
@@ -31,9 +30,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
     var messageJson = MessageModel(
       id: MyFactory.generateId,
       prompt: _controller.text,
-      senderId: _userProvider.userUid,
+      createTime: DateTime.now(),
     ).toJson();
-    messageJson[MyFields.createdAt] = FieldValue.serverTimestamp();
     _messagesRef.doc(messageJson['id']).set(MessageModel.fromJson(messageJson));
     setState(() {
       _controller.clear();
@@ -70,7 +68,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
   @override
   Widget build(BuildContext context) {
     return CustomFirestoreQueryBuilder(
-      query: context.userProvider.messagesCollectionRef,
+      query: _messagesRef.orderBy(MyFields.createTime, descending: true),
       withBackgroundColor: true,
       onComplete: (context, snapshot) {
         return GestureDetector(
@@ -113,11 +111,18 @@ class _MessagesScreenState extends State<MessagesScreen> {
                             }
 
                             final message = snapshot.docs[index].data();
-                            final isMe = MySharedPreferences.user?.id == message.senderId;
 
-                            return ChatBubble(
-                              message.prompt!,
-                              isMe: isMe,
+                            return Column(
+                              children: [
+                                ChatBubble(
+                                  message.prompt,
+                                  isMe: true,
+                                ),
+                                ChatBubble(
+                                  message.response,
+                                  isMe: false,
+                                )
+                              ],
                             );
                           },
                         ),
