@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "811448568596",
+    "project_id": "legalshieldksa",
+    "storage_bucket": "legalshieldksa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811448568596:android:183cfc851f67e2c35a1001",
+        "android_client_info": {
+          "package_name": "com.legalshield.wecan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCN6IDyyq4K3GuCPzN6Hvwj2tY-N9F8vk4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
