@@ -66,6 +66,7 @@ class _AppNavBarState extends State<AppNavBar> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         indicatorColor: Colors.transparent,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         onDestinationSelected: (index) {
           if (index == 0) {
             _changeIndex(index);
@@ -80,13 +81,13 @@ class _AppNavBarState extends State<AppNavBar> {
         },
         destinations: <Widget>[
           NavigationDestination(
-            selectedIcon: const CustomSvg(MyIcons.shieldMixed),
-            icon: const CustomSvg(MyIcons.shieldMixed),
+            selectedIcon: const CustomSvg(MyIcons.homeFilled),
+            icon: const CustomSvg(MyIcons.home),
             label: "",
           ),
           NavigationDestination(
-            selectedIcon: const CustomSvg(MyIcons.shieldMixed),
-            icon: const CustomSvg(MyIcons.shieldMixed),
+            selectedIcon: const CustomSvg(MyIcons.chatFilled),
+            icon: const CustomSvg(MyIcons.chat),
             label: "",
           ),
           NavigationDestination(

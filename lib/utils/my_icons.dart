@@ -8,4 +8,8 @@ class MyIcons {
   static const String sendMixed = '${_path}send_mixed.svg';
   static const String shieldCheck = '${_path}shield-check.svg';
   static const String shieldMixed = '${_path}shield_mixed.svg';
+  static const String homeFilled = '${_path}home_filled.svg';
+  static const String home = '${_path}home.svg';
+  static const String chat = '${_path}chat.svg';
+  static const String chatFilled = '${_path}chat_filled.svg';
 }
