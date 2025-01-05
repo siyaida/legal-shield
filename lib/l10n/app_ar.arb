@@ -28,7 +28,7 @@
   "passwordTooShort": "يجب ان تتكون من ٦ رموز على الاقل",
   "passwordNotMatch": "كلمة المرور غير متطابقة",
   "helloDear":"هلا وغلا",
-  "whatAreYouLooking":"على شو بتدور ؟",
+  "whatAreYouLooking":"ابحث عن اسم شركة",
   "officialSponsors":"الرعاة الرسميين",
   "whatDoWehave":"شو في عندنا ؟",
   "nashmi":"بالنشمي/ ـة",
@@ -43,7 +43,7 @@
   "alreadyHaveAccount":"احنا نعرفك من قبل ؟",
   "login":"ياهلا تفضل",
   "register":"والنّعم ، يا هلا",
-  "back":"ارجع ورا",
+  "back":"رجوع",
   "receivedCodeOnYourPhone":"وصلك كود على تلفونك اعطينياه ولا تهون",
   "codeHintText":"اكتب الكود هان",
   "didntReceiveCode":"له له ما وصلك الكود ؟ ولا يهمك ارجع ابعثه مره ثانية",
@@ -171,6 +171,7 @@
   "requestLegalProtection": "اطلب الحماية القانونية",
   "lawsAndRegulations": "القوانين والأنظمة",
   "doYouHaveALegalQuestion": "هل لديك سؤال قانوني ؟ اسألني.",
-  "salam": "السلام عليكم"
+  "salam": "السلام عليكم",
+  "mapLocation": "العنوان على الخريطة"
 
 }

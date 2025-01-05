@@ -4,15 +4,17 @@ import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/providers_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
+import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
-import 'package:legal_shield/widgets/custom_network_image.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
+import 'package:legal_shield/widgets/provider_card.dart';
 import 'package:legal_shield/widgets/user_selector.dart';
 
 import '../network/api_service.dart';
@@ -133,13 +135,16 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                 AdsCarousel(
                   ads: ads,
                 ),
-                ListTile(
+                BaseHeader(
                   leading: const CustomSvg(MyIcons.verify),
+                  contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                   title: Text(context.appLocalization.licensedCompanies),
-                  contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10),
-                  horizontalTitleGap: 5,
                   trailing: TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.navigate((context) {
+                        return const ProvidersScreen();
+                      });
+                    },
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -161,38 +166,8 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                     padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
                     itemBuilder: (context, index) {
                       final element = providers[index];
-                      return Container(
-                        width: 170,
-                        padding: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                          color: context.colorPalette.grey7E7,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CustomNetworkImage(
-                              element.thumbnail,
-                              height: 81,
-                              margin: EdgeInsets.only(bottom: 10),
-                            ),
-                            Text(
-                              context.translate(
-                                textEN: element.nameEn,
-                                textAR: element.nameAr,
-                              ),
-                              style: TextStyle(
-                                color: context.colorPalette.secondary,
-                              ),
-                            ),
-                            Text(
-                              context.translate(textEN: element.descriptionEn, textAR: element.descriptionAr),
-                              style: TextStyle(
-                                color: context.colorPalette.greyE6E,
-                              ),
-                            ),
-                          ],
-                        ),
+                      return ProviderCard(
+                        element: element,
                       );
                     },
                   ),

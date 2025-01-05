@@ -12,4 +12,7 @@ class MyIcons {
   static const String home = '${_path}home.svg';
   static const String chat = '${_path}chat.svg';
   static const String chatFilled = '${_path}chat_filled.svg';
+  static const String filter = '${_path}filter.svg';
+  static const String search = '${_path}search.svg';
+  static const String marker = '${_path}location_pin.svg';
 }

@@ -1,0 +1,173 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/widgets/base_header.dart';
+import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+
+import '../alerts/errors/app_error_widget.dart';
+import '../controllers/map_controller.dart';
+import '../helper/launcher_service.dart';
+import '../models/provider/provider_model.dart';
+import '../network/api_service.dart';
+import '../utils/dimensions.dart';
+import '../utils/my_theme.dart';
+import '../widgets/custom_future_builder.dart';
+import '../widgets/custom_network_image.dart';
+import '../widgets/location_widget.dart';
+import '../widgets/map_bubble.dart';
+
+class ProviderDetailsScreen extends StatefulWidget {
+  final ProviderModel? provider;
+  final String? id;
+
+  const ProviderDetailsScreen({
+    super.key,
+    this.provider,
+    this.id,
+  });
+
+  @override
+  State<ProviderDetailsScreen> createState() => _ProviderDetailsScreenState();
+}
+
+class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
+  late Future<List<dynamic>> _futures;
+
+  void _initialize() {
+    _futures = ApiService.build(
+      callBack: () async {
+        late Future<ProviderModel> providerFuture;
+        if (widget.provider != null) {
+          providerFuture = Future.value(widget.provider);
+        } else {
+          providerFuture = FirebaseFirestore.instance.providers.doc(widget.id).get().then((value) => value.data()!);
+        }
+        return Future.wait([providerFuture]);
+      },
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomFutureBuilder(
+      future: _futures,
+      withBackgroundColor: true,
+      onComplete: (context, snapshot) {
+        final provider = snapshot.data![0] as ProviderModel;
+        return KaabaScaffold(
+          body: CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                forceMaterialTransparency: true,
+                expandedHeight: 220,
+                pinned: true,
+                stretch: true,
+                flexibleSpace: FlexibleSpaceBar(
+                  centerTitle: true,
+                  background: Padding(
+                    padding: const EdgeInsets.only(bottom: kScreenMargin),
+                    child: StatefulBuilder(
+                      builder: (context, setState) {
+                        final images = provider.images == null || provider.images!.isEmpty ? [provider.thumbnail!] : provider.images!;
+                        return Align(
+                          alignment: Alignment.topCenter,
+                          child: CarouselSlider.builder(
+                            itemCount: images.length,
+                            options: CarouselOptions(
+                              enableInfiniteScroll: images.length > 1,
+                              height: double.infinity,
+                              viewportFraction: 1,
+                            ),
+                            itemBuilder: (BuildContext context, int index, int pageViewIndex) {
+                              final image = images[index];
+                              return CustomNetworkImage(
+                                image,
+                                radius: 0,
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+                sliver: SliverList.list(
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      titleAlignment: ListTileTitleAlignment.top,
+                      titleTextStyle: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        color: context.colorPalette.black030,
+                      ),
+                      title: Text(
+                        context.translate(textEN: provider.nameEn, textAR: provider.nameAr),
+                      ),
+                      subtitle: LocationWidget(
+                        state: provider.state!,
+                        city: provider.city!,
+                      ),
+                    ),
+                    Text(
+                      context.translate(
+                        textEN: provider.descriptionEn,
+                        textAR: provider.descriptionAr,
+                      ),
+                      style: TextStyle(
+                        color: context.colorPalette.greyE6E,
+                      ),
+                    ),
+                    BaseHeader(
+                      title: Text(context.appLocalization.mapLocation),
+                    ),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(MyTheme.radiusSecondary),
+                      child: SizedBox(
+                        height: 90,
+                        child: MapBubble(
+                          onTap: (position) {
+                            LauncherService.openMap(
+                              provider.geo!.geoPoint!.latitude,
+                              provider.geo!.geoPoint!.longitude,
+                            );
+                          },
+                          controller: MapController(
+                            context,
+                            lat: provider.geo!.geoPoint!.latitude,
+                            lng: provider.geo!.geoPoint!.longitude,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      onError: (error) {
+        return AppErrorWidget(
+          error: error,
+          onRetry: () {
+            setState(() {
+              _initialize();
+            });
+          },
+        );
+      },
+    );
+  }
+}
