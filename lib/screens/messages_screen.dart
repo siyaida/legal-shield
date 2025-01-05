@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/providers/user_provider.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
+import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../helper/my_factory.dart';
 import '../models/message/message_model.dart';
@@ -76,7 +78,22 @@ class _MessagesScreenState extends State<MessagesScreen> {
             FocusScope.of(context).unfocus();
           },
           child: Scaffold(
-            appBar: AppBar(),
+            appBar: AppBar(
+              centerTitle: false,
+              leadingWidth: 45,
+              leading: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 10),
+                child: Image.asset(
+                  MyImages.robot,
+                  width: 45,
+                  height: 45,
+                ),
+              ),
+              title: Text(context.appLocalization.legalHelper),
+              actions: const [
+                NotificationsButton(),
+              ],
+            ),
             body: Column(
               children: [
                 Expanded(
@@ -129,7 +146,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                 ),
                 ChatEditor(
                   controller: _controller,
-                  onPressed: _controller.text.isNotEmpty
+                  onPressed: _controller.text.trim().isNotEmpty
                       ? () async {
                           _sendMessage();
                           if (_scrollController.hasClients) {

@@ -18,11 +18,8 @@ class ChatEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).padding.bottom;
-    return Container(
+    return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(5, 8, 13, bottomPadding),
-      decoration: BoxDecoration(
-        color: context.colorScheme.surfaceContainer,
-      ),
       child: Row(
         children: [
           Expanded(

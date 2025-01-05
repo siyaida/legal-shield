@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:legal_shield/notifications/cloud_messaging_service.dart';
 import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/providers/user_provider.dart';
+import 'package:legal_shield/screens/faq_screen.dart';
 import 'package:legal_shield/screens/messages_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 
+import '../widgets/ai_home_button.dart';
 import 'home_screen.dart';
 
 final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -31,7 +34,7 @@ class _AppNavBarState extends State<AppNavBar> {
   final screens = <Widget>[
     const HomeScreen(),
     const MessagesScreen(),
-    const HomeScreen(),
+    const FaqScreen(),
     const HomeScreen(),
   ];
 
@@ -52,6 +55,19 @@ class _AppNavBarState extends State<AppNavBar> {
     _userProvider.updateDeviceToken(context);
   }
 
+  void _onSelect(index) {
+    if (index == 0) {
+      _changeIndex(index);
+    } else {
+      _userProvider.handleGuest(
+        context,
+        action: () {
+          _changeIndex(index);
+        },
+      );
+    }
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -66,48 +82,52 @@ class _AppNavBarState extends State<AppNavBar> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         indicatorColor: Colors.transparent,
+        backgroundColor: Colors.transparent,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-        onDestinationSelected: (index) {
-          if (index == 0) {
-            _changeIndex(index);
-          } else {
-            _userProvider.handleGuest(
-              context,
-              action: () {
-                _changeIndex(index);
-              },
-            );
-          }
-        },
-        destinations: <Widget>[
+        onDestinationSelected: _onSelect,
+        destinations: const <Widget>[
           NavigationDestination(
-            selectedIcon: const CustomSvg(MyIcons.homeFilled),
-            icon: const CustomSvg(MyIcons.home),
+            selectedIcon: CustomSvg(MyIcons.homeFilled),
+            icon: CustomSvg(MyIcons.home),
             label: "",
           ),
           NavigationDestination(
-            selectedIcon: const CustomSvg(MyIcons.chatFilled),
-            icon: const CustomSvg(MyIcons.chat),
+            selectedIcon: CustomSvg(MyIcons.chatFilled),
+            icon: CustomSvg(MyIcons.chat),
             label: "",
           ),
           NavigationDestination(
-            selectedIcon: const CustomSvg(MyIcons.shieldMixed),
-            icon: const CustomSvg(MyIcons.shieldMixed),
+            selectedIcon: CustomSvg(MyIcons.faqsFilled),
+            icon: CustomSvg(MyIcons.faqs),
             label: "",
           ),
           NavigationDestination(
-            selectedIcon: const CustomSvg(MyIcons.verify),
-            icon: const CustomSvg(MyIcons.verify),
+            selectedIcon: CustomSvg(MyIcons.verify),
+            icon: CustomSvg(MyIcons.verify),
             label: "",
           ),
         ],
       ),
-      body: PageView(
-        controller: _pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        children: screens.map((element) {
-          return element;
-        }).toList(),
+      body: Scaffold(
+        bottomNavigationBar: _selectedIndex != 1
+            ? BottomAppBar(
+                height: 60,
+                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: kScreenMargin),
+                child: GestureDetector(
+                  onTap: () {
+                    _onSelect(1);
+                  },
+                  child: const AiHomeButton(),
+                ),
+              )
+            : null,
+        body: PageView(
+          controller: _pageController,
+          physics: const NeverScrollableScrollPhysics(),
+          children: screens.map((element) {
+            return element;
+          }).toList(),
+        ),
       ),
     );
   }

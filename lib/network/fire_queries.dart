@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/ad/ad_model.dart';
+import '../models/faq/faq_model.dart';
 import '../models/policy/policy_model.dart';
 import '../models/provider/provider_model.dart';
 import '../models/user/user_model.dart';
@@ -24,6 +25,11 @@ extension FireQueries on FirebaseFirestore {
 
   CollectionReference<ProviderModel> get providers => collection(MyCollections.providers).withConverter<ProviderModel>(
         fromFirestore: (snapshot, _) => ProviderModel.fromJson(snapshot.data()!),
+        toFirestore: (snapshot, _) => snapshot.toJson(),
+      );
+
+  CollectionReference<FaqModel> get faqs => collection(MyCollections.faqs).withConverter<FaqModel>(
+        fromFirestore: (snapshot, _) => FaqModel.fromJson(snapshot.data()!),
         toFirestore: (snapshot, _) => snapshot.toJson(),
       );
 }

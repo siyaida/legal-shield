@@ -17,4 +17,6 @@ class MyIcons {
   static const String marker = '${_path}location_pin.svg';
   static const String call = '${_path}call.svg';
   static const String documentDownload = '${_path}document-download.svg';
+  static const String faqsFilled = '${_path}faqs_filled.svg';
+  static const String faqs = '${_path}faqs.svg';
 }

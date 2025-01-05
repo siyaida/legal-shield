@@ -20,7 +20,6 @@ import 'package:legal_shield/widgets/user_selector.dart';
 import '../network/api_service.dart';
 import '../network/my_fields.dart';
 import '../widgets/ads_carousel.dart';
-import '../widgets/ai_home_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -98,34 +97,29 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
               ],
             ),
             bottomNavigationBar: BottomAppBar(
-              height: 133,
-              child: Column(
+              height: 60,
+              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: kScreenMargin),
+              child: Row(
                 spacing: 10,
                 children: [
-                  Row(
-                    spacing: 10,
-                    children: [
-                      Expanded(
-                        child: BaseIconButton(
-                          foregroundColor: context.colorPalette.white,
-                          backgroundColor: context.colorPalette.primary,
-                          onPressed: () {},
-                          text: context.appLocalization.requestLegalProtection,
-                          icon: MyIcons.shieldCheck,
-                        ),
-                      ),
-                      Expanded(
-                        child: BaseIconButton(
-                          onPressed: () {},
-                          foregroundColor: context.colorPalette.secondary,
-                          backgroundColor: context.colorPalette.grey8E8,
-                          text: context.appLocalization.lawsAndRegulations,
-                          icon: MyIcons.shieldMixed,
-                        ),
-                      ),
-                    ],
+                  Expanded(
+                    child: BaseIconButton(
+                      foregroundColor: context.colorPalette.white,
+                      backgroundColor: context.colorPalette.primary,
+                      onPressed: () {},
+                      text: context.appLocalization.requestLegalProtection,
+                      icon: MyIcons.shieldCheck,
+                    ),
                   ),
-                  const AiHomeButton(),
+                  Expanded(
+                    child: BaseIconButton(
+                      onPressed: () {},
+                      foregroundColor: context.colorPalette.secondary,
+                      backgroundColor: context.colorPalette.grey8E8,
+                      text: context.appLocalization.lawsAndRegulations,
+                      icon: MyIcons.shieldMixed,
+                    ),
+                  ),
                 ],
               ),
             ),

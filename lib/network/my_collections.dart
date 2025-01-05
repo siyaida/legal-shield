@@ -17,4 +17,5 @@ class MyCollections {
   static const cities = 'cities';
   static const providerRequests = 'providerRequests';
   static const messages = 'messages';
+  static const faqs = 'faqs';
 }
