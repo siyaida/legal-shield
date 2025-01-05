@@ -20,7 +20,7 @@ class MessagesScreen extends StatefulWidget {
   State<MessagesScreen> createState() => _MessagesScreenState();
 }
 
-class _MessagesScreenState extends State<MessagesScreen> {
+class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAliveClientMixin {
   late ScrollController _scrollController;
   late TextEditingController _controller;
   bool _isSendButtonActive = true;
@@ -69,6 +69,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return CustomFirestoreQueryBuilder(
       query: _messagesRef.orderBy(MyFields.createTime, descending: true),
       withBackgroundColor: true,
@@ -166,4 +167,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
       },
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
