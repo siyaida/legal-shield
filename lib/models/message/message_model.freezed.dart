@@ -30,6 +30,8 @@ mixin _$MessageModel {
   set prompt(String? value) => throw _privateConstructorUsedError;
   String? get response => throw _privateConstructorUsedError;
   set response(String? value) => throw _privateConstructorUsedError;
+  StatusModel? get status => throw _privateConstructorUsedError;
+  set status(StatusModel? value) => throw _privateConstructorUsedError;
 
   /// Serializes this MessageModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -51,7 +53,10 @@ abstract class $MessageModelCopyWith<$Res> {
       {@TimestampSerializer() DateTime? createTime,
       String? id,
       String? prompt,
-      String? response});
+      String? response,
+      StatusModel? status});
+
+  $StatusModelCopyWith<$Res>? get status;
 }
 
 /// @nodoc
@@ -73,6 +78,7 @@ class _$MessageModelCopyWithImpl<$Res, $Val extends MessageModel>
     Object? id = freezed,
     Object? prompt = freezed,
     Object? response = freezed,
+    Object? status = freezed,
   }) {
     return _then(_value.copyWith(
       createTime: freezed == createTime
@@ -91,7 +97,25 @@ class _$MessageModelCopyWithImpl<$Res, $Val extends MessageModel>
           ? _value.response
           : response // ignore: cast_nullable_to_non_nullable
               as String?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as StatusModel?,
     ) as $Val);
+  }
+
+  /// Create a copy of MessageModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $StatusModelCopyWith<$Res>? get status {
+    if (_value.status == null) {
+      return null;
+    }
+
+    return $StatusModelCopyWith<$Res>(_value.status!, (value) {
+      return _then(_value.copyWith(status: value) as $Val);
+    });
   }
 }
 
@@ -107,7 +131,11 @@ abstract class _$$MessageModelImplCopyWith<$Res>
       {@TimestampSerializer() DateTime? createTime,
       String? id,
       String? prompt,
-      String? response});
+      String? response,
+      StatusModel? status});
+
+  @override
+  $StatusModelCopyWith<$Res>? get status;
 }
 
 /// @nodoc
@@ -127,6 +155,7 @@ class __$$MessageModelImplCopyWithImpl<$Res>
     Object? id = freezed,
     Object? prompt = freezed,
     Object? response = freezed,
+    Object? status = freezed,
   }) {
     return _then(_$MessageModelImpl(
       createTime: freezed == createTime
@@ -145,6 +174,10 @@ class __$$MessageModelImplCopyWithImpl<$Res>
           ? _value.response
           : response // ignore: cast_nullable_to_non_nullable
               as String?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as StatusModel?,
     ));
   }
 }
@@ -156,7 +189,8 @@ class _$MessageModelImpl implements _MessageModel {
       {@TimestampSerializer() this.createTime,
       this.id,
       this.prompt,
-      this.response});
+      this.response,
+      this.status});
 
   factory _$MessageModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$MessageModelImplFromJson(json);
@@ -170,10 +204,12 @@ class _$MessageModelImpl implements _MessageModel {
   String? prompt;
   @override
   String? response;
+  @override
+  StatusModel? status;
 
   @override
   String toString() {
-    return 'MessageModel(createTime: $createTime, id: $id, prompt: $prompt, response: $response)';
+    return 'MessageModel(createTime: $createTime, id: $id, prompt: $prompt, response: $response, status: $status)';
   }
 
   /// Create a copy of MessageModel
@@ -197,7 +233,8 @@ abstract class _MessageModel implements MessageModel {
       {@TimestampSerializer() DateTime? createTime,
       String? id,
       String? prompt,
-      String? response}) = _$MessageModelImpl;
+      String? response,
+      StatusModel? status}) = _$MessageModelImpl;
 
   factory _MessageModel.fromJson(Map<String, dynamic> json) =
       _$MessageModelImpl.fromJson;
@@ -216,11 +253,170 @@ abstract class _MessageModel implements MessageModel {
   @override
   String? get response;
   set response(String? value);
+  @override
+  StatusModel? get status;
+  set status(StatusModel? value);
 
   /// Create a copy of MessageModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$MessageModelImplCopyWith<_$MessageModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+StatusModel _$StatusModelFromJson(Map<String, dynamic> json) {
+  return _StatusModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$StatusModel {
+  String? get state => throw _privateConstructorUsedError;
+  set state(String? value) => throw _privateConstructorUsedError;
+  String? get error => throw _privateConstructorUsedError;
+  set error(String? value) => throw _privateConstructorUsedError;
+
+  /// Serializes this StatusModel to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of StatusModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $StatusModelCopyWith<StatusModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $StatusModelCopyWith<$Res> {
+  factory $StatusModelCopyWith(
+          StatusModel value, $Res Function(StatusModel) then) =
+      _$StatusModelCopyWithImpl<$Res, StatusModel>;
+  @useResult
+  $Res call({String? state, String? error});
+}
+
+/// @nodoc
+class _$StatusModelCopyWithImpl<$Res, $Val extends StatusModel>
+    implements $StatusModelCopyWith<$Res> {
+  _$StatusModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of StatusModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? state = freezed,
+    Object? error = freezed,
+  }) {
+    return _then(_value.copyWith(
+      state: freezed == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String?,
+      error: freezed == error
+          ? _value.error
+          : error // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$StatusModelImplCopyWith<$Res>
+    implements $StatusModelCopyWith<$Res> {
+  factory _$$StatusModelImplCopyWith(
+          _$StatusModelImpl value, $Res Function(_$StatusModelImpl) then) =
+      __$$StatusModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String? state, String? error});
+}
+
+/// @nodoc
+class __$$StatusModelImplCopyWithImpl<$Res>
+    extends _$StatusModelCopyWithImpl<$Res, _$StatusModelImpl>
+    implements _$$StatusModelImplCopyWith<$Res> {
+  __$$StatusModelImplCopyWithImpl(
+      _$StatusModelImpl _value, $Res Function(_$StatusModelImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of StatusModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? state = freezed,
+    Object? error = freezed,
+  }) {
+    return _then(_$StatusModelImpl(
+      state: freezed == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String?,
+      error: freezed == error
+          ? _value.error
+          : error // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$StatusModelImpl implements _StatusModel {
+  _$StatusModelImpl({this.state, this.error});
+
+  factory _$StatusModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$StatusModelImplFromJson(json);
+
+  @override
+  String? state;
+  @override
+  String? error;
+
+  @override
+  String toString() {
+    return 'StatusModel(state: $state, error: $error)';
+  }
+
+  /// Create a copy of StatusModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$StatusModelImplCopyWith<_$StatusModelImpl> get copyWith =>
+      __$$StatusModelImplCopyWithImpl<_$StatusModelImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$StatusModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _StatusModel implements StatusModel {
+  factory _StatusModel({String? state, String? error}) = _$StatusModelImpl;
+
+  factory _StatusModel.fromJson(Map<String, dynamic> json) =
+      _$StatusModelImpl.fromJson;
+
+  @override
+  String? get state;
+  set state(String? value);
+  @override
+  String? get error;
+  set error(String? value);
+
+  /// Create a copy of StatusModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$StatusModelImplCopyWith<_$StatusModelImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

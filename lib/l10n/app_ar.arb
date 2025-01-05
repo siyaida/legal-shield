@@ -16,7 +16,7 @@
   "yourPassword":"باسووردك",
   "enterYourPasswordHere":"ادخل باسووردك هان",
   "forgotYourPassword":"نسيت باسسوردك ؟",
-  "welcome":"يا هلا تفضل",
+  "welcome":"اهلاً ومرحباً بك",
   "dontHaveAccount":"ما عندك حساب ؟",
   "createAccount":"اعمل حساب وعرفنا بحالك",
   "orPleaseLogThrough":"او تفضل فوت عنا من هان",
@@ -177,5 +177,8 @@
   "call": "اتصال مباشرة",
   "companyVlog": "سجل الشركة",
   "faqs": "الأسئلة الشائعة",
-  "legalHelper": "مساعدك القانوني"
+  "legalHelper": "مساعدك القانوني",
+  "personalProfile": "الملف الشخصي",
+  "menu": "القائمة",
+  "changeLanguage": "تغيير اللغة"
 }

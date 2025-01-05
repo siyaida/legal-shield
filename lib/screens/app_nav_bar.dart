@@ -4,6 +4,7 @@ import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/providers/user_provider.dart';
 import 'package:legal_shield/screens/faq_screen.dart';
 import 'package:legal_shield/screens/messages_screen.dart';
+import 'package:legal_shield/screens/profile_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
@@ -35,7 +36,7 @@ class _AppNavBarState extends State<AppNavBar> {
     const HomeScreen(),
     const MessagesScreen(),
     const FaqScreen(),
-    const HomeScreen(),
+    const ProfileScreen(),
   ];
 
   void _changeIndex(int index) {
@@ -102,8 +103,8 @@ class _AppNavBarState extends State<AppNavBar> {
             label: "",
           ),
           NavigationDestination(
-            selectedIcon: CustomSvg(MyIcons.verify),
-            icon: CustomSvg(MyIcons.verify),
+            selectedIcon: CustomSvg(MyIcons.profileFilled),
+            icon: CustomSvg(MyIcons.profile),
             label: "",
           ),
         ],

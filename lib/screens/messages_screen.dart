@@ -139,7 +139,8 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
                                 ChatBubble(
                                   message.response,
                                   isMe: false,
-                                )
+                                  hasError: message.status?.state == "ERROR",
+                                ),
                               ],
                             );
                           },

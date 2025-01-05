@@ -177,6 +177,9 @@
   "call": "Call",
   "companyVlog": "Company Vlog",
   "faqs": "FAQS",
-  "legalHelper": "Legal Helper"
+  "legalHelper": "Legal Helper",
+  "personalProfile": "Personal Profile",
+  "menu": "Menu",
+  "changeLanguage": "Change language"
 
 }

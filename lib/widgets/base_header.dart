@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_theme.dart';
 
 class BaseHeader extends StatelessWidget {
   final Widget? leading;
@@ -24,6 +25,7 @@ class BaseHeader extends StatelessWidget {
         fontSize: 16,
         fontWeight: FontWeight.w800,
         color: context.colorPalette.primary,
+        fontFamily: MyTheme.fontFamily,
       ),
       minVerticalPadding: 0,
       minTileHeight: 10,

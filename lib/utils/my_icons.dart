@@ -19,4 +19,7 @@ class MyIcons {
   static const String documentDownload = '${_path}document-download.svg';
   static const String faqsFilled = '${_path}faqs_filled.svg';
   static const String faqs = '${_path}faqs.svg';
+  static const String translate = '${_path}translate.svg';
+  static const String profileFilled = '${_path}profile_filled.svg';
+  static const String profile = '${_path}profile.svg';
 }

@@ -19,4 +19,5 @@ class MyFields {
   static const String geo = 'geo';
   static const String status = 'status';
   static const String createTime = 'createTime';
+  static const String languageCode = 'languageCode';
 }

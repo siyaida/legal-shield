@@ -6,11 +6,13 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 class ChatBubble extends StatelessWidget {
   final String? msg;
   final bool isMe;
+  final bool hasError;
 
   const ChatBubble(
     this.msg, {
     super.key,
     required this.isMe,
+    this.hasError = false,
   });
 
   @override
@@ -20,6 +22,9 @@ class ChatBubble extends StatelessWidget {
       alignment: isMe ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
       child: Builder(
         builder: (context) {
+          if (hasError) {
+            return const Icon(Icons.error);
+          }
           if (msg == null) {
             return LoadingAnimationWidget.staggeredDotsWave(
               color: context.colorPalette.primary,
