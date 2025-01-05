@@ -25,6 +25,7 @@ class BaseIconButton extends StatelessWidget {
       foregroundColor: foregroundColor,
       onPressed: onPressed,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CustomSvg(icon),
           const SizedBox(width: 10),

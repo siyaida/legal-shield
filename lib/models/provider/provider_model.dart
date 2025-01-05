@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../helper/time_stamp_serializer.dart';
+import '../../utils/app_constants.dart';
 import '../city/city_model.dart';
 import '../geo/geo_model.dart';
 import '../state/state_model.dart';
@@ -23,6 +24,8 @@ class ProviderModel with _$ProviderModel {
     String? fileName,
     List<String>? images,
     GeoModel? geo,
+    @Default(kFallBackCountryCode) String phoneCountryCode,
+    String? phoneNum,
   }) = _ProviderModel;
 
   factory ProviderModel.fromJson(Map<String, dynamic> json) => _$ProviderModelFromJson(json);

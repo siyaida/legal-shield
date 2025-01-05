@@ -2,8 +2,11 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/base_header.dart';
+import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 
 import '../alerts/errors/app_error_widget.dart';
@@ -17,6 +20,7 @@ import '../widgets/custom_future_builder.dart';
 import '../widgets/custom_network_image.dart';
 import '../widgets/location_widget.dart';
 import '../widgets/map_bubble.dart';
+import '../widgets/provider_card.dart';
 
 class ProviderDetailsScreen extends StatefulWidget {
   final ProviderModel? provider;
@@ -34,6 +38,7 @@ class ProviderDetailsScreen extends StatefulWidget {
 
 class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
   late Future<List<dynamic>> _futures;
+  late Future<QuerySnapshot<ProviderModel>> _moreProvidersFuture;
 
   void _initialize() {
     _futures = ApiService.build(
@@ -49,10 +54,20 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
     );
   }
 
+  void _initMoreProviders() {
+    _moreProvidersFuture = ApiService.build(
+      callBack: () async {
+        final providerFuture = FirebaseFirestore.instance.providers.limit(10).where(MyFields.id, isNotEqualTo: widget.provider?.id ?? widget.id).get();
+        return providerFuture;
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
     _initialize();
+    _initMoreProviders();
   }
 
   @override
@@ -66,7 +81,6 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
           body: CustomScrollView(
             slivers: [
               SliverAppBar(
-                forceMaterialTransparency: true,
                 expandedHeight: 220,
                 pinned: true,
                 stretch: true,
@@ -129,6 +143,36 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                         color: context.colorPalette.greyE6E,
                       ),
                     ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12, bottom: 10),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: BaseIconButton(
+                              onPressed: () {
+                                LauncherService.lunch(
+                                  context,
+                                  'tel://${context.getDialCode(provider.phoneCountryCode)}${provider.phoneNum}',
+                                );
+                              },
+                              backgroundColor: context.colorPalette.primary,
+                              text: context.appLocalization.call,
+                              icon: MyIcons.call,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: BaseIconButton(
+                              onPressed: () {},
+                              text: context.appLocalization.companyVlog,
+                              backgroundColor: context.colorPalette.greyADA,
+                              foregroundColor: context.colorPalette.black030,
+                              icon: MyIcons.documentDownload,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     BaseHeader(
                       title: Text(context.appLocalization.mapLocation),
                     ),
@@ -154,6 +198,50 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                   ],
                 ),
               ),
+              SliverToBoxAdapter(
+                child: CustomFutureBuilder(
+                  future: _moreProvidersFuture,
+                  onComplete: (context, snapshot) {
+                    final providers = snapshot.data!.docs;
+                    if (providers.isEmpty) {
+                      return SizedBox.shrink();
+                    }
+                    return ListBody(
+                      children: [
+                        BaseHeader(
+                          contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                          title: Text(context.appLocalization.moreCompanies),
+                        ),
+                        SizedBox(
+                          height: 150,
+                          child: ListView.separated(
+                            itemCount: providers.length,
+                            separatorBuilder: (context, index) => const SizedBox(width: 10),
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+                            itemBuilder: (context, index) {
+                              final element = providers[index].data();
+                              return ProviderCard(
+                                element: element,
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                  onError: (error) {
+                    return AppErrorWidget(
+                      error: error,
+                      onRetry: () {
+                        setState(() {
+                          _initMoreProviders();
+                        });
+                      },
+                    );
+                  },
+                ),
+              )
             ],
           ),
         );

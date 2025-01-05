@@ -15,4 +15,6 @@ class MyIcons {
   static const String filter = '${_path}filter.svg';
   static const String search = '${_path}search.svg';
   static const String marker = '${_path}location_pin.svg';
+  static const String call = '${_path}call.svg';
+  static const String documentDownload = '${_path}document-download.svg';
 }

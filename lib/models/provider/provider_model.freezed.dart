@@ -46,6 +46,10 @@ mixin _$ProviderModel {
   set images(List<String>? value) => throw _privateConstructorUsedError;
   GeoModel? get geo => throw _privateConstructorUsedError;
   set geo(GeoModel? value) => throw _privateConstructorUsedError;
+  String get phoneCountryCode => throw _privateConstructorUsedError;
+  set phoneCountryCode(String value) => throw _privateConstructorUsedError;
+  String? get phoneNum => throw _privateConstructorUsedError;
+  set phoneNum(String? value) => throw _privateConstructorUsedError;
 
   /// Serializes this ProviderModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -75,7 +79,9 @@ abstract class $ProviderModelCopyWith<$Res> {
       LightCityModel? city,
       String? fileName,
       List<String>? images,
-      GeoModel? geo});
+      GeoModel? geo,
+      String phoneCountryCode,
+      String? phoneNum});
 
   $LightStateModelCopyWith<$Res>? get state;
   $LightCityModelCopyWith<$Res>? get city;
@@ -109,6 +115,8 @@ class _$ProviderModelCopyWithImpl<$Res, $Val extends ProviderModel>
     Object? fileName = freezed,
     Object? images = freezed,
     Object? geo = freezed,
+    Object? phoneCountryCode = null,
+    Object? phoneNum = freezed,
   }) {
     return _then(_value.copyWith(
       createdAt: freezed == createdAt
@@ -159,6 +167,14 @@ class _$ProviderModelCopyWithImpl<$Res, $Val extends ProviderModel>
           ? _value.geo
           : geo // ignore: cast_nullable_to_non_nullable
               as GeoModel?,
+      phoneCountryCode: null == phoneCountryCode
+          ? _value.phoneCountryCode
+          : phoneCountryCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      phoneNum: freezed == phoneNum
+          ? _value.phoneNum
+          : phoneNum // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 
@@ -225,7 +241,9 @@ abstract class _$$ProviderModelImplCopyWith<$Res>
       LightCityModel? city,
       String? fileName,
       List<String>? images,
-      GeoModel? geo});
+      GeoModel? geo,
+      String phoneCountryCode,
+      String? phoneNum});
 
   @override
   $LightStateModelCopyWith<$Res>? get state;
@@ -260,6 +278,8 @@ class __$$ProviderModelImplCopyWithImpl<$Res>
     Object? fileName = freezed,
     Object? images = freezed,
     Object? geo = freezed,
+    Object? phoneCountryCode = null,
+    Object? phoneNum = freezed,
   }) {
     return _then(_$ProviderModelImpl(
       createdAt: freezed == createdAt
@@ -310,6 +330,14 @@ class __$$ProviderModelImplCopyWithImpl<$Res>
           ? _value.geo
           : geo // ignore: cast_nullable_to_non_nullable
               as GeoModel?,
+      phoneCountryCode: null == phoneCountryCode
+          ? _value.phoneCountryCode
+          : phoneCountryCode // ignore: cast_nullable_to_non_nullable
+              as String,
+      phoneNum: freezed == phoneNum
+          ? _value.phoneNum
+          : phoneNum // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -329,7 +357,9 @@ class _$ProviderModelImpl implements _ProviderModel {
       this.city,
       this.fileName,
       this.images,
-      this.geo});
+      this.geo,
+      this.phoneCountryCode = kFallBackCountryCode,
+      this.phoneNum});
 
   factory _$ProviderModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ProviderModelImplFromJson(json);
@@ -359,10 +389,15 @@ class _$ProviderModelImpl implements _ProviderModel {
   List<String>? images;
   @override
   GeoModel? geo;
+  @override
+  @JsonKey()
+  String phoneCountryCode;
+  @override
+  String? phoneNum;
 
   @override
   String toString() {
-    return 'ProviderModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, thumbnail: $thumbnail, state: $state, city: $city, fileName: $fileName, images: $images, geo: $geo)';
+    return 'ProviderModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, thumbnail: $thumbnail, state: $state, city: $city, fileName: $fileName, images: $images, geo: $geo, phoneCountryCode: $phoneCountryCode, phoneNum: $phoneNum)';
   }
 
   /// Create a copy of ProviderModel
@@ -394,7 +429,9 @@ abstract class _ProviderModel implements ProviderModel {
       LightCityModel? city,
       String? fileName,
       List<String>? images,
-      GeoModel? geo}) = _$ProviderModelImpl;
+      GeoModel? geo,
+      String phoneCountryCode,
+      String? phoneNum}) = _$ProviderModelImpl;
 
   factory _ProviderModel.fromJson(Map<String, dynamic> json) =
       _$ProviderModelImpl.fromJson;
@@ -437,6 +474,12 @@ abstract class _ProviderModel implements ProviderModel {
   @override
   GeoModel? get geo;
   set geo(GeoModel? value);
+  @override
+  String get phoneCountryCode;
+  set phoneCountryCode(String value);
+  @override
+  String? get phoneNum;
+  set phoneNum(String? value);
 
   /// Create a copy of ProviderModel
   /// with the given fields replaced by the non-null parameter values.

@@ -172,6 +172,8 @@
   "lawsAndRegulations": "القوانين والأنظمة",
   "doYouHaveALegalQuestion": "هل لديك سؤال قانوني ؟ اسألني.",
   "salam": "السلام عليكم",
-  "mapLocation": "العنوان على الخريطة"
-
+  "mapLocation": "العنوان على الخريطة",
+  "moreCompanies": "المزيد من الشركات",
+  "call": "اتصال مباشرة",
+  "companyVlog": "سجل الشركة"
 }

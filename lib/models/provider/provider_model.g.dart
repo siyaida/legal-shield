@@ -27,6 +27,9 @@ _$ProviderModelImpl _$$ProviderModelImplFromJson(Map<String, dynamic> json) =>
       geo: json['geo'] == null
           ? null
           : GeoModel.fromJson(json['geo'] as Map<String, dynamic>),
+      phoneCountryCode:
+          json['phoneCountryCode'] as String? ?? kFallBackCountryCode,
+      phoneNum: json['phoneNum'] as String?,
     );
 
 Map<String, dynamic> _$$ProviderModelImplToJson(_$ProviderModelImpl instance) =>
@@ -43,6 +46,8 @@ Map<String, dynamic> _$$ProviderModelImplToJson(_$ProviderModelImpl instance) =>
       'fileName': instance.fileName,
       'images': instance.images,
       'geo': instance.geo?.toJson(),
+      'phoneCountryCode': instance.phoneCountryCode,
+      'phoneNum': instance.phoneNum,
     };
 
 _$LightProviderModelImpl _$$LightProviderModelImplFromJson(
