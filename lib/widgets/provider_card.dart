@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
-import 'package:legal_shield/screens/provider_details_screen.dart';
+import 'package:legal_shield/screens/provider/provider_details_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/widgets/location_widget.dart';
 

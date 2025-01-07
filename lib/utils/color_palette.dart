@@ -30,4 +30,5 @@ class ColorPalette {
   Color get grey8E8 => const Color(0xFFE8E8E8);
   Color get greyADA => const Color(0xFFDADADA);
   Color get gold6EE => const Color(0xFFF9F6EE);
+  Color get gold2F2 => const Color(0xFFF2F2F2);
 }

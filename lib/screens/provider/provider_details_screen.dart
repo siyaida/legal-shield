@@ -9,18 +9,18 @@ import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 
-import '../alerts/errors/app_error_widget.dart';
-import '../controllers/map_controller.dart';
-import '../helper/launcher_service.dart';
-import '../models/provider/provider_model.dart';
-import '../network/api_service.dart';
-import '../utils/dimensions.dart';
-import '../utils/my_theme.dart';
-import '../widgets/custom_future_builder.dart';
-import '../widgets/custom_network_image.dart';
-import '../widgets/location_widget.dart';
-import '../widgets/map_bubble.dart';
-import '../widgets/provider_card.dart';
+import '../../alerts/errors/app_error_widget.dart';
+import '../../controllers/map_controller.dart';
+import '../../helper/launcher_service.dart';
+import '../../models/provider/provider_model.dart';
+import '../../network/api_service.dart';
+import '../../utils/dimensions.dart';
+import '../../utils/my_theme.dart';
+import '../../widgets/custom_future_builder.dart';
+import '../../widgets/custom_network_image.dart';
+import '../../widgets/location_widget.dart';
+import '../../widgets/map_bubble.dart';
+import '../../widgets/provider_card.dart';
 
 class ProviderDetailsScreen extends StatefulWidget {
   final ProviderModel? provider;

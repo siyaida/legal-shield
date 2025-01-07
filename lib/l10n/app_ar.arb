@@ -85,7 +85,7 @@
   "joinNashmiBody":"عبي بياناتك هان واحنا رح نتواصل معك بأقرب وقت",
   "joinNashmi": "انضم ل{appName}",
   "toContactNashmiMarket": "للتواصل مع ادارة سوق نشمي",
-  "appName": "سوق نشمي",
+  "appName": "الدرع القانوني",
   "fillInfoToContactYou":"عبي بياناتك هان واحنا رح نتواصل معك بأقرب وقت",
   "forComplaints":"للشكاوي والإقتراحات",
   "fillComplaintToContactYou":"عبي شكوتك او اقتراحك هان واحنا رح نتواصل معك بأقرب وقت",
@@ -180,5 +180,9 @@
   "legalHelper": "مساعدك القانوني",
   "personalProfile": "الملف الشخصي",
   "menu": "القائمة",
-  "changeLanguage": "تغيير اللغة"
+  "changeLanguage": "تغيير اللغة",
+  "startNow": "ابدأ الآن",
+  "startNowLabel": "ابدأ رحلتك بثقة وأمان مع {appName}.",
+  "orYouCan": "او يمكنك",
+  "browseAsGuest": "تصفح التطبيق كضيف"
 }

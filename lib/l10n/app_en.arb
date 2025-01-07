@@ -85,7 +85,7 @@
   "joinNashmiTitle":"Join the directory of service and product providers in Nashmi Market",
   "joinNashmiBody":"Fill in your information here and we will contact you as soon as possible.",
   "joinNashmi": "Join {appName}",
-  "appName": "Souq Nashmi",
+  "appName": "Legal Shield",
   "fillInfoToContactYou":"Fill in your information and we will contact you as soon as possible",
   "forComplaints":"For complaints and suggestions",
   "fillComplaintToContactYou":"Fill out your complaint or suggestion here and we will contact you as soon as possible",
@@ -180,6 +180,10 @@
   "legalHelper": "Legal Helper",
   "personalProfile": "Personal Profile",
   "menu": "Menu",
-  "changeLanguage": "Change language"
+  "changeLanguage": "Change language",
+  "startNow": "Start Now",
+  "startNowLabel": "Start your journey with confidence and security with {appName}.",
+  "orYouCan": "Or you can",
+  "browseAsGuest": "browse as guest."
 
 }

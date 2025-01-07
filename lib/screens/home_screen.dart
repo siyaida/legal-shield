@@ -4,7 +4,7 @@ import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
-import 'package:legal_shield/screens/providers_screen.dart';
+import 'package:legal_shield/screens/provider/providers_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';

@@ -6,11 +6,11 @@ import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 
-import '../network/my_fields.dart';
-import '../utils/dimensions.dart';
-import '../widgets/fire_paginator/fire_paginator.dart';
-import '../widgets/provider_card.dart';
-import '../widgets/providers_search_screen.dart';
+import '../../network/my_fields.dart';
+import '../../utils/dimensions.dart';
+import '../../widgets/fire_paginator/fire_paginator.dart';
+import '../../widgets/provider_card.dart';
+import '../../widgets/providers_search_screen.dart';
 
 class ProvidersScreen extends StatefulWidget {
   const ProvidersScreen({super.key});

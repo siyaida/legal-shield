@@ -22,8 +22,8 @@ class MyTheme {
   static InputDecorationTheme inputDecorationTheme(BuildContext context, ColorScheme colorScheme) => InputDecorationTheme(
         filled: true,
         isDense: true,
-        // fillColor: context.colorPalette.greyEEE,
-        hintStyle: TextStyle(
+        fillColor: context.colorPalette.gold2F2,
+        hintStyle: const TextStyle(
           fontSize: 14,
           // color: context.colorPalette.greyBDB,
         ),
