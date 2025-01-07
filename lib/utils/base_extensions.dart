@@ -45,7 +45,7 @@ extension CommonExtensions on BuildContext {
   String? get countryCode => AppProvider.countryCode;
   String getDialCode(String code) => kCountries.singleWhere((element) => element.code == code, orElse: () => CountryModel(code: kFallBackCountryCode)).dialCode!;
   String get currency => isLTR ? 'JD' : 'د.أ';
-  String getToken(String code, String phone) => "nashmi-$code-$phone";
+  String getToken(String code, String phone) => "legal-shield-$code-$phone";
 
   Future<T?> navigate<T>(
     Widget Function(BuildContext context) builder, {

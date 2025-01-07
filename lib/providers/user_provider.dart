@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/models/message/message_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/registration/name_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
 
@@ -16,6 +17,8 @@ import '../models/user/user_model.dart';
 import '../network/api_service.dart';
 import '../network/my_collections.dart';
 import '../network/my_fields.dart';
+import '../screens/app_nav_bar.dart';
+import '../screens/registration/verify_code_screen.dart';
 import '../utils/app_constants.dart';
 
 class UserProvider extends ChangeNotifier {
@@ -42,7 +45,6 @@ class UserProvider extends ChangeNotifier {
     required String? guestRoute,
     String? phoneCountryCode,
     String? displayName,
-    String? gender,
     String? phoneNum,
     bool isLogin = false,
   }) async {
@@ -52,12 +54,10 @@ class UserProvider extends ChangeNotifier {
         final user = UserModel();
         user.provider = provider;
         user.id = auth.user?.uid;
-        user.gender = gender;
-        user.email = auth.user?.email;
         user.phoneCountryCode = phoneCountryCode;
         user.phone = phoneNum ?? auth.user?.phoneNumber;
         user.displayName = displayName ?? auth.user?.displayName;
-        // user.deviceToken = await _getDeviceToken();
+        user.deviceToken = await _getDeviceToken();
         user.languageCode = MySharedPreferences.language;
         final userDocument = await _firebaseFirestore.users.doc(user.id).get();
         if (!userDocument.exists) {
@@ -80,17 +80,21 @@ class UserProvider extends ChangeNotifier {
 
         notifyListeners();
 
-        if (MySharedPreferences.user?.gender == null && context.mounted) {
-          // Navigator.pushAndRemoveUntil(
-          //   context,
-          //   MaterialPageRoute(builder: (context) {
-          //     return CreateAccountScreen(
-          //       guestRoute: guestRoute,
-          //       user: user,
-          //     );
-          //   }),
-          //   (route) => false,
-          // );
+        if (MySharedPreferences.user?.displayName == null && context.mounted) {
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) {
+              return const AppNavBar();
+            }),
+            (route) => false,
+          );
+          context.navigate((context) {
+            return NameScreen(
+              user: user,
+              isLogin: isLogin,
+              guestRoute: guestRoute,
+            );
+          });
           return;
         }
 
@@ -103,13 +107,13 @@ class UserProvider extends ChangeNotifier {
 
   void _handleRoute(BuildContext context, String? guestRoute) {
     if (guestRoute == null) {
-      // Navigator.pushAndRemoveUntil(
-      //   context,
-      //   MaterialPageRoute(builder: (context) {
-      //     return const AppNavBar();
-      //   }),
-      //   (route) => false,
-      // );
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) {
+          return const AppNavBar();
+        }),
+        (route) => false,
+      );
     } else {
       Navigator.popUntil(
         context,
@@ -223,13 +227,13 @@ class UserProvider extends ChangeNotifier {
             context.showSnackBar(context.appLocalization.otpResendMsg);
             return;
           }
-          // context.navigate((context) {
-          // return VerifyCodeScreen(
-          //   user: user,
-          //   isLogin: isLogin,
-          //   guestRoute: guestRoute,
-          // );
-          // });
+          context.navigate((context) {
+            return VerifyCodeScreen(
+              user: user,
+              isLogin: isLogin,
+              guestRoute: guestRoute,
+            );
+          });
         } else if (context.mounted) {
           context.showSnackBar(body.message ?? context.appLocalization.generalError);
         }

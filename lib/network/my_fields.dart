@@ -20,4 +20,5 @@ class MyFields {
   static const String status = 'status';
   static const String createTime = 'createTime';
   static const String languageCode = 'languageCode';
+  static const String displayName = 'displayName';
 }

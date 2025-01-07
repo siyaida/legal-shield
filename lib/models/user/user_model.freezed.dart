@@ -28,8 +28,6 @@ mixin _$UserModel {
   set id(String? value) => throw _privateConstructorUsedError;
   String? get displayName => throw _privateConstructorUsedError;
   set displayName(String? value) => throw _privateConstructorUsedError;
-  String? get email => throw _privateConstructorUsedError;
-  set email(String? value) => throw _privateConstructorUsedError;
   String? get phone => throw _privateConstructorUsedError;
   set phone(String? value) => throw _privateConstructorUsedError;
   String? get photoURL => throw _privateConstructorUsedError;
@@ -40,10 +38,6 @@ mixin _$UserModel {
   set provider(String? value) => throw _privateConstructorUsedError;
   String? get phoneCountryCode => throw _privateConstructorUsedError;
   set phoneCountryCode(String? value) => throw _privateConstructorUsedError;
-  String? get gender => throw _privateConstructorUsedError;
-  set gender(String? value) => throw _privateConstructorUsedError;
-  String? get username => throw _privateConstructorUsedError;
-  set username(String? value) => throw _privateConstructorUsedError;
   bool get blocked => throw _privateConstructorUsedError;
   set blocked(bool value) => throw _privateConstructorUsedError;
   String get languageCode => throw _privateConstructorUsedError;
@@ -68,14 +62,11 @@ abstract class $UserModelCopyWith<$Res> {
       {@TimestampSerializer() DateTime? createdAt,
       String? id,
       String? displayName,
-      String? email,
       String? phone,
       String? photoURL,
       String? deviceToken,
       String? provider,
       String? phoneCountryCode,
-      String? gender,
-      String? username,
       bool blocked,
       String languageCode});
 }
@@ -98,14 +89,11 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
     Object? createdAt = freezed,
     Object? id = freezed,
     Object? displayName = freezed,
-    Object? email = freezed,
     Object? phone = freezed,
     Object? photoURL = freezed,
     Object? deviceToken = freezed,
     Object? provider = freezed,
     Object? phoneCountryCode = freezed,
-    Object? gender = freezed,
-    Object? username = freezed,
     Object? blocked = null,
     Object? languageCode = null,
   }) {
@@ -121,10 +109,6 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
       displayName: freezed == displayName
           ? _value.displayName
           : displayName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      email: freezed == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
               as String?,
       phone: freezed == phone
           ? _value.phone
@@ -145,14 +129,6 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
       phoneCountryCode: freezed == phoneCountryCode
           ? _value.phoneCountryCode
           : phoneCountryCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String?,
-      username: freezed == username
-          ? _value.username
-          : username // ignore: cast_nullable_to_non_nullable
               as String?,
       blocked: null == blocked
           ? _value.blocked
@@ -178,14 +154,11 @@ abstract class _$$UserModelImplCopyWith<$Res>
       {@TimestampSerializer() DateTime? createdAt,
       String? id,
       String? displayName,
-      String? email,
       String? phone,
       String? photoURL,
       String? deviceToken,
       String? provider,
       String? phoneCountryCode,
-      String? gender,
-      String? username,
       bool blocked,
       String languageCode});
 }
@@ -206,14 +179,11 @@ class __$$UserModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? id = freezed,
     Object? displayName = freezed,
-    Object? email = freezed,
     Object? phone = freezed,
     Object? photoURL = freezed,
     Object? deviceToken = freezed,
     Object? provider = freezed,
     Object? phoneCountryCode = freezed,
-    Object? gender = freezed,
-    Object? username = freezed,
     Object? blocked = null,
     Object? languageCode = null,
   }) {
@@ -229,10 +199,6 @@ class __$$UserModelImplCopyWithImpl<$Res>
       displayName: freezed == displayName
           ? _value.displayName
           : displayName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      email: freezed == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
               as String?,
       phone: freezed == phone
           ? _value.phone
@@ -254,14 +220,6 @@ class __$$UserModelImplCopyWithImpl<$Res>
           ? _value.phoneCountryCode
           : phoneCountryCode // ignore: cast_nullable_to_non_nullable
               as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String?,
-      username: freezed == username
-          ? _value.username
-          : username // ignore: cast_nullable_to_non_nullable
-              as String?,
       blocked: null == blocked
           ? _value.blocked
           : blocked // ignore: cast_nullable_to_non_nullable
@@ -281,14 +239,11 @@ class _$UserModelImpl implements _UserModel {
       {@TimestampSerializer() this.createdAt,
       this.id,
       this.displayName,
-      this.email,
       this.phone,
       this.photoURL,
       this.deviceToken,
       this.provider,
       this.phoneCountryCode,
-      this.gender,
-      this.username,
       this.blocked = false,
       this.languageCode = LanguageEnum.english});
 
@@ -303,8 +258,6 @@ class _$UserModelImpl implements _UserModel {
   @override
   String? displayName;
   @override
-  String? email;
-  @override
   String? phone;
   @override
   String? photoURL;
@@ -315,10 +268,6 @@ class _$UserModelImpl implements _UserModel {
   @override
   String? phoneCountryCode;
   @override
-  String? gender;
-  @override
-  String? username;
-  @override
   @JsonKey()
   bool blocked;
   @override
@@ -327,7 +276,7 @@ class _$UserModelImpl implements _UserModel {
 
   @override
   String toString() {
-    return 'UserModel(createdAt: $createdAt, id: $id, displayName: $displayName, email: $email, phone: $phone, photoURL: $photoURL, deviceToken: $deviceToken, provider: $provider, phoneCountryCode: $phoneCountryCode, gender: $gender, username: $username, blocked: $blocked, languageCode: $languageCode)';
+    return 'UserModel(createdAt: $createdAt, id: $id, displayName: $displayName, phone: $phone, photoURL: $photoURL, deviceToken: $deviceToken, provider: $provider, phoneCountryCode: $phoneCountryCode, blocked: $blocked, languageCode: $languageCode)';
   }
 
   /// Create a copy of UserModel
@@ -351,14 +300,11 @@ abstract class _UserModel implements UserModel {
       {@TimestampSerializer() DateTime? createdAt,
       String? id,
       String? displayName,
-      String? email,
       String? phone,
       String? photoURL,
       String? deviceToken,
       String? provider,
       String? phoneCountryCode,
-      String? gender,
-      String? username,
       bool blocked,
       String languageCode}) = _$UserModelImpl;
 
@@ -377,9 +323,6 @@ abstract class _UserModel implements UserModel {
   String? get displayName;
   set displayName(String? value);
   @override
-  String? get email;
-  set email(String? value);
-  @override
   String? get phone;
   set phone(String? value);
   @override
@@ -394,12 +337,6 @@ abstract class _UserModel implements UserModel {
   @override
   String? get phoneCountryCode;
   set phoneCountryCode(String? value);
-  @override
-  String? get gender;
-  set gender(String? value);
-  @override
-  String? get username;
-  set username(String? value);
   @override
   bool get blocked;
   set blocked(bool value);

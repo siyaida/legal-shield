@@ -23,9 +23,9 @@ class MyTheme {
         filled: true,
         isDense: true,
         fillColor: context.colorPalette.gold2F2,
-        hintStyle: const TextStyle(
+        hintStyle: TextStyle(
           fontSize: 14,
-          // color: context.colorPalette.greyBDB,
+          color: context.colorPalette.grey9D9,
         ),
         contentPadding: const EdgeInsetsDirectional.symmetric(horizontal: 5, vertical: 10).copyWith(start: 20),
         enabledBorder: OutlineInputBorder(

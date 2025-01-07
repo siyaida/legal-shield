@@ -46,7 +46,7 @@
   "back":"Back",
   "receivedCodeOnYourPhone":"You have received the code on your phone, please fill it in the following field",
   "codeHintText":"Enter your code here",
-  "didntReceiveCode":"Didn't receive the code? Send it again",
+  "didntReceiveCode":"Didn't receive the code? You can resend the code again after ",
   "enterTheCode":"Enter the code",
   "welcomeNashmi":"Welcome",
   "helloHello":"Hello, welcome",
@@ -184,6 +184,11 @@
   "startNow": "Start Now",
   "startNowLabel": "Start your journey with confidence and security with {appName}.",
   "orYouCan": "Or you can",
-  "browseAsGuest": "browse as guest."
+  "browseAsGuest": "browse as guest.",
+  "checkYourPhone": "Check your messages",
+  "checkPhoneLabel": "An OTP verification code has been sent to your phone via WhatsApp. Please enter the received code to log in.",
+  "congrats": "Congrats",
+  "congratsText": "The account has been successfully activated, you can now browse the application and use all the features without limits.",
+  "providerName": "Whats your name?"
 
 }

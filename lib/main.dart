@@ -126,7 +126,7 @@ class _MyAppState extends State<MyApp> {
             locale: Locale(appProvider.appLocale.languageCode),
             theme: MyTheme().materialTheme(context, seedColorScheme),
             // home: const AppNavBar(),
-            home: const LoginScreen(),
+            home: const LoginScreen(guestRoute: null),
           ),
         );
       },
