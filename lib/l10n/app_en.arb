@@ -189,6 +189,8 @@
   "checkPhoneLabel": "An OTP verification code has been sent to your phone via WhatsApp. Please enter the received code to log in.",
   "congrats": "Congrats",
   "congratsText": "The account has been successfully activated, you can now browse the application and use all the features without limits.",
-  "providerName": "Whats your name?"
+  "providerName": "Whats your name?",
+  "assistanceTitle": "Welcome to Your Legal Assistant",
+  "assistanceBody": "I am here to assist you with any legal questions or concerns. Start a conversation to get the help you need!"
 
 }

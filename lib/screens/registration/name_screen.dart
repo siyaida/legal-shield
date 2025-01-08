@@ -85,8 +85,6 @@ class _NameScreenState extends State<NameScreen> {
                 child: TitledTextField(
                   title: context.appLocalization.providerName,
                   child: BaseEditor(
-                    textAlign: TextAlign.center,
-                    hintText: "• • • • • •",
                     onChanged: (value) => _name = value,
                   ),
                 ),

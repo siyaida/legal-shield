@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/providers/user_provider.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
@@ -99,16 +100,29 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
               children: [
                 Expanded(
                   child: snapshot.docs.isEmpty
-                      ? const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.message),
-                            Padding(
-                              padding: EdgeInsets.only(top: 10, bottom: 5),
-                              child: Text("Send your first message"),
-                            ),
-                            Text("Once he approved you will start connecting"),
-                          ],
+                      ? Padding(
+                          padding: const EdgeInsets.all(kScreenMargin),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.message),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 10, top: 15),
+                                child: Text(
+                                  context.appLocalization.assistanceTitle,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                              Text(
+                                context.appLocalization.assistanceBody,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
                         )
                       : ListView.separated(
                           controller: _scrollController,
