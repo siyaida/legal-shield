@@ -11,9 +11,12 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/providers/user_provider.dart';
+import 'package:legal_shield/screens/app_nav_bar.dart';
 import 'package:legal_shield/screens/registration/login_screen.dart';
+import 'package:legal_shield/screens/registration/name_screen.dart';
 import 'package:legal_shield/utils/enums.dart';
 import 'package:legal_shield/utils/my_theme.dart';
+import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
 import 'package:provider/provider.dart';
 
@@ -61,26 +64,27 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  // UserProvider get _userProvider => context.userProvider;
-  //
-  // Widget _toggleRoute(BuildContext context) {
-  //   // if (kDebugMode) {
-  //   //   return const KhaledScreen(providerId: '');
-  //   // }
-  //   if (_userProvider.isAuthenticated) {
-  //     // if (MySharedPreferences.user?.phone == null) {
-  //     //   return CreateAccountScreen(
-  //     //     guestRoute: null,
-  //     //     user: MySharedPreferences.user,
-  //     //   );
-  //     // }
-  //     return const AppNavBar();
-  //   } else if (MySharedPreferences.passedIntro) {
-  //     return const RegistrationScreen();
-  //   } else {
-  //     return const IntroScreen();
-  //   }
-  // }
+  UserProvider get _userProvider => context.userProvider;
+
+  Widget _toggleRoute(BuildContext context) {
+    // if (kDebugMode) {
+    //   return const KhaledScreen(providerId: '');
+    // }
+    if (_userProvider.isAuthenticated) {
+      if (MySharedPreferences.user != null && MySharedPreferences.user?.phone == null) {
+        return NameScreen(
+          guestRoute: null,
+          user: MySharedPreferences.user!,
+          isLogin: false,
+        );
+      }
+      return const AppNavBar();
+    } else if (MySharedPreferences.passedIntro) {
+      return const LoginScreen(guestRoute: null);
+    } else {
+      return const AppNavBar();
+    }
+  }
 
   @override
   void initState() {
