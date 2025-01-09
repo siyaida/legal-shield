@@ -5,4 +5,8 @@ class MyImages {
   static const String kaabaBackground = '${_path}kaaba_background.png';
   static const String robot = '${_path}robot.png';
   static const String intro1 = '${_path}intro_1.png';
+  static const String intro2 = '${_path}intro_2.png';
+  static const String intro3 = '${_path}intro_3.png';
+  static const String intro4 = '${_path}intro_4.png';
+  static const String intro5 = '${_path}intro_5.png';
 }

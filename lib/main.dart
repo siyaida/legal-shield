@@ -12,6 +12,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/providers/user_provider.dart';
 import 'package:legal_shield/screens/app_nav_bar.dart';
+import 'package:legal_shield/screens/intro_screen.dart';
 import 'package:legal_shield/screens/registration/login_screen.dart';
 import 'package:legal_shield/screens/registration/name_screen.dart';
 import 'package:legal_shield/utils/enums.dart';
@@ -129,8 +130,8 @@ class _MyAppState extends State<MyApp> {
             supportedLocales: AppLocalizations.supportedLocales,
             locale: Locale(appProvider.appLocale.languageCode),
             theme: MyTheme().materialTheme(context, seedColorScheme),
-            home: _toggleRoute(context),
-            // home: const LoginScreen(guestRoute: null),
+            // home: _toggleRoute(context),
+            home: IntroScreen(),
           ),
         );
       },

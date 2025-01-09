@@ -191,6 +191,17 @@
   "congratsText": "The account has been successfully activated, you can now browse the application and use all the features without limits.",
   "providerName": "Whats your name?",
   "assistanceTitle": "Welcome to Your Legal Assistant",
-  "assistanceBody": "I am here to assist you with any legal questions or concerns. Start a conversation to get the help you need!"
+  "assistanceBody": "I am here to assist you with any legal questions or concerns. Start a conversation to get the help you need!",
+  "intro1Title": "Welcome to Legal Shield",
+  "intro1Body": "Your comprehensive legal guide for Hajj and Umrah, ensuring you a safe and secure journey.",
+  "intro2Title": "Learn About Laws and Regulations",
+  "intro2Body": "Easily discover all the laws and regulations governing Hajj and Umrah in one place.",
+  "intro3Title": "Get Legal Insurance",
+  "intro3Body": "Request legal insurance tailored to protect your rights during Hajj and Umrah.",
+  "intro4Title": "Your Legal Inquiries in One Step",
+  "intro4Body": "Connect with AI designed to provide accurate and instant answers to your legal questions about Hajj and Umrah.",
+  "intro5Title": "Choose Wisely",
+  "intro5Body": "Learn about officially approved companies offering reliable Hajj and Umrah services. Start your journey with confidence and security through Legal Shield."
+
 
 }

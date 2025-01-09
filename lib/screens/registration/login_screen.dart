@@ -6,6 +6,7 @@ import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/phone_field.dart';
+import 'package:legal_shield/widgets/skip_button.dart';
 import 'package:legal_shield/widgets/stretch_button.dart';
 
 import '../../models/user/user_model.dart';
@@ -73,13 +74,10 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          TextButton(
+          SkipButton(
             onPressed: () {
               _signInAnonymously(context);
             },
-            child: Text(
-              context.appLocalization.skip,
-            ),
           ),
         ],
       ),
