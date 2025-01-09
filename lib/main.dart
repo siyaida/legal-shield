@@ -42,7 +42,7 @@ Future<void> main() async {
   );
   // MySharedPreferences.clearStorage();
   // await FirebaseAuth.instance.signOut();
-  // MySharedPreferences.isPassedIntro = false;
+  // MySharedPreferences.passedIntro = false;
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   FirebaseMessaging.onBackgroundMessage(onBackgroundMessage);
   runApp(
