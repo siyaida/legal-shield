@@ -51,10 +51,10 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
           response = http.Response(jsonEncode(OtpModel().toJson()), 200);
         } else {
           response = await http.post(
-            Uri.parse('https://api.doverifyit.com/api/otp-check/7420357483'),
+            Uri.parse('https://api.doverifyit.com/api/otp-check/8557603931'),
             headers: {
               'Content-Type': 'application/json',
-              "Authorization": "268|uyNFOauOd1gKanzGqLWW4AmDMxTPoeXZU5hxaLwrqztc6aV8sdT43ewA19Sx",
+              "Authorization": "730|v4uGHvUu9Zc956OLiF8HiUDYwbZbbxupAZ6kaQlHIzHmoQx2rZma2EtM3ArY",
             },
             body: jsonEncode({
               "otp": "$_otp",

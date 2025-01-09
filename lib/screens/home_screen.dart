@@ -112,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                       foregroundColor: context.colorPalette.white,
                       backgroundColor: context.colorPalette.primary,
                       onPressed: () {
-                        final number = "${context.getDialCode(kFallBackCountryCode)}${791595029}";
+                        final number = "${context.getDialCode(kFallBackCountryCode)}${566671537}";
                         LauncherService.lunch(context, Platform.isAndroid ? "https://wa.me/$number/" : "https://api.whatsapp.com/send?phone=$number");
                       },
                       text: context.appLocalization.requestLegalProtection,
