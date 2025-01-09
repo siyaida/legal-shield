@@ -1,5 +1,6 @@
 import 'package:algoliasearch/algoliasearch.dart';
 import 'package:flutter/material.dart';
+import 'package:legal_shield/screens/provider/provider_details_screen.dart';
 
 import '../../alerts/errors/app_error_widget.dart';
 import '../../utils/app_constants.dart';
@@ -113,12 +114,12 @@ class _ProvidersSearchScreenState extends State<ProvidersSearchScreen> {
                     final element = providers[index];
                     return ListTile(
                       onTap: () {
-                        // context.navigate((context) {
-                        //   return ProviderScreen(
-                        //     provider: null,
-                        //     id: element.id,
-                        //   );
-                        // });
+                        context.navigate((context) {
+                          return ProviderDetailsScreen(
+                            provider: null,
+                            id: element.id,
+                          );
+                        });
                       },
                       leading: CustomNetworkImage(
                         element.thumbnail,
