@@ -18,7 +18,7 @@ class UserModel with _$UserModel {
     String? provider,
     String? phoneCountryCode,
     @Default(false) bool blocked,
-    @Default(LanguageEnum.english) String languageCode,
+    @Default(LanguageEnum.arabic) String languageCode,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
