@@ -3,6 +3,7 @@ import 'package:legal_shield/models/intro_model.dart';
 import 'package:legal_shield/screens/registration/login_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
+import 'package:legal_shield/utils/shared_pref.dart';
 import 'package:legal_shield/widgets/custom_smoth_indicator.dart';
 import 'package:legal_shield/widgets/stretch_button.dart';
 
@@ -59,6 +60,7 @@ class _IntroScreenState extends State<IntroScreen> {
         actions: [
           SkipButton(
             onPressed: () {
+              MySharedPreferences.passedIntro = true;
               context.pushAndRemoveUntil((context) {
                 return const LoginScreen(
                   guestRoute: null,
@@ -72,6 +74,7 @@ class _IntroScreenState extends State<IntroScreen> {
         child: StretchedButton(
           child: Text(context.appLocalization.login),
           onPressed: () {
+            MySharedPreferences.passedIntro = true;
             context.navigate((context) {
               return const LoginScreen(
                 guestRoute: null,

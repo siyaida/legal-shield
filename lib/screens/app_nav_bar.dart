@@ -57,15 +57,15 @@ class _AppNavBarState extends State<AppNavBar> {
   }
 
   void _onSelect(index) {
-    if (index == 0) {
-      _changeIndex(index);
-    } else {
+    if (index == 1) {
       _userProvider.handleGuest(
         context,
         action: () {
           _changeIndex(index);
         },
       );
+    } else {
+      _changeIndex(index);
     }
   }
 
@@ -114,11 +114,10 @@ class _AppNavBarState extends State<AppNavBar> {
             ? BottomAppBar(
                 height: 60,
                 padding: const EdgeInsets.symmetric(vertical: 5, horizontal: kScreenMargin),
-                child: GestureDetector(
-                  onTap: () {
+                child: AiHomeButton(
+                  onPressed: () {
                     _onSelect(1);
                   },
-                  child: const AiHomeButton(),
                 ),
               )
             : null,

@@ -28,7 +28,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
   Widget _checkIcon(BuildContext context) => FaIcon(
         FontAwesomeIcons.check,
-        color: context.colorScheme.primary,
+        color: context.colorScheme.onPrimary,
       );
 
   void _submit(BuildContext context, String langCode) {
@@ -72,7 +72,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
       body: Theme(
         data: Theme.of(context).copyWith(
           listTileTheme: ListTileThemeData(
-            tileColor: context.colorScheme.primaryContainer,
+            tileColor: context.colorPalette.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(MyTheme.radiusPrimary),
             ),

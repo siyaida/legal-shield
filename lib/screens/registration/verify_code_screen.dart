@@ -4,6 +4,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
@@ -91,11 +92,16 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
   @override
   Widget build(BuildContext context) {
     return KaabaScaffold(
+      alignment: const Alignment(0, 0.7),
       appBar: AppBar(),
       bottomNavigationBar: BottomAppBar(
         child: StretchedButton(
           child: Text(context.appLocalization.confirm),
           onPressed: () {
+            if (_otp == null || _otp!.length < 6) {
+              Fluttertoast.showToast(msg: context.appLocalization.enterOtp);
+              return;
+            }
             _verify(context);
           },
         ),

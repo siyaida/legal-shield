@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/helper/separator.dart';
+import 'package:legal_shield/screens/policy_screen.dart';
+import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_theme.dart';
+import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/arrow_forward.dart';
 import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
@@ -21,6 +25,20 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  void _showDeleteAccountDialog(BuildContext context) {
+    context
+        .showDialog(
+      titleText: context.appLocalization.deleteAccountTitle,
+      bodyText: context.appLocalization.deleteAccountBody,
+      warning: true,
+    )
+        .then((value) {
+      if (value != null && context.mounted) {
+        context.userProvider.deleteAccount(context);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return KaabaScaffold(
@@ -61,6 +79,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ListTile(
                     onTap: () {
                       context.navigate((context) {
+                        return const PolicyScreen(
+                          id: PolicyDocuments.termsOfUse,
+                        );
+                      });
+                    },
+                    leading: const CustomSvg(MyIcons.tickCircle),
+                    title: Text(
+                      context.appLocalization.termsAndConditions,
+                    ),
+                    trailing: const ArrowForward(),
+                  ),
+                  ListTile(
+                    onTap: () {
+                      context.navigate((context) {
+                        return const PolicyScreen(
+                          id: PolicyDocuments.privacyPolicy,
+                        );
+                      });
+                    },
+                    leading: const CustomSvg(MyIcons.information),
+                    title: Text(
+                      context.appLocalization.privacyPolicy,
+                    ),
+                    trailing: const ArrowForward(),
+                  ),
+                  ListTile(
+                    onTap: () {
+                      context.navigate((context) {
                         return const LanguageScreen();
                       });
                     },
@@ -70,6 +116,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     trailing: const ArrowForward(),
                   ),
+                  if (context.userProvider.isAuthenticated)
+                    ListTile(
+                      onTap: () {
+                        _showDeleteAccountDialog(context);
+                      },
+                      leading: const CustomSvg(MyIcons.profileDelete),
+                      title: Text(
+                        context.appLocalization.deleteAccount,
+                      ),
+                      trailing: const ArrowForward(),
+                    ),
                 ].separator(const SizedBox(height: 10)).toList(),
               ),
             ),

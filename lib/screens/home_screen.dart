@@ -1,10 +1,14 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/policy_screen.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
+import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
@@ -17,6 +21,7 @@ import 'package:legal_shield/widgets/notifications_button.dart';
 import 'package:legal_shield/widgets/provider_card.dart';
 import 'package:legal_shield/widgets/user_selector.dart';
 
+import '../helper/launcher_service.dart';
 import '../network/api_service.dart';
 import '../network/my_fields.dart';
 import '../widgets/ads_carousel.dart';
@@ -57,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
           final ads = snapshot.data![0] as List<AdModel>;
           final providers = snapshot.data![1] as List<ProviderModel>;
           return KaabaScaffold(
-            alignment: const Alignment(0, 0.6),
+            alignment: const Alignment(0, 0.8),
             appBar: AppBar(
               leadingWidth: 400,
               leading: Padding(
@@ -106,14 +111,21 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                     child: BaseIconButton(
                       foregroundColor: context.colorPalette.white,
                       backgroundColor: context.colorPalette.primary,
-                      onPressed: () {},
+                      onPressed: () {
+                        final number = "${context.getDialCode(kFallBackCountryCode)}${791595029}";
+                        LauncherService.lunch(context, Platform.isAndroid ? "https://wa.me/$number/" : "https://api.whatsapp.com/send?phone=$number");
+                      },
                       text: context.appLocalization.requestLegalProtection,
                       icon: MyIcons.shieldCheck,
                     ),
                   ),
                   Expanded(
                     child: BaseIconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.navigate((context) {
+                          return const PolicyScreen(id: PolicyDocuments.laws);
+                        });
+                      },
                       foregroundColor: context.colorPalette.secondary,
                       backgroundColor: context.colorPalette.grey8E8,
                       text: context.appLocalization.lawsAndRegulations,

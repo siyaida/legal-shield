@@ -5,13 +5,19 @@ import 'package:legal_shield/widgets/custom_svg.dart';
 import 'package:legal_shield/widgets/stretch_button.dart';
 
 class AiHomeButton extends StatelessWidget {
-  const AiHomeButton({super.key});
+  final VoidCallback onPressed;
+
+  const AiHomeButton({
+    super.key,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
     return StretchedButton(
       backgroundColor: context.colorPalette.grey8E8,
       padding: const EdgeInsets.symmetric(horizontal: 10),
+      onPressed: onPressed,
       child: Row(
         children: [
           const CustomSvg(MyIcons.messagesMixed),
@@ -27,7 +33,6 @@ class AiHomeButton extends StatelessWidget {
           const CustomSvg(MyIcons.sendMixed),
         ],
       ),
-      onPressed: () {},
     );
   }
 }

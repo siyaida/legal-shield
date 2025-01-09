@@ -22,4 +22,10 @@ class MyIcons {
   static const String translate = '${_path}translate.svg';
   static const String profileFilled = '${_path}profile_filled.svg';
   static const String profile = '${_path}profile.svg';
+  static const String tickCircle = '${_path}tick-circle.svg';
+  static const String information = '${_path}information.svg';
+  static const String messages2 = '${_path}messages-2.svg';
+  static const String danger = '${_path}danger.svg';
+  static const String profileDelete = '${_path}profile-delete.svg';
+  static const String send = '${_path}send.svg';
 }

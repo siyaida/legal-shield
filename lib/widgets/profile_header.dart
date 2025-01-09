@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:legal_shield/screens/registration/login_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/stretch_button.dart';
@@ -73,7 +74,7 @@ class ProfileHeader extends StatelessWidget {
                       style: style,
                     ),
                     Text(
-                      "${user!.displayName!} 👋",
+                      "${user?.displayName ?? context.appLocalization.ourGuest} 👋",
                       style: style.copyWith(
                         color: context.colorPalette.primary,
                       ),
@@ -96,10 +97,11 @@ class ProfileHeader extends StatelessWidget {
                     } else {
                       return StretchedButton(
                         onPressed: () {
-                          // context.navigate((context) {
-                          //   return Reg
-                          // })
+                          context.navigate((context) {
+                            return const LoginScreen(guestRoute: null);
+                          });
                         },
+                        backgroundColor: context.colorPalette.primary,
                         child: Text(context.appLocalization.login),
                       );
                     }

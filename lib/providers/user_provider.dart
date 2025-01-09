@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/models/message/message_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/registration/login_screen.dart';
 import 'package:legal_shield/screens/registration/name_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
@@ -171,7 +172,7 @@ class UserProvider extends ChangeNotifier {
     MySharedPreferences.clearStorage();
     notifyListeners();
     if (context.mounted) {
-      // context.pushAndRemoveUntil((context) => const RegistrationScreen());
+      context.pushAndRemoveUntil((context) => const LoginScreen(guestRoute: null));
     }
   }
 
@@ -280,20 +281,20 @@ class UserProvider extends ChangeNotifier {
     if (isAuthenticated) {
       action();
     } else {
-      // context.navigate(
-      //   (context) {
-      // return const RegistrationScreen(
-      //   guestRoute: kLoginRouteName,
-      //   showGuestButton: false,
-      // );
-      //   },
-      //   name: kLoginRouteName,
-      //   fullscreenDialog: true,
-      // ).then((value) {
-      //   if (isAuthenticated) {
-      //     action();
-      //   }
-      // });
+      context.navigate(
+        (context) {
+          return const LoginScreen(
+            guestRoute: kLoginRouteName,
+            // showGuestButton: false,
+          );
+        },
+        name: kLoginRouteName,
+        fullscreenDialog: true,
+      ).then((value) {
+        if (isAuthenticated) {
+          action();
+        }
+      });
     }
   }
 }

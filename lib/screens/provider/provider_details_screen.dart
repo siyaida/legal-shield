@@ -204,7 +204,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                   onComplete: (context, snapshot) {
                     final providers = snapshot.data!.docs;
                     if (providers.isEmpty) {
-                      return SizedBox.shrink();
+                      return const SizedBox.shrink();
                     }
                     return ListBody(
                       children: [
