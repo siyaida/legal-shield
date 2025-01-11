@@ -6,6 +6,7 @@ import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
+import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../helper/my_factory.dart';
@@ -70,6 +71,16 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
 
   @override
   Widget build(BuildContext context) {
+    final emptyMessages = [
+      MessageModel(
+        prompt: context.appLocalization.emptyMsgPrompt1,
+        response: context.appLocalization.emptyMsgResponse1,
+      ),
+      MessageModel(
+        prompt: context.appLocalization.emptyMsgPrompt2,
+        response: context.appLocalization.emptyMsgResponse2,
+      ),
+    ];
     super.build(context);
     return CustomFirestoreQueryBuilder(
       query: _messagesRef.orderBy(MyFields.createTime, descending: true),
@@ -79,7 +90,7 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
           onTap: () {
             FocusScope.of(context).unfocus();
           },
-          child: Scaffold(
+          child: KaabaScaffold(
             appBar: AppBar(
               centerTitle: false,
               leadingWidth: 45,
@@ -103,25 +114,50 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
                       ? Padding(
                           padding: const EdgeInsets.all(kScreenMargin),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.message),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 10, top: 15),
-                                child: Text(
-                                  context.appLocalization.assistanceTitle,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
+                              Column(
+                                children: [
+                                  ChatBubble(
+                                    emptyMessages[0].prompt,
+                                    isMe: true,
                                   ),
-                                  textAlign: TextAlign.center,
-                                ),
+                                  ChatBubble(
+                                    emptyMessages[0].response,
+                                    isMe: false,
+                                  ),
+                                ],
                               ),
-                              Text(
-                                context.appLocalization.assistanceBody,
-                                textAlign: TextAlign.center,
+                              Column(
+                                children: [
+                                  ChatBubble(
+                                    emptyMessages[1].prompt,
+                                    isMe: true,
+                                  ),
+                                  ChatBubble(
+                                    emptyMessages[1].response,
+                                    isMe: false,
+                                  ),
+                                ],
                               ),
                             ],
+                            // children: [
+                            //   const Icon(Icons.message),
+                            //   Padding(
+                            //     padding: const EdgeInsets.only(bottom: 10, top: 15),
+                            //     child: Text(
+                            //       context.appLocalization.assistanceTitle,
+                            //       style: const TextStyle(
+                            //         fontWeight: FontWeight.bold,
+                            //         fontSize: 16,
+                            //       ),
+                            //       textAlign: TextAlign.center,
+                            //     ),
+                            //   ),
+                            //   Text(
+                            //     context.appLocalization.assistanceBody,
+                            //     textAlign: TextAlign.center,
+                            //   ),
+                            // ],
                           ),
                         )
                       : ListView.separated(
