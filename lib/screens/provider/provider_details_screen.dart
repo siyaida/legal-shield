@@ -7,6 +7,7 @@ import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
+import 'package:legal_shield/widgets/image_viewer.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
 
 import '../../alerts/errors/app_error_widget.dart';
@@ -160,16 +161,25 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                               icon: MyIcons.call,
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: BaseIconButton(
-                              onPressed: () {},
-                              text: context.appLocalization.companyVlog,
-                              backgroundColor: context.colorPalette.greyADA,
-                              foregroundColor: context.colorPalette.black030,
-                              icon: MyIcons.documentDownload,
+                          if (provider.vlogImageURL != null) ...[
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: BaseIconButton(
+                                onPressed: () {
+                                  context.navigate(
+                                    (context) {
+                                      return ImageViewer(provider.vlogImageURL!);
+                                    },
+                                    fullscreenDialog: true,
+                                  );
+                                },
+                                text: context.appLocalization.companyVlog,
+                                backgroundColor: context.colorPalette.greyADA,
+                                foregroundColor: context.colorPalette.black030,
+                                icon: MyIcons.documentDownload,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
