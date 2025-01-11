@@ -17,7 +17,7 @@ _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
       provider: json['provider'] as String?,
       phoneCountryCode: json['phoneCountryCode'] as String?,
       blocked: json['blocked'] as bool? ?? false,
-      languageCode: json['languageCode'] as String? ?? LanguageEnum.english,
+      languageCode: json['languageCode'] as String? ?? LanguageEnum.arabic,
     );
 
 Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) =>

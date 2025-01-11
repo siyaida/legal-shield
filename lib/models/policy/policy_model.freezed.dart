@@ -30,6 +30,22 @@ mixin _$PolicyModel {
   set titleEn(String? value) => throw _privateConstructorUsedError;
   String? get titleAr => throw _privateConstructorUsedError;
   set titleAr(String? value) => throw _privateConstructorUsedError;
+  String? get contentUr => throw _privateConstructorUsedError;
+  set contentUr(String? value) => throw _privateConstructorUsedError;
+  String? get contentFr => throw _privateConstructorUsedError;
+  set contentFr(String? value) => throw _privateConstructorUsedError;
+  String? get contentTr => throw _privateConstructorUsedError;
+  set contentTr(String? value) => throw _privateConstructorUsedError;
+  String? get contentFa => throw _privateConstructorUsedError;
+  set contentFa(String? value) => throw _privateConstructorUsedError;
+  String? get titleUr => throw _privateConstructorUsedError;
+  set titleUr(String? value) => throw _privateConstructorUsedError;
+  String? get titleFr => throw _privateConstructorUsedError;
+  set titleFr(String? value) => throw _privateConstructorUsedError;
+  String? get titleTr => throw _privateConstructorUsedError;
+  set titleTr(String? value) => throw _privateConstructorUsedError;
+  String? get titleFa => throw _privateConstructorUsedError;
+  set titleFa(String? value) => throw _privateConstructorUsedError;
 
   /// Serializes this PolicyModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -52,7 +68,15 @@ abstract class $PolicyModelCopyWith<$Res> {
       String? contentEn,
       String? contentAr,
       String? titleEn,
-      String? titleAr});
+      String? titleAr,
+      String? contentUr,
+      String? contentFr,
+      String? contentTr,
+      String? contentFa,
+      String? titleUr,
+      String? titleFr,
+      String? titleTr,
+      String? titleFa});
 }
 
 /// @nodoc
@@ -75,6 +99,14 @@ class _$PolicyModelCopyWithImpl<$Res, $Val extends PolicyModel>
     Object? contentAr = freezed,
     Object? titleEn = freezed,
     Object? titleAr = freezed,
+    Object? contentUr = freezed,
+    Object? contentFr = freezed,
+    Object? contentTr = freezed,
+    Object? contentFa = freezed,
+    Object? titleUr = freezed,
+    Object? titleFr = freezed,
+    Object? titleTr = freezed,
+    Object? titleFa = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -97,6 +129,38 @@ class _$PolicyModelCopyWithImpl<$Res, $Val extends PolicyModel>
           ? _value.titleAr
           : titleAr // ignore: cast_nullable_to_non_nullable
               as String?,
+      contentUr: freezed == contentUr
+          ? _value.contentUr
+          : contentUr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentFr: freezed == contentFr
+          ? _value.contentFr
+          : contentFr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentTr: freezed == contentTr
+          ? _value.contentTr
+          : contentTr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentFa: freezed == contentFa
+          ? _value.contentFa
+          : contentFa // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleUr: freezed == titleUr
+          ? _value.titleUr
+          : titleUr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleFr: freezed == titleFr
+          ? _value.titleFr
+          : titleFr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleTr: freezed == titleTr
+          ? _value.titleTr
+          : titleTr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleFa: freezed == titleFa
+          ? _value.titleFa
+          : titleFa // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -114,7 +178,15 @@ abstract class _$$PolicyModelImplCopyWith<$Res>
       String? contentEn,
       String? contentAr,
       String? titleEn,
-      String? titleAr});
+      String? titleAr,
+      String? contentUr,
+      String? contentFr,
+      String? contentTr,
+      String? contentFa,
+      String? titleUr,
+      String? titleFr,
+      String? titleTr,
+      String? titleFa});
 }
 
 /// @nodoc
@@ -135,6 +207,14 @@ class __$$PolicyModelImplCopyWithImpl<$Res>
     Object? contentAr = freezed,
     Object? titleEn = freezed,
     Object? titleAr = freezed,
+    Object? contentUr = freezed,
+    Object? contentFr = freezed,
+    Object? contentTr = freezed,
+    Object? contentFa = freezed,
+    Object? titleUr = freezed,
+    Object? titleFr = freezed,
+    Object? titleTr = freezed,
+    Object? titleFa = freezed,
   }) {
     return _then(_$PolicyModelImpl(
       id: freezed == id
@@ -157,6 +237,38 @@ class __$$PolicyModelImplCopyWithImpl<$Res>
           ? _value.titleAr
           : titleAr // ignore: cast_nullable_to_non_nullable
               as String?,
+      contentUr: freezed == contentUr
+          ? _value.contentUr
+          : contentUr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentFr: freezed == contentFr
+          ? _value.contentFr
+          : contentFr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentTr: freezed == contentTr
+          ? _value.contentTr
+          : contentTr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentFa: freezed == contentFa
+          ? _value.contentFa
+          : contentFa // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleUr: freezed == titleUr
+          ? _value.titleUr
+          : titleUr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleFr: freezed == titleFr
+          ? _value.titleFr
+          : titleFr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleTr: freezed == titleTr
+          ? _value.titleTr
+          : titleTr // ignore: cast_nullable_to_non_nullable
+              as String?,
+      titleFa: freezed == titleFa
+          ? _value.titleFa
+          : titleFa // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -165,7 +277,19 @@ class __$$PolicyModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$PolicyModelImpl implements _PolicyModel {
   _$PolicyModelImpl(
-      {this.id, this.contentEn, this.contentAr, this.titleEn, this.titleAr});
+      {this.id,
+      this.contentEn,
+      this.contentAr,
+      this.titleEn,
+      this.titleAr,
+      this.contentUr,
+      this.contentFr,
+      this.contentTr,
+      this.contentFa,
+      this.titleUr,
+      this.titleFr,
+      this.titleTr,
+      this.titleFa});
 
   factory _$PolicyModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PolicyModelImplFromJson(json);
@@ -180,10 +304,26 @@ class _$PolicyModelImpl implements _PolicyModel {
   String? titleEn;
   @override
   String? titleAr;
+  @override
+  String? contentUr;
+  @override
+  String? contentFr;
+  @override
+  String? contentTr;
+  @override
+  String? contentFa;
+  @override
+  String? titleUr;
+  @override
+  String? titleFr;
+  @override
+  String? titleTr;
+  @override
+  String? titleFa;
 
   @override
   String toString() {
-    return 'PolicyModel(id: $id, contentEn: $contentEn, contentAr: $contentAr, titleEn: $titleEn, titleAr: $titleAr)';
+    return 'PolicyModel(id: $id, contentEn: $contentEn, contentAr: $contentAr, titleEn: $titleEn, titleAr: $titleAr, contentUr: $contentUr, contentFr: $contentFr, contentTr: $contentTr, contentFa: $contentFa, titleUr: $titleUr, titleFr: $titleFr, titleTr: $titleTr, titleFa: $titleFa)';
   }
 
   /// Create a copy of PolicyModel
@@ -208,7 +348,15 @@ abstract class _PolicyModel implements PolicyModel {
       String? contentEn,
       String? contentAr,
       String? titleEn,
-      String? titleAr}) = _$PolicyModelImpl;
+      String? titleAr,
+      String? contentUr,
+      String? contentFr,
+      String? contentTr,
+      String? contentFa,
+      String? titleUr,
+      String? titleFr,
+      String? titleTr,
+      String? titleFa}) = _$PolicyModelImpl;
 
   factory _PolicyModel.fromJson(Map<String, dynamic> json) =
       _$PolicyModelImpl.fromJson;
@@ -228,6 +376,30 @@ abstract class _PolicyModel implements PolicyModel {
   @override
   String? get titleAr;
   set titleAr(String? value);
+  @override
+  String? get contentUr;
+  set contentUr(String? value);
+  @override
+  String? get contentFr;
+  set contentFr(String? value);
+  @override
+  String? get contentTr;
+  set contentTr(String? value);
+  @override
+  String? get contentFa;
+  set contentFa(String? value);
+  @override
+  String? get titleUr;
+  set titleUr(String? value);
+  @override
+  String? get titleFr;
+  set titleFr(String? value);
+  @override
+  String? get titleTr;
+  set titleTr(String? value);
+  @override
+  String? get titleFa;
+  set titleFa(String? value);
 
   /// Create a copy of PolicyModel
   /// with the given fields replaced by the non-null parameter values.

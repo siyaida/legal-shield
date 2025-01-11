@@ -15,6 +15,7 @@ _$ProviderModelImpl _$$ProviderModelImplFromJson(Map<String, dynamic> json) =>
       descriptionEn: json['descriptionEn'] as String?,
       descriptionAr: json['descriptionAr'] as String?,
       thumbnail: json['thumbnail'] as String?,
+      vlogImageURL: json['vlogImageURL'] as String?,
       state: json['state'] == null
           ? null
           : LightStateModel.fromJson(json['state'] as Map<String, dynamic>),
@@ -41,6 +42,7 @@ Map<String, dynamic> _$$ProviderModelImplToJson(_$ProviderModelImpl instance) =>
       'descriptionEn': instance.descriptionEn,
       'descriptionAr': instance.descriptionAr,
       'thumbnail': instance.thumbnail,
+      'vlogImageURL': instance.vlogImageURL,
       'state': instance.state?.toJson(),
       'city': instance.city?.toJson(),
       'fileName': instance.fileName,

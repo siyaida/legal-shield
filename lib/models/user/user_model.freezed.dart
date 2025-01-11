@@ -245,7 +245,7 @@ class _$UserModelImpl implements _UserModel {
       this.provider,
       this.phoneCountryCode,
       this.blocked = false,
-      this.languageCode = LanguageEnum.english});
+      this.languageCode = LanguageEnum.arabic});
 
   factory _$UserModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserModelImplFromJson(json);

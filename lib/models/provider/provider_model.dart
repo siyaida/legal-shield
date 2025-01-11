@@ -19,6 +19,7 @@ class ProviderModel with _$ProviderModel {
     String? descriptionEn,
     String? descriptionAr,
     String? thumbnail,
+    String? vlogImageURL,
     LightStateModel? state,
     LightCityModel? city,
     String? fileName,

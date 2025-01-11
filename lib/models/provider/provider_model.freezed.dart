@@ -36,6 +36,8 @@ mixin _$ProviderModel {
   set descriptionAr(String? value) => throw _privateConstructorUsedError;
   String? get thumbnail => throw _privateConstructorUsedError;
   set thumbnail(String? value) => throw _privateConstructorUsedError;
+  String? get vlogImageURL => throw _privateConstructorUsedError;
+  set vlogImageURL(String? value) => throw _privateConstructorUsedError;
   LightStateModel? get state => throw _privateConstructorUsedError;
   set state(LightStateModel? value) => throw _privateConstructorUsedError;
   LightCityModel? get city => throw _privateConstructorUsedError;
@@ -75,6 +77,7 @@ abstract class $ProviderModelCopyWith<$Res> {
       String? descriptionEn,
       String? descriptionAr,
       String? thumbnail,
+      String? vlogImageURL,
       LightStateModel? state,
       LightCityModel? city,
       String? fileName,
@@ -110,6 +113,7 @@ class _$ProviderModelCopyWithImpl<$Res, $Val extends ProviderModel>
     Object? descriptionEn = freezed,
     Object? descriptionAr = freezed,
     Object? thumbnail = freezed,
+    Object? vlogImageURL = freezed,
     Object? state = freezed,
     Object? city = freezed,
     Object? fileName = freezed,
@@ -146,6 +150,10 @@ class _$ProviderModelCopyWithImpl<$Res, $Val extends ProviderModel>
       thumbnail: freezed == thumbnail
           ? _value.thumbnail
           : thumbnail // ignore: cast_nullable_to_non_nullable
+              as String?,
+      vlogImageURL: freezed == vlogImageURL
+          ? _value.vlogImageURL
+          : vlogImageURL // ignore: cast_nullable_to_non_nullable
               as String?,
       state: freezed == state
           ? _value.state
@@ -237,6 +245,7 @@ abstract class _$$ProviderModelImplCopyWith<$Res>
       String? descriptionEn,
       String? descriptionAr,
       String? thumbnail,
+      String? vlogImageURL,
       LightStateModel? state,
       LightCityModel? city,
       String? fileName,
@@ -273,6 +282,7 @@ class __$$ProviderModelImplCopyWithImpl<$Res>
     Object? descriptionEn = freezed,
     Object? descriptionAr = freezed,
     Object? thumbnail = freezed,
+    Object? vlogImageURL = freezed,
     Object? state = freezed,
     Object? city = freezed,
     Object? fileName = freezed,
@@ -309,6 +319,10 @@ class __$$ProviderModelImplCopyWithImpl<$Res>
       thumbnail: freezed == thumbnail
           ? _value.thumbnail
           : thumbnail // ignore: cast_nullable_to_non_nullable
+              as String?,
+      vlogImageURL: freezed == vlogImageURL
+          ? _value.vlogImageURL
+          : vlogImageURL // ignore: cast_nullable_to_non_nullable
               as String?,
       state: freezed == state
           ? _value.state
@@ -353,6 +367,7 @@ class _$ProviderModelImpl implements _ProviderModel {
       this.descriptionEn,
       this.descriptionAr,
       this.thumbnail,
+      this.vlogImageURL,
       this.state,
       this.city,
       this.fileName,
@@ -380,6 +395,8 @@ class _$ProviderModelImpl implements _ProviderModel {
   @override
   String? thumbnail;
   @override
+  String? vlogImageURL;
+  @override
   LightStateModel? state;
   @override
   LightCityModel? city;
@@ -397,7 +414,7 @@ class _$ProviderModelImpl implements _ProviderModel {
 
   @override
   String toString() {
-    return 'ProviderModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, thumbnail: $thumbnail, state: $state, city: $city, fileName: $fileName, images: $images, geo: $geo, phoneCountryCode: $phoneCountryCode, phoneNum: $phoneNum)';
+    return 'ProviderModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, thumbnail: $thumbnail, vlogImageURL: $vlogImageURL, state: $state, city: $city, fileName: $fileName, images: $images, geo: $geo, phoneCountryCode: $phoneCountryCode, phoneNum: $phoneNum)';
   }
 
   /// Create a copy of ProviderModel
@@ -425,6 +442,7 @@ abstract class _ProviderModel implements ProviderModel {
       String? descriptionEn,
       String? descriptionAr,
       String? thumbnail,
+      String? vlogImageURL,
       LightStateModel? state,
       LightCityModel? city,
       String? fileName,
@@ -459,6 +477,9 @@ abstract class _ProviderModel implements ProviderModel {
   @override
   String? get thumbnail;
   set thumbnail(String? value);
+  @override
+  String? get vlogImageURL;
+  set vlogImageURL(String? value);
   @override
   LightStateModel? get state;
   set state(LightStateModel? value);

@@ -49,6 +49,8 @@ class ProviderCard extends StatelessWidget {
               style: TextStyle(
                 color: context.colorPalette.secondary,
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
             if (big)
               LocationWidget(
@@ -60,6 +62,8 @@ class ProviderCard extends StatelessWidget {
               style: TextStyle(
                 color: context.colorPalette.greyE6E,
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),

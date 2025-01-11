@@ -11,6 +11,14 @@ class PolicyModel with _$PolicyModel {
     String? contentAr,
     String? titleEn,
     String? titleAr,
+    String? contentUr,
+    String? contentFr,
+    String? contentTr,
+    String? contentFa,
+    String? titleUr,
+    String? titleFr,
+    String? titleTr,
+    String? titleFa,
   }) = _PolicyModel;
 
   factory PolicyModel.fromJson(Map<String, dynamic> json) => _$PolicyModelFromJson(json);
