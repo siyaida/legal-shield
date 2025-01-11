@@ -15,10 +15,12 @@ import '../app_nav_bar.dart';
 
 class LoginScreen extends StatefulWidget {
   final String? guestRoute;
+  final bool showGuestButton;
 
   const LoginScreen({
     super.key,
     required this.guestRoute,
+    this.showGuestButton = true,
   });
 
   @override
@@ -73,13 +75,15 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        actions: [
-          SkipButton(
-            onPressed: () {
-              _signInAnonymously(context);
-            },
-          ),
-        ],
+        actions: widget.showGuestButton
+            ? [
+                SkipButton(
+                  onPressed: () {
+                    _signInAnonymously(context);
+                  },
+                ),
+              ]
+            : null,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(kScreenMargin),
@@ -122,32 +126,33 @@ class _LoginScreenState extends State<LoginScreen> {
                 },
                 child: Text(context.appLocalization.startNow),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    context.appLocalization.orYouCan,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  MaterialButton(
-                    onPressed: () {
-                      _signInAnonymously(context);
-                    },
-                    padding: const EdgeInsetsDirectional.only(start: 4),
-                    child: Text(
-                      context.appLocalization.browseAsGuest,
-                      style: TextStyle(
+              if (widget.showGuestButton)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      context.appLocalization.orYouCan,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: context.colorPalette.primary,
                       ),
                     ),
-                  ),
-                ],
-              ),
+                    MaterialButton(
+                      onPressed: () {
+                        _signInAnonymously(context);
+                      },
+                      padding: const EdgeInsetsDirectional.only(start: 4),
+                      child: Text(
+                        context.appLocalization.browseAsGuest,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: context.colorPalette.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

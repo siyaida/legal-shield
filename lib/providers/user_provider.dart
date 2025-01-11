@@ -285,7 +285,7 @@ class UserProvider extends ChangeNotifier {
         (context) {
           return const LoginScreen(
             guestRoute: kLoginRouteName,
-            // showGuestButton: false,
+            showGuestButton: false,
           );
         },
         name: kLoginRouteName,
