@@ -40,8 +40,12 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
     _futures = ApiService.build(
       callBack: () async {
         final adsFuture = FirebaseFirestore.instance.ads.orderBy(MyFields.createdAt, descending: true).get().then((value) => value.docs.map((e) => e.data()).toList());
-        final providersFuture =
-            FirebaseFirestore.instance.providers.limit(10).orderBy(MyFields.createdAt, descending: true).get().then((value) => value.docs.map((e) => e.data()).toList());
+        final providersFuture = FirebaseFirestore.instance.providers
+            .limit(10)
+            .orderBy(MyFields.order)
+            .orderBy(MyFields.createdAt, descending: true)
+            .get()
+            .then((value) => value.docs.map((e) => e.data()).toList());
         return Future.wait([adsFuture, providersFuture]);
       },
     );

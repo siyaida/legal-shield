@@ -40,7 +40,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
         ),
       ),
       body: FirePaginator(
-        query: FirebaseFirestore.instance.providers.orderBy(MyFields.createdAt, descending: true),
+        query: FirebaseFirestore.instance.providers.orderBy(MyFields.order).orderBy(MyFields.createdAt, descending: true),
         builder: (context, snapshot) {
           // if (snapshot.docs.isEmpty) {
           //   return const NoResults();
