@@ -125,6 +125,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                       titleTextStyle: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
+                        fontFamily: MyTheme.fontFamily,
                         color: context.colorPalette.black030,
                       ),
                       title: Text(
