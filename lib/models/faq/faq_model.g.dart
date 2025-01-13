@@ -14,6 +14,7 @@ _$FaqModelImpl _$$FaqModelImplFromJson(Map<String, dynamic> json) =>
       questionAr: json['questionAr'] as String?,
       answerEn: json['answerEn'] as String?,
       answerAr: json['answerAr'] as String?,
+      order: (json['order'] as num?)?.toInt() ?? kOrder,
     );
 
 Map<String, dynamic> _$$FaqModelImplToJson(_$FaqModelImpl instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$$FaqModelImplToJson(_$FaqModelImpl instance) =>
       'questionAr': instance.questionAr,
       'answerEn': instance.answerEn,
       'answerAr': instance.answerAr,
+      'order': instance.order,
     };

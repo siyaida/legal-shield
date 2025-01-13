@@ -3,7 +3,7 @@ const kZeroErrorCode = 0;
 const kMapZoom = 14.0;
 const kFakeImage = 'https://buffer.com/cdn-cgi/image/w=1000,fit=contain,q=90,f=auto/library/content/images/size/w1200/2023/10/free-images.jpg';
 const kGuestId = "guest";
-const kOrder = 9999999;
+const kOrder = 999999999;
 const kAlgoliaApplicationId = '0CWQ0QS6VR';
 const kAlgoliaApiKey = '12c0c41c2521d122fd1dbff9ac9f968b';
 const String kOfferDocument = 'HVB9pU03MBuOlG9b0dxT';

@@ -8,6 +8,7 @@ import '../../network/fire_queries.dart';
 import '../../utils/base_extensions.dart';
 import '../../widgets/custom_future_builder.dart';
 import '../alerts/errors/app_error_widget.dart';
+import '../utils/app_constants.dart';
 
 class PolicyScreen extends StatefulWidget {
   final String id;
@@ -79,23 +80,24 @@ class _PolicyScreenState extends State<PolicyScreen> {
               textAR: snapshot.data!.data()!.titleAr!,
             )),
             actions: [
-              DropdownButton(
-                value: _selectedLanguage,
-                items: _languages.map((e) {
-                  final label = getLabel(e);
-                  return DropdownMenuItem(
-                    value: e,
-                    child: Text(
-                      context.isLTR ? label.$1 : label.$2,
-                    ),
-                  );
-                }).toList(),
-                onChanged: (value) {
-                  setState(() {
-                    _selectedLanguage = value!;
-                  });
-                },
-              ),
+              if (_policyId == PolicyDocuments.laws)
+                DropdownButton(
+                  value: _selectedLanguage,
+                  items: _languages.map((e) {
+                    final label = getLabel(e);
+                    return DropdownMenuItem(
+                      value: e,
+                      child: Text(
+                        context.isLTR ? label.$1 : label.$2,
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedLanguage = value!;
+                    });
+                  },
+                ),
             ],
           ),
           body: SingleChildScrollView(

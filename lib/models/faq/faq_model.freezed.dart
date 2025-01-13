@@ -34,6 +34,8 @@ mixin _$FaqModel {
   set answerEn(String? value) => throw _privateConstructorUsedError;
   String? get answerAr => throw _privateConstructorUsedError;
   set answerAr(String? value) => throw _privateConstructorUsedError;
+  int get order => throw _privateConstructorUsedError;
+  set order(int value) => throw _privateConstructorUsedError;
 
   /// Serializes this FaqModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -56,7 +58,8 @@ abstract class $FaqModelCopyWith<$Res> {
       String? questionEn,
       String? questionAr,
       String? answerEn,
-      String? answerAr});
+      String? answerAr,
+      int order});
 }
 
 /// @nodoc
@@ -80,6 +83,7 @@ class _$FaqModelCopyWithImpl<$Res, $Val extends FaqModel>
     Object? questionAr = freezed,
     Object? answerEn = freezed,
     Object? answerAr = freezed,
+    Object? order = null,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -106,6 +110,10 @@ class _$FaqModelCopyWithImpl<$Res, $Val extends FaqModel>
           ? _value.answerAr
           : answerAr // ignore: cast_nullable_to_non_nullable
               as String?,
+      order: null == order
+          ? _value.order
+          : order // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -124,7 +132,8 @@ abstract class _$$FaqModelImplCopyWith<$Res>
       String? questionEn,
       String? questionAr,
       String? answerEn,
-      String? answerAr});
+      String? answerAr,
+      int order});
 }
 
 /// @nodoc
@@ -146,6 +155,7 @@ class __$$FaqModelImplCopyWithImpl<$Res>
     Object? questionAr = freezed,
     Object? answerEn = freezed,
     Object? answerAr = freezed,
+    Object? order = null,
   }) {
     return _then(_$FaqModelImpl(
       id: freezed == id
@@ -169,6 +179,10 @@ class __$$FaqModelImplCopyWithImpl<$Res>
           ? _value.answerAr
           : answerAr // ignore: cast_nullable_to_non_nullable
               as String?,
+      order: null == order
+          ? _value.order
+          : order // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -182,7 +196,8 @@ class _$FaqModelImpl implements _FaqModel {
       this.questionEn,
       this.questionAr,
       this.answerEn,
-      this.answerAr});
+      this.answerAr,
+      this.order = kOrder});
 
   factory _$FaqModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$FaqModelImplFromJson(json);
@@ -200,10 +215,13 @@ class _$FaqModelImpl implements _FaqModel {
   String? answerEn;
   @override
   String? answerAr;
+  @override
+  @JsonKey()
+  int order;
 
   @override
   String toString() {
-    return 'FaqModel(id: $id, createdAt: $createdAt, questionEn: $questionEn, questionAr: $questionAr, answerEn: $answerEn, answerAr: $answerAr)';
+    return 'FaqModel(id: $id, createdAt: $createdAt, questionEn: $questionEn, questionAr: $questionAr, answerEn: $answerEn, answerAr: $answerAr, order: $order)';
   }
 
   /// Create a copy of FaqModel
@@ -229,7 +247,8 @@ abstract class _FaqModel implements FaqModel {
       String? questionEn,
       String? questionAr,
       String? answerEn,
-      String? answerAr}) = _$FaqModelImpl;
+      String? answerAr,
+      int order}) = _$FaqModelImpl;
 
   factory _FaqModel.fromJson(Map<String, dynamic> json) =
       _$FaqModelImpl.fromJson;
@@ -254,6 +273,9 @@ abstract class _FaqModel implements FaqModel {
   @override
   String? get answerAr;
   set answerAr(String? value);
+  @override
+  int get order;
+  set order(int value);
 
   /// Create a copy of FaqModel
   /// with the given fields replaced by the non-null parameter values.

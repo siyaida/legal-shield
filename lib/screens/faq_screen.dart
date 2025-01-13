@@ -25,7 +25,7 @@ class _FaqScreenState extends State<FaqScreen> {
   void _initializeQuery() {
     _faqsFuture = ApiService.build(
       callBack: () async {
-        return FirebaseFirestore.instance.faqs.orderBy(MyFields.createdAt, descending: true).get();
+        return FirebaseFirestore.instance.faqs.orderBy(MyFields.order).get();
       },
     );
   }
