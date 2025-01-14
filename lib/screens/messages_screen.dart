@@ -119,22 +119,10 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
                                 children: [
                                   ChatBubble(
                                     emptyMessages[0].prompt,
-                                    isMe: true,
+                                    isMe: false,
                                   ),
                                   ChatBubble(
                                     emptyMessages[0].response,
-                                    isMe: false,
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  ChatBubble(
-                                    emptyMessages[1].prompt,
-                                    isMe: true,
-                                  ),
-                                  ChatBubble(
-                                    emptyMessages[1].response,
                                     isMe: false,
                                   ),
                                 ],

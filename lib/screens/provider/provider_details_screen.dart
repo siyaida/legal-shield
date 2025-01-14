@@ -157,6 +157,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                                   'tel://${context.getDialCode(provider.phoneCountryCode)}${provider.phoneNum}',
                                 );
                               },
+                              fontWeight: FontWeight.w800,
                               backgroundColor: context.colorPalette.primary,
                               text: context.appLocalization.call,
                               icon: MyIcons.call,
@@ -174,6 +175,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                                     fullscreenDialog: true,
                                   );
                                 },
+                                fontWeight: FontWeight.w800,
                                 text: context.appLocalization.companyVlog,
                                 backgroundColor: context.colorPalette.greyADA,
                                 foregroundColor: context.colorPalette.black030,

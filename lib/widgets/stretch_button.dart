@@ -34,6 +34,10 @@ class StretchedButton extends StatelessWidget {
             minimumSize: const Size(600, 48),
             backgroundColor: backgroundColor ?? context.colorPalette.blackC0C,
             foregroundColor: foregroundColor,
+            textStyle: const TextStyle(
+              fontFamily: MyTheme.fontFamily,
+              fontWeight: FontWeight.w800,
+            ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(MyTheme.radiusSecondary),
             ),
