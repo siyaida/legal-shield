@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/city/city_model.dart';
+import '../models/state/state_model.dart';
 import '../models/user/user_model.dart';
 import 'app_constants.dart';
 import 'enums.dart';
@@ -30,6 +32,34 @@ class MySharedPreferences {
   static set user(UserModel? value) {
     value?.createdAt = null;
     _sharedPreferences.setString('user', jsonEncode(value?.toJson()));
+  }
+
+  static StateModel? get selectedState {
+    String? value = _sharedPreferences.getString('selectedState');
+    StateModel? model;
+    if (value != null && value.isNotEmpty && value != 'null') {
+      model = StateModel.fromJson(jsonDecode(value));
+    }
+    return model;
+  }
+
+  static set selectedState(StateModel? value) {
+    value?.createdAt = null;
+    _sharedPreferences.setString('selectedState', jsonEncode(value?.toJson()));
+  }
+
+  static CityModel? get selectedCity {
+    String? value = _sharedPreferences.getString('selectedCity');
+    CityModel? model;
+    if (value != null && value.isNotEmpty && value != 'null') {
+      model = CityModel.fromJson(jsonDecode(value));
+    }
+    return model;
+  }
+
+  static set selectedCity(CityModel? value) {
+    value?.createdAt = null;
+    _sharedPreferences.setString('selectedCity', jsonEncode(value?.toJson()));
   }
 
   static String get language => _sharedPreferences.getString('language') ?? LanguageEnum.arabic;

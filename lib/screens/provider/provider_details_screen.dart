@@ -238,6 +238,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                             },
                           ),
                         ),
+                        const SizedBox(height: 30),
                       ],
                     );
                   },
@@ -252,7 +253,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                     );
                   },
                 ),
-              )
+              ),
             ],
           ),
         );

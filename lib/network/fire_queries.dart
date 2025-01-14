@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:legal_shield/models/city/city_model.dart';
+import 'package:legal_shield/models/state/state_model.dart';
 
 import '../models/ad/ad_model.dart';
 import '../models/faq/faq_model.dart';
@@ -30,6 +32,16 @@ extension FireQueries on FirebaseFirestore {
 
   CollectionReference<FaqModel> get faqs => collection(MyCollections.faqs).withConverter<FaqModel>(
         fromFirestore: (snapshot, _) => FaqModel.fromJson(snapshot.data()!),
+        toFirestore: (snapshot, _) => snapshot.toJson(),
+      );
+
+  CollectionReference<StateModel> get states => collection(MyCollections.states).withConverter<StateModel>(
+        fromFirestore: (snapshot, _) => StateModel.fromJson(snapshot.data()!),
+        toFirestore: (snapshot, _) => snapshot.toJson(),
+      );
+
+  CollectionReference<CityModel> get cities => collection(MyCollections.states).withConverter<CityModel>(
+        fromFirestore: (snapshot, _) => CityModel.fromJson(snapshot.data()!),
         toFirestore: (snapshot, _) => snapshot.toJson(),
       );
 }

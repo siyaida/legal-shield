@@ -6,10 +6,28 @@ import 'package:legal_shield/models/country_code_model.dart';
 import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
 
+import '../models/city/city_model.dart';
+import '../models/state/state_model.dart';
+
 class AppProvider extends ChangeNotifier {
   Locale appLocale = Locale(MySharedPreferences.language);
   String appTheme = MySharedPreferences.theme;
   static String countryCode = MySharedPreferences.countryCode;
+  StateModel? selectedState = MySharedPreferences.selectedState;
+  CityModel? selectedCity = MySharedPreferences.selectedCity;
+  List<StateModel> states = [];
+  List<CityModel> cities = [];
+
+  void setValues({
+    required StateModel? s,
+    required CityModel? c,
+  }) {
+    selectedState = s;
+    MySharedPreferences.selectedState = s;
+    selectedCity = c;
+    MySharedPreferences.selectedCity = c;
+    notifyListeners();
+  }
 
   void setLanguage(
     BuildContext context, {
