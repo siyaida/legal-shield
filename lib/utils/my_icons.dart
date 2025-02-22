@@ -28,4 +28,7 @@ class MyIcons {
   static const String danger = '${_path}danger.svg';
   static const String profileDelete = '${_path}profile-delete.svg';
   static const String send = '${_path}send.svg';
+  static const String people = '${_path}people.svg';
+  static const String kaaba = '${_path}kaaba.svg';
+  static const String personalCard = '${_path}personal_card.svg';
 }

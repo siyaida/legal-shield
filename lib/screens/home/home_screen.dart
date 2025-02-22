@@ -6,6 +6,7 @@ import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/home/widgets/service_container.dart';
 import 'package:legal_shield/screens/policy_screen.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
 import 'package:legal_shield/utils/app_constants.dart';
@@ -17,14 +18,15 @@ import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/more_button.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 import 'package:legal_shield/widgets/provider_card.dart';
 import 'package:legal_shield/widgets/user_selector.dart';
 
-import '../helper/launcher_service.dart';
-import '../network/api_service.dart';
-import '../network/my_fields.dart';
-import '../widgets/ads_carousel.dart';
+import '../../helper/launcher_service.dart';
+import '../../network/api_service.dart';
+import '../../network/my_fields.dart';
+import '../../widgets/ads_carousel.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -146,25 +148,55 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                   ads: ads,
                 ),
                 BaseHeader(
-                  leading: const CustomSvg(MyIcons.verify),
                   contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
-                  title: Text(context.appLocalization.licensedCompanies),
-                  trailing: TextButton(
+                  title: Text(context.appLocalization.services),
+                  trailing: MoreButton(
                     onPressed: () {
                       context.navigate((context) {
                         return const ProvidersScreen();
                       });
                     },
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(context.appLocalization.more),
-                        Icon(
-                          Icons.arrow_forward_ios,
-                          color: context.colorPalette.secondary,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+                  child: Row(
+                    spacing: 15,
+                    children: [
+                      Expanded(
+                        child: ServiceContainer(
+                          icon: MyIcons.personalCard,
+                          label: context.appLocalization.governmentServices,
+                          onPressed: () {},
                         ),
-                      ],
-                    ),
+                      ),
+                      Expanded(
+                        child: ServiceContainer(
+                          icon: MyIcons.kaaba,
+                          label: context.appLocalization.hajjAndUmrah,
+                          onPressed: () {},
+                        ),
+                      ),
+                      Expanded(
+                        child: ServiceContainer(
+                          icon: MyIcons.personalCard,
+                          label: context.appLocalization.visitorsToSaudi,
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                BaseHeader(
+                  leading: const CustomSvg(MyIcons.verify),
+                  contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                  title: Text(context.appLocalization.licensedCompanies),
+                  trailing: MoreButton(
+                    onPressed: () {
+                      context.navigate((context) {
+                        return const ProvidersScreen();
+                      });
+                    },
                   ),
                 ),
                 SizedBox(

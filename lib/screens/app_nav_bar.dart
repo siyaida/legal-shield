@@ -12,7 +12,7 @@ import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 
 import '../widgets/ai_home_button.dart';
-import 'home_screen.dart';
+import 'home/home_screen.dart';
 
 final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
