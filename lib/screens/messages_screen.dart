@@ -93,16 +93,19 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
           child: KaabaScaffold(
             appBar: AppBar(
               centerTitle: false,
-              leadingWidth: 45,
-              leading: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 10),
-                child: Image.asset(
-                  MyImages.robot,
-                  width: 45,
-                  height: 45,
-                ),
+              title: Row(
+                children: [
+                  Image.asset(
+                    MyImages.robot,
+                    width: 45,
+                    height: 45,
+                  ),
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  Text(context.appLocalization.legalHelper),
+                ],
               ),
-              title: Text(context.appLocalization.legalHelper),
               actions: const [
                 NotificationsButton(),
               ],

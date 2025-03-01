@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:legal_shield/network/my_collections.dart';
 import 'package:legal_shield/notifications/cloud_messaging_service.dart';
 import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/providers/user_provider.dart';
@@ -35,7 +36,9 @@ class _AppNavBarState extends State<AppNavBar> {
   final screens = <Widget>[
     const HomeScreen(),
     const MessagesScreen(),
-    const FaqScreen(),
+    const FaqScreen(
+      collection: MyCollections.faqs,
+    ),
     const ProfileScreen(),
   ];
 

@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/network/api_service.dart';
-import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
@@ -13,7 +12,12 @@ import '../models/faq/faq_model.dart';
 import '../widgets/custom_future_builder.dart';
 
 class FaqScreen extends StatefulWidget {
-  const FaqScreen({super.key});
+  final String collection;
+
+  const FaqScreen({
+    super.key,
+    required this.collection,
+  });
 
   @override
   State<FaqScreen> createState() => _FaqScreenState();
@@ -25,7 +29,14 @@ class _FaqScreenState extends State<FaqScreen> {
   void _initializeQuery() {
     _faqsFuture = ApiService.build(
       callBack: () async {
-        return FirebaseFirestore.instance.faqs.orderBy(MyFields.order).get();
+        return FirebaseFirestore.instance
+            .collection(widget.collection)
+            .withConverter<FaqModel>(
+              fromFirestore: (snapshot, _) => FaqModel.fromJson(snapshot.data()!),
+              toFirestore: (snapshot, _) => snapshot.toJson(),
+            )
+            .orderBy(MyFields.order)
+            .get();
       },
     );
   }

@@ -5,9 +5,12 @@ import 'package:legal_shield/models/legal_advice/legal_advice_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/api_service.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/faq_screen.dart';
+import 'package:legal_shield/screens/messages_screen.dart';
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
+import 'package:legal_shield/widgets/info_button.dart';
 
 import '../../models/ad/ad_model.dart';
 import '../../models/policy/policy_model.dart';
@@ -106,6 +109,56 @@ class _ServicesScreenState extends State<ServicesScreen> {
             children: [
               AdsCarousel(
                 ads: ads,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(kScreenMargin),
+                child: Builder(
+                  builder: (context) {
+                    return ListBody(
+                      children: [
+                        Row(
+                          spacing: 10,
+                          children: [
+                            Expanded(
+                              child: InfoButton(
+                                onPressed: () {
+                                  context.navigate((context) {
+                                    return FaqScreen(
+                                      collection: widget.faqsCollection,
+                                    );
+                                  });
+                                },
+                                text: context.appLocalization.legalQuestions,
+                                icon: MyIcons.messageQuestion,
+                              ),
+                            ),
+                            Expanded(
+                              child: InfoButton(
+                                onPressed: () {
+                                  context.navigate((context) {
+                                    return const MessagesScreen();
+                                  });
+                                },
+                                text: context.appLocalization.smartGuide,
+                                icon: MyIcons.robot,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        InfoButton(
+                          onPressed: () {},
+                          backgroundColor: context.colorPalette.primary,
+                          foregroundColor: context.colorPalette.white,
+                          text: context.appLocalization.immediateLegalConsultation,
+                          icon: MyIcons.faqs,
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
               BaseHeader(
                 leading: const CustomSvg(MyIcons.judge),
