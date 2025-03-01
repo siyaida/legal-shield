@@ -275,7 +275,7 @@ class __$$PolicyModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$PolicyModelImpl implements _PolicyModel {
+class _$PolicyModelImpl extends _PolicyModel {
   _$PolicyModelImpl(
       {this.id,
       this.contentEn,
@@ -289,7 +289,8 @@ class _$PolicyModelImpl implements _PolicyModel {
       this.titleUr,
       this.titleFr,
       this.titleTr,
-      this.titleFa});
+      this.titleFa})
+      : super._();
 
   factory _$PolicyModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PolicyModelImplFromJson(json);
@@ -342,7 +343,7 @@ class _$PolicyModelImpl implements _PolicyModel {
   }
 }
 
-abstract class _PolicyModel implements PolicyModel {
+abstract class _PolicyModel extends PolicyModel {
   factory _PolicyModel(
       {String? id,
       String? contentEn,
@@ -357,6 +358,7 @@ abstract class _PolicyModel implements PolicyModel {
       String? titleFr,
       String? titleTr,
       String? titleFa}) = _$PolicyModelImpl;
+  _PolicyModel._() : super._();
 
   factory _PolicyModel.fromJson(Map<String, dynamic> json) =
       _$PolicyModelImpl.fromJson;

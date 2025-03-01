@@ -14,6 +14,7 @@ import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
+import 'package:legal_shield/widgets/advice.dart';
 import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
@@ -189,6 +190,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                                 policyCollection: MyCollections.ritualsLawsAndRegulations,
                                 faqsCollection: MyCollections.ritualsFAQS,
                                 adsCollection: MyCollections.ritualsAds,
+                                providers: providers,
                               );
                             });
                           },
@@ -206,6 +208,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                                 policyCollection: MyCollections.saudiVisitorsLawsAndRegulations,
                                 faqsCollection: MyCollections.saudiVisitorsFAQS,
                                 adsCollection: MyCollections.saudiVisitorsAds,
+                                providers: providers,
                               );
                             });
                           },
@@ -241,22 +244,8 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                     },
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kScreenMargin, vertical: kScreenMargin),
-                  child: ListBody(
-                    children: [
-                      Text(
-                        "نصيحة قانونية",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: context.colorPalette.primary,
-                        ),
-                      ),
-                      Text(
-                        "حافظ على جواز سفرك من الضياع او الفقدان وفي حال فقدانه، توجه إلى الجهات المختصة وقدم بلاغاً رسمياً عنه في اسرع وقت",
-                      ),
-                    ],
-                  ),
+                Advice(
+                  text: "حافظ على جواز سفرك من الضياع او الفقدان وفي حال فقدانه، توجه إلى الجهات المختصة وقدم بلاغاً رسمياً عنه في اسرع وقت",
                 ),
               ],
             ),

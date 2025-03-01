@@ -12,10 +12,12 @@ import '../utils/app_constants.dart';
 
 class PolicyScreen extends StatefulWidget {
   final String id;
+  final PolicyModel? policy;
 
   const PolicyScreen({
     super.key,
     required this.id,
+    this.policy,
   });
 
   @override
@@ -23,14 +25,18 @@ class PolicyScreen extends StatefulWidget {
 }
 
 class _PolicyScreenState extends State<PolicyScreen> {
-  late Future<DocumentSnapshot<PolicyModel>> _policyFuture;
+  late Future<PolicyModel> _policyFuture;
   String _selectedLanguage = MySharedPreferences.language;
 
   FirebaseFirestore get _firebaseFirestore => FirebaseFirestore.instance;
   String get _policyId => widget.id;
 
   void _initializeFuture() {
-    _policyFuture = _firebaseFirestore.policies.doc(_policyId).get();
+    if (widget.policy != null) {
+      _policyFuture = Future.value(widget.policy);
+    } else {
+      _policyFuture = _firebaseFirestore.policies.doc(_policyId).get().then((value) => value.data()!);
+    }
   }
 
   List<String> get _languages => [
@@ -76,8 +82,8 @@ class _PolicyScreenState extends State<PolicyScreen> {
         return Scaffold(
           appBar: AppBar(
             title: Text(context.translate(
-              textEN: snapshot.data!.data()!.titleEn!,
-              textAR: snapshot.data!.data()!.titleAr!,
+              textEN: snapshot.data!.titleEn!,
+              textAR: snapshot.data!.titleAr!,
             )),
             actions: [
               if (_policyId == PolicyDocuments.laws)
@@ -103,7 +109,7 @@ class _PolicyScreenState extends State<PolicyScreen> {
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Builder(builder: (context) {
-              final data = snapshot.data!.data()!;
+              final data = snapshot.data!;
               switch (_selectedLanguage) {
                 case "en":
                   return Html(

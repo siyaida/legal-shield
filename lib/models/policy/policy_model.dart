@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../helper/ui_helper.dart';
+
 part 'policy_model.freezed.dart';
 part 'policy_model.g.dart';
 
@@ -22,4 +24,13 @@ class PolicyModel with _$PolicyModel {
   }) = _PolicyModel;
 
   factory PolicyModel.fromJson(Map<String, dynamic> json) => _$PolicyModelFromJson(json);
+
+  PolicyModel._();
+
+  String get title {
+    return UiHelper.translate(
+      textEN: titleEn,
+      textAR: titleAr,
+    );
+  }
 }

@@ -2,15 +2,27 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/models/legal_advice/legal_advice_model.dart';
+import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/api_service.dart';
 import 'package:legal_shield/network/fire_queries.dart';
+import 'package:legal_shield/screens/services/widgets/law_container.dart';
+import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 
 import '../../models/ad/ad_model.dart';
 import '../../models/policy/policy_model.dart';
 import '../../network/my_fields.dart';
+import '../../utils/dimensions.dart';
 import '../../utils/enums.dart';
+import '../../utils/my_icons.dart';
 import '../../widgets/ads_carousel.dart';
+import '../../widgets/advice.dart';
+import '../../widgets/base_header.dart';
+import '../../widgets/custom_svg.dart';
+import '../../widgets/more_button.dart';
+import '../../widgets/provider_card.dart';
+import '../policies_screen.dart';
+import '../provider/providers_screen.dart';
 
 class ServicesScreen extends StatefulWidget {
   final String title;
@@ -18,6 +30,7 @@ class ServicesScreen extends StatefulWidget {
   final String faqsCollection;
   final String adsCollection;
   final bool withRituals;
+  final List<ProviderModel> providers;
 
   const ServicesScreen({
     super.key,
@@ -26,6 +39,7 @@ class ServicesScreen extends StatefulWidget {
     required this.title,
     required this.withRituals,
     required this.adsCollection,
+    required this.providers,
   });
 
   @override
@@ -50,7 +64,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
             .get();
         final policesFuture = kFirebaseInstant
             .collection(widget.policyCollection)
-            .orderBy(MyFields.order, descending: false)
+            .orderBy(MyFields.createdAt, descending: true)
             .withConverter<PolicyModel>(
               fromFirestore: (snapshot, _) => PolicyModel.fromJson(snapshot.data()!),
               toFirestore: (snapshot, _) => snapshot.toJson(),
@@ -92,6 +106,63 @@ class _ServicesScreenState extends State<ServicesScreen> {
             children: [
               AdsCarousel(
                 ads: ads,
+              ),
+              BaseHeader(
+                leading: const CustomSvg(MyIcons.judge),
+                contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                title: Text(context.appLocalization.lawsAndRegulations),
+                trailing: MoreButton(
+                  onPressed: () {
+                    context.navigate((context) {
+                      return PoliciesScreen(
+                        collection: widget.policyCollection,
+                      );
+                    });
+                  },
+                ),
+              ),
+              ListView.separated(
+                itemCount: policies.length,
+                separatorBuilder: (context, index) => const SizedBox(height: 10),
+                shrinkWrap: true,
+                padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+                itemBuilder: (context, index) {
+                  final element = policies[index];
+                  return LawContainer(
+                    policy: element,
+                  );
+                },
+              ),
+              if (advice != null)
+                Advice(
+                  text: advice.content,
+                ),
+              BaseHeader(
+                leading: const CustomSvg(MyIcons.verify),
+                contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                title: Text(context.appLocalization.licensedCompanies),
+                trailing: MoreButton(
+                  onPressed: () {
+                    context.navigate((context) {
+                      return const ProvidersScreen();
+                    });
+                  },
+                ),
+              ),
+              SizedBox(
+                height: 150,
+                child: ListView.separated(
+                  itemCount: widget.providers.length,
+                  separatorBuilder: (context, index) => const SizedBox(width: 10),
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+                  itemBuilder: (context, index) {
+                    final element = widget.providers[index];
+                    return ProviderCard(
+                      element: element,
+                    );
+                  },
+                ),
               ),
             ],
           );
