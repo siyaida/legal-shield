@@ -212,6 +212,7 @@
   "services": "Services",
   "governmentServices": "Government Services",
   "hajjAndUmrah": "Hajj and Umrah",
-  "visitorsToSaudi": "Visitors to Saudi Arabia"
+  "saudiVisitors": "Saudi Visitors",
+  "hajAndOmraRituals" : "Haj And Omra Rituals"
 
 }

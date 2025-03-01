@@ -212,5 +212,6 @@
   "services": "الخدمات",
   "governmentServices": "خدمات حكومية",
   "hajjAndUmrah": "الحج والعمرة",
-  "visitorsToSaudi": "زوار السعودية"
+  "saudiVisitors": "زوار السعودة",
+  "hajAndOmraRituals" : "مناسك الحج والعمرة"
 }

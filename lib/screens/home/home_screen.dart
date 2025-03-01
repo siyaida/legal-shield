@@ -26,8 +26,10 @@ import 'package:legal_shield/widgets/user_selector.dart';
 
 import '../../helper/launcher_service.dart';
 import '../../network/api_service.dart';
+import '../../network/my_collections.dart';
 import '../../network/my_fields.dart';
 import '../../widgets/ads_carousel.dart';
+import '../services/services_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -179,14 +181,34 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                         child: ServiceContainer(
                           icon: MyIcons.kaaba,
                           label: context.appLocalization.hajjAndUmrah,
-                          onPressed: () {},
+                          onPressed: () {
+                            context.navigate((context) {
+                              return ServicesScreen(
+                                title: context.appLocalization.hajAndOmraRituals,
+                                withRituals: true,
+                                policyCollection: MyCollections.ritualsLawsAndRegulations,
+                                faqsCollection: MyCollections.ritualsFAQS,
+                                adsCollection: MyCollections.ritualsAds,
+                              );
+                            });
+                          },
                         ),
                       ),
                       Expanded(
                         child: ServiceContainer(
                           icon: MyIcons.people,
-                          label: context.appLocalization.visitorsToSaudi,
-                          onPressed: () {},
+                          label: context.appLocalization.saudiVisitors,
+                          onPressed: () {
+                            context.navigate((context) {
+                              return ServicesScreen(
+                                title: context.appLocalization.saudiVisitors,
+                                withRituals: false,
+                                policyCollection: MyCollections.saudiVisitorsLawsAndRegulations,
+                                faqsCollection: MyCollections.saudiVisitorsFAQS,
+                                adsCollection: MyCollections.saudiVisitorsAds,
+                              );
+                            });
+                          },
                         ),
                       ),
                     ],

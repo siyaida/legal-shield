@@ -124,3 +124,7 @@ enum ProviderStatusEnum {
   const ProviderStatusEnum(this.value);
   final String value;
 }
+
+class LegalAdviceDocId {
+  static const String saudiVisitors = 'EOrwcJkJVwNy9xJbpEkB';
+}
