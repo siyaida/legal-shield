@@ -1,0 +1,335 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'consultation_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
+ConsultationModel _$ConsultationModelFromJson(Map<String, dynamic> json) {
+  return _ConsultationModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ConsultationModel {
+  @TimestampSerializer()
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @TimestampSerializer()
+  set createdAt(DateTime? value) => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
+  set id(String? value) => throw _privateConstructorUsedError;
+  LightUserModel? get user => throw _privateConstructorUsedError;
+  set user(LightUserModel? value) => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  set status(String value) => throw _privateConstructorUsedError;
+  String get attorneyId => throw _privateConstructorUsedError;
+  set attorneyId(String value) => throw _privateConstructorUsedError;
+  bool get adminInChat => throw _privateConstructorUsedError;
+  set adminInChat(bool value) => throw _privateConstructorUsedError;
+  bool get clientInChat => throw _privateConstructorUsedError;
+  set clientInChat(bool value) => throw _privateConstructorUsedError;
+  int get unreadCount => throw _privateConstructorUsedError;
+  set unreadCount(int value) => throw _privateConstructorUsedError;
+
+  /// Serializes this ConsultationModel to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ConsultationModelCopyWith<ConsultationModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ConsultationModelCopyWith<$Res> {
+  factory $ConsultationModelCopyWith(
+          ConsultationModel value, $Res Function(ConsultationModel) then) =
+      _$ConsultationModelCopyWithImpl<$Res, ConsultationModel>;
+  @useResult
+  $Res call(
+      {@TimestampSerializer() DateTime? createdAt,
+      String? id,
+      LightUserModel? user,
+      String status,
+      String attorneyId,
+      bool adminInChat,
+      bool clientInChat,
+      int unreadCount});
+
+  $LightUserModelCopyWith<$Res>? get user;
+}
+
+/// @nodoc
+class _$ConsultationModelCopyWithImpl<$Res, $Val extends ConsultationModel>
+    implements $ConsultationModelCopyWith<$Res> {
+  _$ConsultationModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? createdAt = freezed,
+    Object? id = freezed,
+    Object? user = freezed,
+    Object? status = null,
+    Object? attorneyId = null,
+    Object? adminInChat = null,
+    Object? clientInChat = null,
+    Object? unreadCount = null,
+  }) {
+    return _then(_value.copyWith(
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      user: freezed == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as LightUserModel?,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      attorneyId: null == attorneyId
+          ? _value.attorneyId
+          : attorneyId // ignore: cast_nullable_to_non_nullable
+              as String,
+      adminInChat: null == adminInChat
+          ? _value.adminInChat
+          : adminInChat // ignore: cast_nullable_to_non_nullable
+              as bool,
+      clientInChat: null == clientInChat
+          ? _value.clientInChat
+          : clientInChat // ignore: cast_nullable_to_non_nullable
+              as bool,
+      unreadCount: null == unreadCount
+          ? _value.unreadCount
+          : unreadCount // ignore: cast_nullable_to_non_nullable
+              as int,
+    ) as $Val);
+  }
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $LightUserModelCopyWith<$Res>? get user {
+    if (_value.user == null) {
+      return null;
+    }
+
+    return $LightUserModelCopyWith<$Res>(_value.user!, (value) {
+      return _then(_value.copyWith(user: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ConsultationModelImplCopyWith<$Res>
+    implements $ConsultationModelCopyWith<$Res> {
+  factory _$$ConsultationModelImplCopyWith(_$ConsultationModelImpl value,
+          $Res Function(_$ConsultationModelImpl) then) =
+      __$$ConsultationModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@TimestampSerializer() DateTime? createdAt,
+      String? id,
+      LightUserModel? user,
+      String status,
+      String attorneyId,
+      bool adminInChat,
+      bool clientInChat,
+      int unreadCount});
+
+  @override
+  $LightUserModelCopyWith<$Res>? get user;
+}
+
+/// @nodoc
+class __$$ConsultationModelImplCopyWithImpl<$Res>
+    extends _$ConsultationModelCopyWithImpl<$Res, _$ConsultationModelImpl>
+    implements _$$ConsultationModelImplCopyWith<$Res> {
+  __$$ConsultationModelImplCopyWithImpl(_$ConsultationModelImpl _value,
+      $Res Function(_$ConsultationModelImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? createdAt = freezed,
+    Object? id = freezed,
+    Object? user = freezed,
+    Object? status = null,
+    Object? attorneyId = null,
+    Object? adminInChat = null,
+    Object? clientInChat = null,
+    Object? unreadCount = null,
+  }) {
+    return _then(_$ConsultationModelImpl(
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      user: freezed == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as LightUserModel?,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      attorneyId: null == attorneyId
+          ? _value.attorneyId
+          : attorneyId // ignore: cast_nullable_to_non_nullable
+              as String,
+      adminInChat: null == adminInChat
+          ? _value.adminInChat
+          : adminInChat // ignore: cast_nullable_to_non_nullable
+              as bool,
+      clientInChat: null == clientInChat
+          ? _value.clientInChat
+          : clientInChat // ignore: cast_nullable_to_non_nullable
+              as bool,
+      unreadCount: null == unreadCount
+          ? _value.unreadCount
+          : unreadCount // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ConsultationModelImpl implements _ConsultationModel {
+  _$ConsultationModelImpl(
+      {@TimestampSerializer() this.createdAt,
+      this.id,
+      this.user,
+      this.status = "PENDING",
+      this.attorneyId = '',
+      this.adminInChat = false,
+      this.clientInChat = false,
+      this.unreadCount = 0});
+
+  factory _$ConsultationModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ConsultationModelImplFromJson(json);
+
+  @override
+  @TimestampSerializer()
+  DateTime? createdAt;
+  @override
+  String? id;
+  @override
+  LightUserModel? user;
+  @override
+  @JsonKey()
+  String status;
+  @override
+  @JsonKey()
+  String attorneyId;
+  @override
+  @JsonKey()
+  bool adminInChat;
+  @override
+  @JsonKey()
+  bool clientInChat;
+  @override
+  @JsonKey()
+  int unreadCount;
+
+  @override
+  String toString() {
+    return 'ConsultationModel(createdAt: $createdAt, id: $id, user: $user, status: $status, attorneyId: $attorneyId, adminInChat: $adminInChat, clientInChat: $clientInChat, unreadCount: $unreadCount)';
+  }
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ConsultationModelImplCopyWith<_$ConsultationModelImpl> get copyWith =>
+      __$$ConsultationModelImplCopyWithImpl<_$ConsultationModelImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ConsultationModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ConsultationModel implements ConsultationModel {
+  factory _ConsultationModel(
+      {@TimestampSerializer() DateTime? createdAt,
+      String? id,
+      LightUserModel? user,
+      String status,
+      String attorneyId,
+      bool adminInChat,
+      bool clientInChat,
+      int unreadCount}) = _$ConsultationModelImpl;
+
+  factory _ConsultationModel.fromJson(Map<String, dynamic> json) =
+      _$ConsultationModelImpl.fromJson;
+
+  @override
+  @TimestampSerializer()
+  DateTime? get createdAt;
+  @TimestampSerializer()
+  set createdAt(DateTime? value);
+  @override
+  String? get id;
+  set id(String? value);
+  @override
+  LightUserModel? get user;
+  set user(LightUserModel? value);
+  @override
+  String get status;
+  set status(String value);
+  @override
+  String get attorneyId;
+  set attorneyId(String value);
+  @override
+  bool get adminInChat;
+  set adminInChat(bool value);
+  @override
+  bool get clientInChat;
+  set clientInChat(bool value);
+  @override
+  int get unreadCount;
+  set unreadCount(int value);
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ConsultationModelImplCopyWith<_$ConsultationModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

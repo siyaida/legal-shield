@@ -1,6 +1,10 @@
 class LanguageEnum {
   static const String english = 'en';
   static const String arabic = 'ar';
+  static const String urdu = 'ur';
+  static const String french = 'fr';
+  static const String turkish = 'tr';
+  static const String persian = 'fa';
 }
 
 class ThemeEnum {

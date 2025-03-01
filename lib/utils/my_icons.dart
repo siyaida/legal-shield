@@ -31,4 +31,6 @@ class MyIcons {
   static const String people = '${_path}people.svg';
   static const String kaaba = '${_path}kaaba.svg';
   static const String personalCard = '${_path}personal_card.svg';
+  static const String clock = '${_path}clock.svg';
+  static const String dollarCircle = '${_path}dollar-circle.svg';
 }

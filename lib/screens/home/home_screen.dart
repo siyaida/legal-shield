@@ -9,6 +9,7 @@ import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/screens/home/widgets/service_container.dart';
 import 'package:legal_shield/screens/policy_screen.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
+import 'package:legal_shield/screens/services/governmental_services_screen.dart';
 import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
@@ -167,7 +168,11 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                         child: ServiceContainer(
                           icon: MyIcons.personalCard,
                           label: context.appLocalization.governmentServices,
-                          onPressed: () {},
+                          onPressed: () {
+                            context.navigate((context) {
+                              return const GovernmentalServicesScreen();
+                            });
+                          },
                         ),
                       ),
                       Expanded(
@@ -179,7 +184,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                       ),
                       Expanded(
                         child: ServiceContainer(
-                          icon: MyIcons.personalCard,
+                          icon: MyIcons.people,
                           label: context.appLocalization.visitorsToSaudi,
                           onPressed: () {},
                         ),

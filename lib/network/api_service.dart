@@ -1,11 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../alerts/errors/app_error_feedback.dart';
 import '../alerts/loading/app_over_loader.dart';
+
+FirebaseFirestore get kFirebaseInstant => FirebaseFirestore.instance;
+DateTime get kNowDate => DateTime.now();
 
 class ApiService {
   static const String firebaseException = 'firebase-exception';

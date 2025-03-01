@@ -18,4 +18,15 @@ class MyCollections {
   static const providerRequests = 'providerRequests';
   static const messages = 'messages';
   static const faqs = 'faqs';
+  static const legalAdvices = 'legalAdvices';
+  static const saudiVisitorsLawsAndRegulations = 'saudiVisitorsLawsAndRegulations';
+  static const ritualsLawsAndRegulations = 'ritualsLawsAndRegulations';
+  static const saudiVisitorsFAQS = 'saudiVisitorsFAQS';
+  static const ritualsFAQS = 'ritualsFAQS';
+  static const saudiVisitorsAds = 'saudiVisitorsAds';
+  static const ritualsAds = 'ritualsAds';
+  static const consultations = 'consultations';
+  static const governmentalServices = 'governmentalServices';
+  static const hajRituals = 'hajRituals';
+  static const omraRituals = 'omraRituals';
 }
