@@ -40,6 +40,8 @@ mixin _$UserModel {
   set phoneCountryCode(String? value) => throw _privateConstructorUsedError;
   bool get blocked => throw _privateConstructorUsedError;
   set blocked(bool value) => throw _privateConstructorUsedError;
+  bool get hasConsultation => throw _privateConstructorUsedError;
+  set hasConsultation(bool value) => throw _privateConstructorUsedError;
   String get languageCode => throw _privateConstructorUsedError;
   set languageCode(String value) => throw _privateConstructorUsedError;
 
@@ -68,6 +70,7 @@ abstract class $UserModelCopyWith<$Res> {
       String? provider,
       String? phoneCountryCode,
       bool blocked,
+      bool hasConsultation,
       String languageCode});
 }
 
@@ -95,6 +98,7 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
     Object? provider = freezed,
     Object? phoneCountryCode = freezed,
     Object? blocked = null,
+    Object? hasConsultation = null,
     Object? languageCode = null,
   }) {
     return _then(_value.copyWith(
@@ -134,6 +138,10 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
           ? _value.blocked
           : blocked // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasConsultation: null == hasConsultation
+          ? _value.hasConsultation
+          : hasConsultation // ignore: cast_nullable_to_non_nullable
+              as bool,
       languageCode: null == languageCode
           ? _value.languageCode
           : languageCode // ignore: cast_nullable_to_non_nullable
@@ -160,6 +168,7 @@ abstract class _$$UserModelImplCopyWith<$Res>
       String? provider,
       String? phoneCountryCode,
       bool blocked,
+      bool hasConsultation,
       String languageCode});
 }
 
@@ -185,6 +194,7 @@ class __$$UserModelImplCopyWithImpl<$Res>
     Object? provider = freezed,
     Object? phoneCountryCode = freezed,
     Object? blocked = null,
+    Object? hasConsultation = null,
     Object? languageCode = null,
   }) {
     return _then(_$UserModelImpl(
@@ -224,6 +234,10 @@ class __$$UserModelImplCopyWithImpl<$Res>
           ? _value.blocked
           : blocked // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasConsultation: null == hasConsultation
+          ? _value.hasConsultation
+          : hasConsultation // ignore: cast_nullable_to_non_nullable
+              as bool,
       languageCode: null == languageCode
           ? _value.languageCode
           : languageCode // ignore: cast_nullable_to_non_nullable
@@ -245,6 +259,7 @@ class _$UserModelImpl implements _UserModel {
       this.provider,
       this.phoneCountryCode,
       this.blocked = false,
+      this.hasConsultation = false,
       this.languageCode = LanguageEnum.arabic});
 
   factory _$UserModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -272,11 +287,14 @@ class _$UserModelImpl implements _UserModel {
   bool blocked;
   @override
   @JsonKey()
+  bool hasConsultation;
+  @override
+  @JsonKey()
   String languageCode;
 
   @override
   String toString() {
-    return 'UserModel(createdAt: $createdAt, id: $id, displayName: $displayName, phone: $phone, photoURL: $photoURL, deviceToken: $deviceToken, provider: $provider, phoneCountryCode: $phoneCountryCode, blocked: $blocked, languageCode: $languageCode)';
+    return 'UserModel(createdAt: $createdAt, id: $id, displayName: $displayName, phone: $phone, photoURL: $photoURL, deviceToken: $deviceToken, provider: $provider, phoneCountryCode: $phoneCountryCode, blocked: $blocked, hasConsultation: $hasConsultation, languageCode: $languageCode)';
   }
 
   /// Create a copy of UserModel
@@ -306,6 +324,7 @@ abstract class _UserModel implements UserModel {
       String? provider,
       String? phoneCountryCode,
       bool blocked,
+      bool hasConsultation,
       String languageCode}) = _$UserModelImpl;
 
   factory _UserModel.fromJson(Map<String, dynamic> json) =
@@ -340,6 +359,9 @@ abstract class _UserModel implements UserModel {
   @override
   bool get blocked;
   set blocked(bool value);
+  @override
+  bool get hasConsultation;
+  set hasConsultation(bool value);
   @override
   String get languageCode;
   set languageCode(String value);

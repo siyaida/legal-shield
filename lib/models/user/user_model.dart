@@ -18,6 +18,7 @@ class UserModel with _$UserModel {
     String? provider,
     String? phoneCountryCode,
     @Default(false) bool blocked,
+    @Default(false) bool hasConsultation,
     @Default(LanguageEnum.arabic) String languageCode,
   }) = _UserModel;
 

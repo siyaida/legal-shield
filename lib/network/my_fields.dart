@@ -23,4 +23,5 @@ class MyFields {
   static const String displayName = 'displayName';
   static const String inChat = 'inChat';
   static const String unreadCount = 'unreadCount';
+  static const String hasConsultation = 'hasConsultation';
 }

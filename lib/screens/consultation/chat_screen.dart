@@ -2,9 +2,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/models/chat_message/chat_message_model.dart';
 import 'package:legal_shield/models/consultation/consultation_model.dart';
+import 'package:legal_shield/models/user/user_model.dart';
+import 'package:legal_shield/network/api_service.dart';
 import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/network/my_collections.dart';
+import 'package:legal_shield/providers/user_provider.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
 
 import '../../helper/my_factory.dart';
@@ -27,6 +31,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   late TextEditingController _controller;
   bool _isSendButtonActive = true;
 
+  UserProvider get _userProvider => context.userProvider;
   String get _userId => MySharedPreferences.user!.id!;
   DocumentReference<ConsultationModel> get _consultationRef => FirebaseFirestore.instance.consultations.doc(_userId);
   CollectionReference<Map<String, dynamic>> get _messagesRef => _consultationRef.collection(MyCollections.messages);
@@ -96,72 +101,92 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return CustomFirestoreQueryBuilder(
-      query: _messagesRefConverted.orderBy(MyFields.createTime, descending: true),
-      withBackgroundColor: true,
-      onComplete: (context, snapshot) {
-        return GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus();
-          },
-          child: Scaffold(
-            body: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: ListView.separated(
-                      controller: _scrollController,
-                      itemCount: snapshot.docs.length,
-                      reverse: true,
-                      separatorBuilder: (context, index) => const SizedBox(height: 10),
-                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                      itemBuilder: (context, index) {
-                        if (snapshot.hasMore && index + 1 == snapshot.docs.length) {
-                          snapshot.fetchMore();
-                        }
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.appLocalization.consultation),
+      ),
+      body: CustomFirestoreQueryBuilder(
+        query: _messagesRefConverted.orderBy(MyFields.createTime, descending: true),
+        withBackgroundColor: true,
+        onComplete: (context, snapshot) {
+          return GestureDetector(
+            onTap: () {
+              FocusScope.of(context).unfocus();
+            },
+            child: Scaffold(
+              body: Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: ListView.separated(
+                        controller: _scrollController,
+                        itemCount: snapshot.docs.length,
+                        reverse: true,
+                        separatorBuilder: (context, index) => const SizedBox(height: 10),
+                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        itemBuilder: (context, index) {
+                          if (snapshot.hasMore && index + 1 == snapshot.docs.length) {
+                            snapshot.fetchMore();
+                          }
 
-                        if (index == snapshot.docs.length) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 40),
-                            child: context.loaders.circular(),
-                          );
-                        }
-
-                        final data = snapshot.docs[index].data();
-
-                        return Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 800),
-                            child: ChatBubble(
-                              data.msg,
-                              isMe: data.senderId == _userId,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                ChatEditor(
-                  controller: _controller,
-                  onPressed: _controller.text.trim().isNotEmpty
-                      ? () async {
-                          _sendMessage();
-                          if (_scrollController.hasClients) {
-                            _scrollController.animateTo(
-                              _scrollController.position.minScrollExtent,
-                              duration: const Duration(milliseconds: 350),
-                              curve: Curves.easeIn,
+                          if (index == snapshot.docs.length) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 40),
+                              child: context.loaders.circular(),
                             );
                           }
-                        }
-                      : null,
-                ),
-              ],
+
+                          final data = snapshot.docs[index].data();
+
+                          return Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 800),
+                              child: ChatBubble(
+                                data.msg,
+                                isMe: data.senderId == _userId,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  ChatEditor(
+                    controller: _controller,
+                    onPressed: _controller.text.trim().isNotEmpty
+                        ? () async {
+                            if (!_userProvider.userModel.hasConsultation) {
+                              _userProvider.userDocRef.update({
+                                MyFields.hasConsultation: true,
+                              });
+                              await _consultationRef.set(
+                                ConsultationModel(
+                                  id: _userId,
+                                  createdAt: kNowDate,
+                                  user: LightUserModel(
+                                    id: _userId,
+                                    displayName: _userProvider.userModel.displayName,
+                                  ),
+                                ),
+                              );
+                            }
+                            _sendMessage();
+                            if (_scrollController.hasClients) {
+                              _scrollController.animateTo(
+                                _scrollController.position.minScrollExtent,
+                                duration: const Duration(milliseconds: 350),
+                                curve: Curves.easeIn,
+                              );
+                            }
+                          }
+                        : null,
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
