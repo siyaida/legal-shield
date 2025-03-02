@@ -24,6 +24,7 @@ import '../../widgets/base_header.dart';
 import '../../widgets/custom_svg.dart';
 import '../../widgets/more_button.dart';
 import '../../widgets/provider_card.dart';
+import '../home/widgets/service_container.dart';
 import '../policies_screen.dart';
 import '../provider/providers_screen.dart';
 
@@ -116,35 +117,75 @@ class _ServicesScreenState extends State<ServicesScreen> {
                   builder: (context) {
                     return ListBody(
                       children: [
-                        Row(
-                          spacing: 10,
-                          children: [
-                            Expanded(
-                              child: InfoButton(
-                                onPressed: () {
-                                  context.navigate((context) {
-                                    return FaqScreen(
-                                      collection: widget.faqsCollection,
-                                    );
-                                  });
-                                },
-                                text: context.appLocalization.legalQuestions,
-                                icon: MyIcons.messageQuestion,
+                        if (_withRituals)
+                          Row(
+                            spacing: 15,
+                            children: [
+                              Expanded(
+                                child: ServiceContainer(
+                                  icon: MyIcons.kaaba,
+                                  label: context.appLocalization.hajAndOmraRituals,
+                                  onPressed: () {
+                                    // context.navigate((context) {
+                                    //   return const GovernmentalServicesScreen();
+                                    // });
+                                  },
+                                ),
                               ),
-                            ),
-                            Expanded(
-                              child: InfoButton(
-                                onPressed: () {
-                                  context.navigate((context) {
-                                    return const MessagesScreen();
-                                  });
-                                },
-                                text: context.appLocalization.smartGuide,
-                                icon: MyIcons.robot,
+                              Expanded(
+                                child: ServiceContainer(
+                                  icon: MyIcons.messageQuestion,
+                                  label: context.appLocalization.legalQuestions,
+                                  onPressed: () {
+                                    context.navigate((context) {
+                                      return FaqScreen(collection: widget.faqsCollection);
+                                    });
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
+                              Expanded(
+                                child: ServiceContainer(
+                                  icon: MyIcons.robot,
+                                  label: context.appLocalization.smartGuide,
+                                  onPressed: () {
+                                    context.navigate((context) {
+                                      return const MessagesScreen();
+                                    });
+                                  },
+                                ),
+                              ),
+                            ],
+                          )
+                        else
+                          Row(
+                            spacing: 10,
+                            children: [
+                              Expanded(
+                                child: InfoButton(
+                                  onPressed: () {
+                                    context.navigate((context) {
+                                      return FaqScreen(
+                                        collection: widget.faqsCollection,
+                                      );
+                                    });
+                                  },
+                                  text: context.appLocalization.legalQuestions,
+                                  icon: MyIcons.messageQuestion,
+                                ),
+                              ),
+                              Expanded(
+                                child: InfoButton(
+                                  onPressed: () {
+                                    context.navigate((context) {
+                                      return const MessagesScreen();
+                                    });
+                                  },
+                                  text: context.appLocalization.smartGuide,
+                                  icon: MyIcons.robot,
+                                ),
+                              ),
+                            ],
+                          ),
                         const SizedBox(
                           height: 10,
                         ),
