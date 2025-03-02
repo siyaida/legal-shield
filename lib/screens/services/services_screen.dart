@@ -24,6 +24,7 @@ import '../../widgets/base_header.dart';
 import '../../widgets/custom_svg.dart';
 import '../../widgets/more_button.dart';
 import '../../widgets/provider_card.dart';
+import '../consultation/chat_screen.dart';
 import '../home/widgets/service_container.dart';
 import '../policies_screen.dart';
 import '../provider/providers_screen.dart';
@@ -125,11 +126,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                                 child: ServiceContainer(
                                   icon: MyIcons.kaaba,
                                   label: context.appLocalization.hajAndOmraRituals,
-                                  onPressed: () {
-                                    // context.navigate((context) {
-                                    //   return const GovernmentalServicesScreen();
-                                    // });
-                                  },
+                                  onPressed: () {},
                                 ),
                               ),
                               Expanded(
@@ -190,7 +187,11 @@ class _ServicesScreenState extends State<ServicesScreen> {
                           height: 10,
                         ),
                         InfoButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            context.navigate((context) {
+                              return const ChatScreen();
+                            });
+                          },
                           backgroundColor: context.colorPalette.primary,
                           foregroundColor: context.colorPalette.white,
                           text: context.appLocalization.immediateLegalConsultation,
