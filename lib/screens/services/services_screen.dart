@@ -6,7 +6,7 @@ import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/api_service.dart';
 import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/screens/faq_screen.dart';
-import 'package:legal_shield/screens/haj_and_omra_rituals.dart';
+import 'package:legal_shield/screens/haj_and_omra_rituals/haj_and_omra_rituals.dart';
 import 'package:legal_shield/screens/messages_screen.dart';
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';

@@ -5,12 +5,14 @@ class BaseExpansionTile extends StatefulWidget {
   final String title;
   final Widget child;
   final double startValue;
+  final Function(bool)? onExpansionChanged;
 
   const BaseExpansionTile({
     super.key,
     required this.child,
     required this.title,
     this.startValue = 0,
+    this.onExpansionChanged,
   });
 
   @override
@@ -63,6 +65,9 @@ class _BaseExpansionTileState extends State<BaseExpansionTile> with TickerProvid
               initiallyExpanded: widget.startValue == 1,
               onExpansionChanged: (value) {
                 toggleExpansion();
+                if (widget.onExpansionChanged != null) {
+                  widget.onExpansionChanged!(value);
+                }
               },
               tilePadding: const EdgeInsets.symmetric(horizontal: 20),
               leading: null,
@@ -86,7 +91,7 @@ class _BaseExpansionTileState extends State<BaseExpansionTile> with TickerProvid
             sizeFactor: _animation,
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              // padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               decoration: BoxDecoration(
                 color: context.colorPalette.grey8E8,
                 borderRadius: const BorderRadius.vertical(

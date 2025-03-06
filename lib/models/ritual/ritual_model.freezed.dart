@@ -38,6 +38,8 @@ mixin _$RitualModel {
   set videoURL(String? value) => throw _privateConstructorUsedError;
   int get order => throw _privateConstructorUsedError;
   set order(int value) => throw _privateConstructorUsedError;
+  bool get pauseVideo => throw _privateConstructorUsedError;
+  set pauseVideo(bool value) => throw _privateConstructorUsedError;
 
   /// Serializes this RitualModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -63,7 +65,8 @@ abstract class $RitualModelCopyWith<$Res> {
       String? contentEn,
       String? contentAr,
       String? videoURL,
-      int order});
+      int order,
+      bool pauseVideo});
 }
 
 /// @nodoc
@@ -89,6 +92,7 @@ class _$RitualModelCopyWithImpl<$Res, $Val extends RitualModel>
     Object? contentAr = freezed,
     Object? videoURL = freezed,
     Object? order = null,
+    Object? pauseVideo = null,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -123,6 +127,10 @@ class _$RitualModelCopyWithImpl<$Res, $Val extends RitualModel>
           ? _value.order
           : order // ignore: cast_nullable_to_non_nullable
               as int,
+      pauseVideo: null == pauseVideo
+          ? _value.pauseVideo
+          : pauseVideo // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -143,7 +151,8 @@ abstract class _$$RitualModelImplCopyWith<$Res>
       String? contentEn,
       String? contentAr,
       String? videoURL,
-      int order});
+      int order,
+      bool pauseVideo});
 }
 
 /// @nodoc
@@ -167,6 +176,7 @@ class __$$RitualModelImplCopyWithImpl<$Res>
     Object? contentAr = freezed,
     Object? videoURL = freezed,
     Object? order = null,
+    Object? pauseVideo = null,
   }) {
     return _then(_$RitualModelImpl(
       id: freezed == id
@@ -198,13 +208,17 @@ class __$$RitualModelImplCopyWithImpl<$Res>
           ? _value.order
           : order // ignore: cast_nullable_to_non_nullable
               as int,
+      pauseVideo: null == pauseVideo
+          ? _value.pauseVideo
+          : pauseVideo // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$RitualModelImpl implements _RitualModel {
+class _$RitualModelImpl extends _RitualModel {
   _$RitualModelImpl(
       {this.id,
       @TimestampSerializer() this.createdAt,
@@ -213,7 +227,9 @@ class _$RitualModelImpl implements _RitualModel {
       this.contentEn,
       this.contentAr,
       this.videoURL,
-      this.order = kOrder});
+      this.order = 0,
+      this.pauseVideo = false})
+      : super._();
 
   factory _$RitualModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$RitualModelImplFromJson(json);
@@ -236,10 +252,13 @@ class _$RitualModelImpl implements _RitualModel {
   @override
   @JsonKey()
   int order;
+  @override
+  @JsonKey()
+  bool pauseVideo;
 
   @override
   String toString() {
-    return 'RitualModel(id: $id, createdAt: $createdAt, titleEn: $titleEn, titleAr: $titleAr, contentEn: $contentEn, contentAr: $contentAr, videoURL: $videoURL, order: $order)';
+    return 'RitualModel(id: $id, createdAt: $createdAt, titleEn: $titleEn, titleAr: $titleAr, contentEn: $contentEn, contentAr: $contentAr, videoURL: $videoURL, order: $order, pauseVideo: $pauseVideo)';
   }
 
   /// Create a copy of RitualModel
@@ -258,7 +277,7 @@ class _$RitualModelImpl implements _RitualModel {
   }
 }
 
-abstract class _RitualModel implements RitualModel {
+abstract class _RitualModel extends RitualModel {
   factory _RitualModel(
       {String? id,
       @TimestampSerializer() dynamic createdAt,
@@ -267,7 +286,9 @@ abstract class _RitualModel implements RitualModel {
       String? contentEn,
       String? contentAr,
       String? videoURL,
-      int order}) = _$RitualModelImpl;
+      int order,
+      bool pauseVideo}) = _$RitualModelImpl;
+  _RitualModel._() : super._();
 
   factory _RitualModel.fromJson(Map<String, dynamic> json) =
       _$RitualModelImpl.fromJson;
@@ -298,6 +319,9 @@ abstract class _RitualModel implements RitualModel {
   @override
   int get order;
   set order(int value);
+  @override
+  bool get pauseVideo;
+  set pauseVideo(bool value);
 
   /// Create a copy of RitualModel
   /// with the given fields replaced by the non-null parameter values.

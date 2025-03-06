@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../helper/time_stamp_serializer.dart';
-import '../../utils/app_constants.dart';
+import '../../helper/ui_helper.dart';
 
 part 'ritual_model.freezed.dart';
 part 'ritual_model.g.dart';
@@ -16,8 +16,25 @@ class RitualModel with _$RitualModel {
     String? contentEn,
     String? contentAr,
     String? videoURL,
-    @Default(kOrder) int order,
+    @Default(0) int order,
+    @Default(false) bool pauseVideo,
   }) = _RitualModel;
 
   factory RitualModel.fromJson(Map<String, dynamic> json) => _$RitualModelFromJson(json);
+
+  RitualModel._();
+
+  String get title {
+    return UiHelper.translate(
+      textEN: titleEn,
+      textAR: titleAr,
+    );
+  }
+
+  String get content {
+    return UiHelper.translate(
+      textEN: contentEn,
+      textAR: contentAr,
+    );
+  }
 }

@@ -15,7 +15,8 @@ _$RitualModelImpl _$$RitualModelImplFromJson(Map<String, dynamic> json) =>
       contentEn: json['contentEn'] as String?,
       contentAr: json['contentAr'] as String?,
       videoURL: json['videoURL'] as String?,
-      order: (json['order'] as num?)?.toInt() ?? kOrder,
+      order: (json['order'] as num?)?.toInt() ?? 0,
+      pauseVideo: json['pauseVideo'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$RitualModelImplToJson(_$RitualModelImpl instance) =>
@@ -28,4 +29,5 @@ Map<String, dynamic> _$$RitualModelImplToJson(_$RitualModelImpl instance) =>
       'contentAr': instance.contentAr,
       'videoURL': instance.videoURL,
       'order': instance.order,
+      'pauseVideo': instance.pauseVideo,
     };
