@@ -7,17 +7,20 @@ import 'package:legal_shield/screens/services/widgets/icon_tile.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
+import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/widgets/custom_network_image.dart';
 import 'package:legal_shield/widgets/fire_paginator/fire_paginator.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 class GovernmentalServicesScreen extends StatelessWidget {
   const GovernmentalServicesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.colorScheme.onSurface,
+    return LegalScaffold(
+      image: MyImages.saudiFlag,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text(context.appLocalization.governmentServices),
       ),
       body: FirePaginator(

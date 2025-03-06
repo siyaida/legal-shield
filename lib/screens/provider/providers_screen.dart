@@ -6,7 +6,7 @@ import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/city/city_model.dart';
@@ -46,7 +46,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
     final selectedState = appProvider.selectedState;
     final selectedCity = appProvider.selectedCity;
     final bool hasSelection = selectedState != null || selectedCity != null;
-    return KaabaScaffold(
+    return LegalScaffold(
       appBar: AppBar(
         title: Text(context.appLocalization.licensedCompanies),
         forceMaterialTransparency: true,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/widgets/base_back_button.dart';
 
 const kEditorBottomPadding = 16.0;
 const kProductBubbleHeight = 70.0;
@@ -57,22 +58,8 @@ class MyTheme {
       colorScheme: colorScheme,
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (BuildContext context) {
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.arrow_back_ios,
-                size: 20,
-                color: colorScheme.onSurface,
-              ),
-              Text(
-                context.appLocalization.back,
-                style: TextStyle(
-                  color: colorScheme.onSurface,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
+          return BaseBackButton(
+            color: colorScheme.onSurface,
           );
         },
       ),

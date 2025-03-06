@@ -6,6 +6,7 @@ class BaseExpansionTile extends StatefulWidget {
   final Widget child;
   final double startValue;
   final Function(bool)? onExpansionChanged;
+  final EdgeInsetsGeometry contentPadding;
 
   const BaseExpansionTile({
     super.key,
@@ -13,6 +14,7 @@ class BaseExpansionTile extends StatefulWidget {
     required this.title,
     this.startValue = 0,
     this.onExpansionChanged,
+    this.contentPadding = EdgeInsets.zero,
   });
 
   @override
@@ -91,7 +93,7 @@ class _BaseExpansionTileState extends State<BaseExpansionTile> with TickerProvid
             sizeFactor: _animation,
             child: Container(
               width: double.infinity,
-              // padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              padding: widget.contentPadding,
               decoration: BoxDecoration(
                 color: context.colorPalette.grey8E8,
                 borderRadius: const BorderRadius.vertical(

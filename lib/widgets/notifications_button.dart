@@ -5,7 +5,12 @@ import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 
 class NotificationsButton extends StatelessWidget {
-  const NotificationsButton({super.key});
+  final Color? color;
+
+  const NotificationsButton({
+    super.key,
+    this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +20,10 @@ class NotificationsButton extends StatelessWidget {
           return const NotificationsScreen();
         });
       },
-      icon: const CustomSvg(MyIcons.notifications),
+      icon: CustomSvg(
+        MyIcons.notifications,
+        color: color,
+      ),
     );
   }
 }

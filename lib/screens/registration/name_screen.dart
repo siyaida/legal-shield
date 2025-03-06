@@ -3,7 +3,7 @@ import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:legal_shield/widgets/stretch_button.dart';
 import 'package:legal_shield/widgets/titled_textfield.dart';
 
@@ -47,7 +47,7 @@ class _NameScreenState extends State<NameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KaabaScaffold(
+    return LegalScaffold(
       appBar: AppBar(),
       bottomNavigationBar: BottomAppBar(
         child: StretchedButton(

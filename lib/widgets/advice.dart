@@ -5,8 +5,13 @@ import '../utils/dimensions.dart';
 
 class Advice extends StatelessWidget {
   final String text;
+  final Color? color;
 
-  const Advice({super.key, required this.text});
+  const Advice({
+    super.key,
+    required this.text,
+    this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +28,9 @@ class Advice extends StatelessWidget {
           ),
           Text(
             text,
+            style: DefaultTextStyle.of(context).style.copyWith(
+                  color: color,
+                ),
           ),
         ],
       ),

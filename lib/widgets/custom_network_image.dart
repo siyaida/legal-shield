@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/my_theme.dart';
 
@@ -82,8 +83,8 @@ class CustomNetworkImage extends StatelessWidget {
           ? CachedNetworkImage(
               imageUrl: url!,
               imageBuilder: (context, imageProvider) => _buildContainer(color: backgroundColor, imageProvider: imageProvider),
-              placeholder: (context, url) => _buildContainer(color: Colors.transparent, imageProvider: ignorePlaceHolder ? null : _imagePlaceHolder),
-              errorWidget: (context, url, error) => _buildContainer(color: Colors.transparent, imageProvider: _imagePlaceHolder),
+              placeholder: (context, url) => _buildContainer(color: context.colorPalette.greyADA),
+              errorWidget: (context, url, error) => _buildContainer(color: context.colorPalette.greyADA),
             )
           : _buildContainer(color: Colors.transparent, imageProvider: ignorePlaceHolder ? null : _imagePlaceHolder),
     );

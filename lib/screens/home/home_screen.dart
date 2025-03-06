@@ -19,7 +19,7 @@ import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:legal_shield/widgets/more_button.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 import 'package:legal_shield/widgets/provider_card.dart';
@@ -71,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
         onComplete: (context, snapshot) {
           final ads = snapshot.data![0] as List<AdModel>;
           final providers = snapshot.data![1] as List<ProviderModel>;
-          return KaabaScaffold(
+          return LegalScaffold(
             alignment: const Alignment(0, 0.8),
             appBar: AppBar(
               leadingWidth: 400,

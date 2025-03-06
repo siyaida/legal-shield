@@ -8,7 +8,7 @@ import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/base_header.dart';
 import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/image_viewer.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 import '../../alerts/errors/app_error_widget.dart';
 import '../../controllers/map_controller.dart';
@@ -78,7 +78,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
       withBackgroundColor: true,
       onComplete: (context, snapshot) {
         final provider = snapshot.data![0] as ProviderModel;
-        return KaabaScaffold(
+        return LegalScaffold(
           body: CustomScrollView(
             slivers: [
               SliverAppBar(

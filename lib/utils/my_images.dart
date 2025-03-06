@@ -9,4 +9,7 @@ class MyImages {
   static const String intro3 = '${_path}intro_3.png';
   static const String intro4 = '${_path}intro_4.png';
   static const String intro5 = '${_path}intro_5.png';
+  static const String desert = '${_path}desert.jpg';
+  static const String kaaba = '${_path}kaaba.jpg';
+  static const String saudiFlag = '${_path}saudi_flag.jpg';
 }

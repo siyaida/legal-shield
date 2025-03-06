@@ -10,8 +10,10 @@ import 'package:legal_shield/screens/haj_and_omra_rituals/haj_and_omra_rituals.d
 import 'package:legal_shield/screens/messages_screen.dart';
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 import 'package:legal_shield/widgets/info_button.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 import '../../models/ad/ad_model.dart';
 import '../../models/policy/policy_model.dart';
@@ -95,8 +97,10 @@ class _ServicesScreenState extends State<ServicesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return LegalScaffold(
+      image: MyImages.desert,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text(widget.title),
       ),
       body: CustomFutureBuilder(
@@ -226,6 +230,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 separatorBuilder: (context, index) => const SizedBox(height: 10),
                 shrinkWrap: true,
                 padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+                physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   final element = policies[index];
                   return LawContainer(
@@ -236,6 +241,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
               if (advice != null)
                 Advice(
                   text: advice.content,
+                  color: context.colorPalette.white,
                 ),
               BaseHeader(
                 leading: const CustomSvg(MyIcons.verify),

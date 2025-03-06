@@ -6,7 +6,7 @@ import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../helper/my_factory.dart';
@@ -90,7 +90,7 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
           onTap: () {
             FocusScope.of(context).unfocus();
           },
-          child: KaabaScaffold(
+          child: LegalScaffold(
             appBar: AppBar(
               centerTitle: false,
               title: Row(

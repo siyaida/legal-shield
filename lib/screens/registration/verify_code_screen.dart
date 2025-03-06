@@ -10,7 +10,7 @@ import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:legal_shield/widgets/otp_timer.dart';
 import 'package:legal_shield/widgets/stretch_button.dart';
 
@@ -91,7 +91,7 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KaabaScaffold(
+    return LegalScaffold(
       alignment: const Alignment(0, 0.7),
       appBar: AppBar(),
       bottomNavigationBar: BottomAppBar(

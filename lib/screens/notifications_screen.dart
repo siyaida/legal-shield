@@ -6,7 +6,7 @@ import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/utils/my_theme.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 import '../../models/notification/notification_model.dart';
 import '../../network/my_collections.dart';
@@ -45,7 +45,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with Automati
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return KaabaScaffold(
+    return LegalScaffold(
       appBar: AppBar(
         centerTitle: true,
         title: Text(

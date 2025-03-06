@@ -9,7 +9,7 @@ import 'package:legal_shield/utils/my_theme.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/arrow_forward.dart';
 import 'package:legal_shield/widgets/base_header.dart';
-import 'package:legal_shield/widgets/kaaba_scaffold.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 import 'package:legal_shield/widgets/profile_header.dart';
 
@@ -41,7 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KaabaScaffold(
+    return LegalScaffold(
       appBar: AppBar(
         title: Text(context.appLocalization.personalProfile),
         centerTitle: false,

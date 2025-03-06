@@ -26,10 +26,15 @@ class LawContainer extends StatelessWidget {
         padding: const EdgeInsets.all(10),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: context.colorPalette.white,
+          color: context.colorPalette.white.withValues(alpha: 0.40),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Text(policy.title),
+        child: Text(
+          policy.title,
+          style: DefaultTextStyle.of(context).style.copyWith(
+                color: context.colorPalette.white,
+              ),
+        ),
       ),
     );
   }

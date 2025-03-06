@@ -2,10 +2,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/errors/app_error_widget.dart';
 import 'package:legal_shield/network/api_service.dart';
+import 'package:legal_shield/network/my_collections.dart';
 import 'package:legal_shield/network/my_fields.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
+import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/widgets/base_expansion_tile.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../models/faq/faq_model.dart';
@@ -25,6 +28,8 @@ class FaqScreen extends StatefulWidget {
 
 class _FaqScreenState extends State<FaqScreen> {
   late Future<QuerySnapshot<FaqModel>> _faqsFuture;
+
+  bool get _isFAQ => widget.collection == MyCollections.faqs;
 
   void _initializeQuery() {
     _faqsFuture = ApiService.build(
@@ -49,12 +54,16 @@ class _FaqScreenState extends State<FaqScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return LegalScaffold(
+      image: _isFAQ ? null : MyImages.desert,
       appBar: AppBar(
         centerTitle: false,
+        forceMaterialTransparency: !_isFAQ,
         title: Text(context.appLocalization.faqs),
-        actions: const [
-          NotificationsButton(),
+        actions: [
+          NotificationsButton(
+            color: context.colorPalette.white,
+          ),
         ],
       ),
       body: CustomFutureBuilder(
@@ -79,6 +88,7 @@ class _FaqScreenState extends State<FaqScreen> {
                   textEN: element.questionEn!,
                   textAR: element.questionAr!,
                 ),
+                contentPadding: const EdgeInsets.all(10),
                 child: Text(
                   context.translate(
                     textEN: element.answerEn!,
