@@ -10,7 +10,6 @@ import 'package:legal_shield/screens/haj_and_omra_rituals/haj_and_omra_rituals.d
 import 'package:legal_shield/screens/messages_screen.dart';
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
-import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 import 'package:legal_shield/widgets/info_button.dart';
 import 'package:legal_shield/widgets/legal_scaffold.dart';
@@ -39,6 +38,7 @@ class ServicesScreen extends StatefulWidget {
   final String adsCollection;
   final bool withRituals;
   final List<ProviderModel> providers;
+  final String image;
 
   const ServicesScreen({
     super.key,
@@ -48,6 +48,7 @@ class ServicesScreen extends StatefulWidget {
     required this.withRituals,
     required this.adsCollection,
     required this.providers,
+    required this.image,
   });
 
   @override
@@ -98,7 +99,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
   @override
   Widget build(BuildContext context) {
     return LegalScaffold(
-      image: MyImages.desert,
+      image: widget.image,
       appBar: AppBar(
         forceMaterialTransparency: true,
         title: Text(widget.title),

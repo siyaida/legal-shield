@@ -29,6 +29,7 @@ import '../../helper/launcher_service.dart';
 import '../../network/api_service.dart';
 import '../../network/my_collections.dart';
 import '../../network/my_fields.dart';
+import '../../utils/my_images.dart';
 import '../../widgets/ads_carousel.dart';
 import '../services/services_screen.dart';
 
@@ -186,6 +187,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                             context.navigate((context) {
                               return ServicesScreen(
                                 title: context.appLocalization.hajAndOmraRituals,
+                                image: MyImages.desert,
                                 withRituals: true,
                                 policyCollection: MyCollections.ritualsLawsAndRegulations,
                                 faqsCollection: MyCollections.ritualsFAQS,
@@ -204,6 +206,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                             context.navigate((context) {
                               return ServicesScreen(
                                 title: context.appLocalization.saudiVisitors,
+                                image: MyImages.saudiFlag,
                                 withRituals: false,
                                 policyCollection: MyCollections.saudiVisitorsLawsAndRegulations,
                                 faqsCollection: MyCollections.saudiVisitorsFAQS,

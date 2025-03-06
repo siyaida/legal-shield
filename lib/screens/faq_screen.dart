@@ -29,7 +29,8 @@ class FaqScreen extends StatefulWidget {
 class _FaqScreenState extends State<FaqScreen> {
   late Future<QuerySnapshot<FaqModel>> _faqsFuture;
 
-  bool get _isFAQ => widget.collection == MyCollections.faqs;
+  String get _collection => widget.collection;
+  bool get _isFAQ => _collection == MyCollections.faqs;
 
   void _initializeQuery() {
     _faqsFuture = ApiService.build(
@@ -59,12 +60,14 @@ class _FaqScreenState extends State<FaqScreen> {
       appBar: AppBar(
         centerTitle: false,
         forceMaterialTransparency: !_isFAQ,
-        title: Text(context.appLocalization.faqs),
-        actions: [
-          NotificationsButton(
-            color: context.colorPalette.white,
-          ),
-        ],
+        title: Text(_isFAQ ? context.appLocalization.faqs : context.appLocalization.legalQuestions),
+        actions: _isFAQ
+            ? [
+                NotificationsButton(
+                  color: context.colorPalette.white,
+                ),
+              ]
+            : null,
       ),
       body: CustomFutureBuilder(
         future: _faqsFuture,

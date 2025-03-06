@@ -54,7 +54,6 @@ class _HajAndOmraRitualsState extends State<HajAndOmraRituals> {
         future: _future,
         onComplete: (context, snapshot) {
           final docs = snapshot.data!.docs;
-          docs.first.data().pauseVideo = true;
           return Column(
             children: [
               Center(
