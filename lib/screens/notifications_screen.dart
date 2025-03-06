@@ -27,7 +27,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with Automati
 
   void _initializeQuery() {
     _notificationsQuery = FirebaseFirestore.instance
-        .collectionGroup(MyCollections.notifications)
+        .collection(MyCollections.notifications)
         .where(MyFields.topic, isEqualTo: 'all_${MySharedPreferences.language}')
         .orderBy(MyFields.createdAt, descending: true)
         .withConverter<NotificationModel>(

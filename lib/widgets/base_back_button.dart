@@ -17,12 +17,12 @@ class BaseBackButton extends StatelessWidget {
         Icon(
           Icons.arrow_back_ios,
           size: 20,
-          color: color,
+          // color: color,
         ),
         Text(
           context.appLocalization.back,
           style: TextStyle(
-            color: color,
+            // color: color,
             fontWeight: FontWeight.bold,
           ),
         ),

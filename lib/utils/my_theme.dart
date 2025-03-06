@@ -59,7 +59,7 @@ class MyTheme {
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (BuildContext context) {
           return BaseBackButton(
-            color: colorScheme.onSurface,
+            color: context.colorPalette.black030,
           );
         },
       ),
