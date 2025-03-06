@@ -31,7 +31,7 @@ class LegalScaffold extends StatelessWidget {
         actionIconTheme: ActionIconThemeData(
           backButtonIconBuilder: (BuildContext context) {
             return BaseBackButton(
-              color: context.colorPalette.white,
+              color: image != null ? context.colorPalette.white : null,
             );
           },
         ),
