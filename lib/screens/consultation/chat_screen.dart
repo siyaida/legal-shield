@@ -30,6 +30,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   late ScrollController _scrollController;
   late TextEditingController _controller;
   bool _isSendButtonActive = true;
+  late Query<ChatMessageModel> _messagesQuery;
 
   ConsultationModel? get _consultation => MySharedPreferences.consultation;
   bool get _hasConsultation => _consultation != null;
@@ -75,6 +76,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    _messagesQuery = _messagesRefConverted.orderBy(MyFields.createTime, descending: true);
     _scrollController = ScrollController();
     _controller = TextEditingController();
     WidgetsBinding.instance.addObserver(this);
@@ -126,7 +128,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         title: Text(context.appLocalization.consultation),
       ),
       body: CustomFirestoreQueryBuilder(
-        query: _messagesRefConverted.orderBy(MyFields.createTime, descending: true),
+        query: _messagesQuery,
         withBackgroundColor: true,
         onComplete: (context, snapshot) {
           return GestureDetector(
