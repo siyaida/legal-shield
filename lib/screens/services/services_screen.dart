@@ -8,6 +8,7 @@ import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/screens/chatbot_screen.dart';
 import 'package:legal_shield/screens/faq_screen.dart';
 import 'package:legal_shield/screens/haj_and_omra_rituals/haj_and_omra_rituals.dart';
+import 'package:legal_shield/screens/services/widgets/consultation_button.dart';
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
@@ -27,7 +28,6 @@ import '../../widgets/base_header.dart';
 import '../../widgets/custom_svg.dart';
 import '../../widgets/more_button.dart';
 import '../../widgets/provider_card.dart';
-import '../consultation/chat_screen.dart';
 import '../home/widgets/service_container.dart';
 import '../policies_screen.dart';
 import '../provider/providers_screen.dart';
@@ -198,22 +198,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                         const SizedBox(
                           height: 10,
                         ),
-                        InfoButton(
-                          onPressed: () {
-                            context.userProvider.handleGuest(
-                              context,
-                              action: () {
-                                context.navigate((context) {
-                                  return const ChatScreen();
-                                });
-                              },
-                            );
-                          },
-                          backgroundColor: context.colorPalette.primary,
-                          foregroundColor: context.colorPalette.white,
-                          text: context.appLocalization.immediateLegalConsultation,
-                          icon: MyIcons.faqs,
-                        ),
+                        const ConsultationButton(),
                       ],
                     );
                   },

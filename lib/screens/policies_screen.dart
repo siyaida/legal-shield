@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/widgets/fire_paginator/fire_paginator.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 import '../models/policy/policy_model.dart';
 import '../network/api_service.dart';
@@ -23,8 +25,10 @@ class PoliciesScreen extends StatefulWidget {
 class _PoliciesScreenState extends State<PoliciesScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return LegalScaffold(
+      image: MyImages.desert,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text(context.appLocalization.lawsAndRegulations),
       ),
       body: FirePaginator(
@@ -36,7 +40,7 @@ class _PoliciesScreenState extends State<PoliciesScreen> {
           return ListView.separated(
             itemCount: snapshot.docs.length,
             separatorBuilder: (context, index) => const SizedBox(height: 10),
-            padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
+            padding: const EdgeInsets.all(kScreenMargin),
             itemBuilder: (context, index) {
               if (snapshot.hasMore && index + 1 == snapshot.docs.length) {
                 snapshot.fetchMore();

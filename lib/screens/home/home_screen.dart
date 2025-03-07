@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/errors/app_error_widget.dart';
@@ -7,16 +5,13 @@ import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/screens/home/widgets/service_container.dart';
-import 'package:legal_shield/screens/policy_screen.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
 import 'package:legal_shield/screens/services/governmental_services_screen.dart';
-import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/widgets/advice.dart';
 import 'package:legal_shield/widgets/base_header.dart';
-import 'package:legal_shield/widgets/base_icon_button.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 import 'package:legal_shield/widgets/legal_scaffold.dart';
@@ -25,13 +20,13 @@ import 'package:legal_shield/widgets/notifications_button.dart';
 import 'package:legal_shield/widgets/provider_card.dart';
 import 'package:legal_shield/widgets/user_selector.dart';
 
-import '../../helper/launcher_service.dart';
 import '../../network/api_service.dart';
 import '../../network/my_collections.dart';
 import '../../network/my_fields.dart';
 import '../../utils/my_images.dart';
 import '../../widgets/ads_carousel.dart';
 import '../services/services_screen.dart';
+import '../services/widgets/consultation_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -112,40 +107,40 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                 NotificationsButton(),
               ],
             ),
-            bottomNavigationBar: BottomAppBar(
-              height: 60,
-              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: kScreenMargin),
-              child: Row(
-                spacing: 10,
-                children: [
-                  Expanded(
-                    child: BaseIconButton(
-                      foregroundColor: context.colorPalette.white,
-                      backgroundColor: context.colorPalette.primary,
-                      onPressed: () {
-                        final number = "${context.getDialCode(kFallBackCountryCode)}${566671537}";
-                        LauncherService.lunch(context, Platform.isAndroid ? "https://wa.me/$number/" : "https://api.whatsapp.com/send?phone=$number");
-                      },
-                      text: context.appLocalization.requestLegalProtection,
-                      icon: MyIcons.shieldCheck,
-                    ),
-                  ),
-                  Expanded(
-                    child: BaseIconButton(
-                      onPressed: () {
-                        context.navigate((context) {
-                          return const PolicyScreen(id: PolicyDocuments.laws);
-                        });
-                      },
-                      foregroundColor: context.colorPalette.secondary,
-                      backgroundColor: context.colorPalette.grey8E8,
-                      text: context.appLocalization.lawsAndRegulations,
-                      icon: MyIcons.shieldMixed,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            // bottomNavigationBar: BottomAppBar(
+            //   height: 60,
+            //   padding: const EdgeInsets.symmetric(vertical: 5, horizontal: kScreenMargin),
+            //   child: Row(
+            //     spacing: 10,
+            //     children: [
+            //       Expanded(
+            //         child: BaseIconButton(
+            //           foregroundColor: context.colorPalette.white,
+            //           backgroundColor: context.colorPalette.primary,
+            //           onPressed: () {
+            //             final number = "${context.getDialCode(kFallBackCountryCode)}${566671537}";
+            //             LauncherService.lunch(context, Platform.isAndroid ? "https://wa.me/$number/" : "https://api.whatsapp.com/send?phone=$number");
+            //           },
+            //           text: context.appLocalization.requestLegalProtection,
+            //           icon: MyIcons.shieldCheck,
+            //         ),
+            //       ),
+            //       Expanded(
+            //         child: BaseIconButton(
+            //           onPressed: () {
+            //             context.navigate((context) {
+            //               return const PolicyScreen(id: PolicyDocuments.laws);
+            //             });
+            //           },
+            //           foregroundColor: context.colorPalette.secondary,
+            //           backgroundColor: context.colorPalette.grey8E8,
+            //           text: context.appLocalization.lawsAndRegulations,
+            //           icon: MyIcons.shieldMixed,
+            //         ),
+            //       ),
+            //     ],
+            //   ),
+            // ),
             body: ListView(
               padding: const EdgeInsets.symmetric(vertical: kScreenMargin),
               children: [
@@ -219,6 +214,10 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                       ),
                     ],
                   ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: kScreenMargin, vertical: 10),
+                  child: ConsultationButton(),
                 ),
                 BaseHeader(
                   leading: const CustomSvg(MyIcons.verify),
