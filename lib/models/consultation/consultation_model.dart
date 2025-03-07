@@ -19,6 +19,8 @@ class ConsultationModel with _$ConsultationModel {
     @Default(0) int unreadCount,
     String? lastClientMsg,
     String? lastAdminMsg,
+    String? clientDeviceToken,
+    String? adminDeviceToken,
   }) = _ConsultationModel;
 
   factory ConsultationModel.fromJson(Map<String, dynamic> json) => _$ConsultationModelFromJson(json);

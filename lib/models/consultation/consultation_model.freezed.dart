@@ -42,6 +42,10 @@ mixin _$ConsultationModel {
   set lastClientMsg(String? value) => throw _privateConstructorUsedError;
   String? get lastAdminMsg => throw _privateConstructorUsedError;
   set lastAdminMsg(String? value) => throw _privateConstructorUsedError;
+  String? get clientDeviceToken => throw _privateConstructorUsedError;
+  set clientDeviceToken(String? value) => throw _privateConstructorUsedError;
+  String? get adminDeviceToken => throw _privateConstructorUsedError;
+  set adminDeviceToken(String? value) => throw _privateConstructorUsedError;
 
   /// Serializes this ConsultationModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -69,7 +73,9 @@ abstract class $ConsultationModelCopyWith<$Res> {
       bool clientInChat,
       int unreadCount,
       String? lastClientMsg,
-      String? lastAdminMsg});
+      String? lastAdminMsg,
+      String? clientDeviceToken,
+      String? adminDeviceToken});
 
   $LightUserModelCopyWith<$Res>? get user;
 }
@@ -99,6 +105,8 @@ class _$ConsultationModelCopyWithImpl<$Res, $Val extends ConsultationModel>
     Object? unreadCount = null,
     Object? lastClientMsg = freezed,
     Object? lastAdminMsg = freezed,
+    Object? clientDeviceToken = freezed,
+    Object? adminDeviceToken = freezed,
   }) {
     return _then(_value.copyWith(
       createdAt: freezed == createdAt
@@ -141,6 +149,14 @@ class _$ConsultationModelCopyWithImpl<$Res, $Val extends ConsultationModel>
           ? _value.lastAdminMsg
           : lastAdminMsg // ignore: cast_nullable_to_non_nullable
               as String?,
+      clientDeviceToken: freezed == clientDeviceToken
+          ? _value.clientDeviceToken
+          : clientDeviceToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      adminDeviceToken: freezed == adminDeviceToken
+          ? _value.adminDeviceToken
+          : adminDeviceToken // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 
@@ -177,7 +193,9 @@ abstract class _$$ConsultationModelImplCopyWith<$Res>
       bool clientInChat,
       int unreadCount,
       String? lastClientMsg,
-      String? lastAdminMsg});
+      String? lastAdminMsg,
+      String? clientDeviceToken,
+      String? adminDeviceToken});
 
   @override
   $LightUserModelCopyWith<$Res>? get user;
@@ -206,6 +224,8 @@ class __$$ConsultationModelImplCopyWithImpl<$Res>
     Object? unreadCount = null,
     Object? lastClientMsg = freezed,
     Object? lastAdminMsg = freezed,
+    Object? clientDeviceToken = freezed,
+    Object? adminDeviceToken = freezed,
   }) {
     return _then(_$ConsultationModelImpl(
       createdAt: freezed == createdAt
@@ -248,6 +268,14 @@ class __$$ConsultationModelImplCopyWithImpl<$Res>
           ? _value.lastAdminMsg
           : lastAdminMsg // ignore: cast_nullable_to_non_nullable
               as String?,
+      clientDeviceToken: freezed == clientDeviceToken
+          ? _value.clientDeviceToken
+          : clientDeviceToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      adminDeviceToken: freezed == adminDeviceToken
+          ? _value.adminDeviceToken
+          : adminDeviceToken // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -265,7 +293,9 @@ class _$ConsultationModelImpl implements _ConsultationModel {
       this.clientInChat = false,
       this.unreadCount = 0,
       this.lastClientMsg,
-      this.lastAdminMsg});
+      this.lastAdminMsg,
+      this.clientDeviceToken,
+      this.adminDeviceToken});
 
   factory _$ConsultationModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ConsultationModelImplFromJson(json);
@@ -296,10 +326,14 @@ class _$ConsultationModelImpl implements _ConsultationModel {
   String? lastClientMsg;
   @override
   String? lastAdminMsg;
+  @override
+  String? clientDeviceToken;
+  @override
+  String? adminDeviceToken;
 
   @override
   String toString() {
-    return 'ConsultationModel(createdAt: $createdAt, id: $id, user: $user, status: $status, attorneyId: $attorneyId, adminInChat: $adminInChat, clientInChat: $clientInChat, unreadCount: $unreadCount, lastClientMsg: $lastClientMsg, lastAdminMsg: $lastAdminMsg)';
+    return 'ConsultationModel(createdAt: $createdAt, id: $id, user: $user, status: $status, attorneyId: $attorneyId, adminInChat: $adminInChat, clientInChat: $clientInChat, unreadCount: $unreadCount, lastClientMsg: $lastClientMsg, lastAdminMsg: $lastAdminMsg, clientDeviceToken: $clientDeviceToken, adminDeviceToken: $adminDeviceToken)';
   }
 
   /// Create a copy of ConsultationModel
@@ -330,7 +364,9 @@ abstract class _ConsultationModel implements ConsultationModel {
       bool clientInChat,
       int unreadCount,
       String? lastClientMsg,
-      String? lastAdminMsg}) = _$ConsultationModelImpl;
+      String? lastAdminMsg,
+      String? clientDeviceToken,
+      String? adminDeviceToken}) = _$ConsultationModelImpl;
 
   factory _ConsultationModel.fromJson(Map<String, dynamic> json) =
       _$ConsultationModelImpl.fromJson;
@@ -367,6 +403,12 @@ abstract class _ConsultationModel implements ConsultationModel {
   @override
   String? get lastAdminMsg;
   set lastAdminMsg(String? value);
+  @override
+  String? get clientDeviceToken;
+  set clientDeviceToken(String? value);
+  @override
+  String? get adminDeviceToken;
+  set adminDeviceToken(String? value);
 
   /// Create a copy of ConsultationModel
   /// with the given fields replaced by the non-null parameter values.

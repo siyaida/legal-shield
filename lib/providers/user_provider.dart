@@ -158,9 +158,14 @@ class UserProvider extends ChangeNotifier {
       final deviceToken = await _getDeviceToken();
       debugPrint("DeviceToken:: $deviceToken");
       if (context.mounted && isAuthenticated) {
-        userDocRef.update({
-          MyFields.deviceToken: deviceToken,
-        });
+        if (userModel.deviceToken != deviceToken) {
+          userDocRef.update({
+            MyFields.deviceToken: deviceToken,
+          });
+          await FirebaseFirestore.instance.consultations.doc(userUid).update({
+            MyFields.clientDeviceToken: deviceToken,
+          });
+        }
       }
     } catch (e) {
       debugPrint("DeviceTokenError:: $e");

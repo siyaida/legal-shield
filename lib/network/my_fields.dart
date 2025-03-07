@@ -25,4 +25,5 @@ class MyFields {
   static const String unreadCount = 'unreadCount';
   static const String hasConsultation = 'hasConsultation';
   static const String lastClientMsg = 'lastClientMsg';
+  static const String clientDeviceToken = 'clientDeviceToken';
 }

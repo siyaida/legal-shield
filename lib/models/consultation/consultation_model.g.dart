@@ -21,6 +21,8 @@ _$ConsultationModelImpl _$$ConsultationModelImplFromJson(
       unreadCount: (json['unreadCount'] as num?)?.toInt() ?? 0,
       lastClientMsg: json['lastClientMsg'] as String?,
       lastAdminMsg: json['lastAdminMsg'] as String?,
+      clientDeviceToken: json['clientDeviceToken'] as String?,
+      adminDeviceToken: json['adminDeviceToken'] as String?,
     );
 
 Map<String, dynamic> _$$ConsultationModelImplToJson(
@@ -36,4 +38,6 @@ Map<String, dynamic> _$$ConsultationModelImplToJson(
       'unreadCount': instance.unreadCount,
       'lastClientMsg': instance.lastClientMsg,
       'lastAdminMsg': instance.lastAdminMsg,
+      'clientDeviceToken': instance.clientDeviceToken,
+      'adminDeviceToken': instance.adminDeviceToken,
     };
