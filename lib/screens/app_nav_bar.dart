@@ -3,8 +3,8 @@ import 'package:legal_shield/network/my_collections.dart';
 import 'package:legal_shield/notifications/cloud_messaging_service.dart';
 import 'package:legal_shield/providers/app_provider.dart';
 import 'package:legal_shield/providers/user_provider.dart';
+import 'package:legal_shield/screens/chatbot_screen.dart';
 import 'package:legal_shield/screens/faq_screen.dart';
-import 'package:legal_shield/screens/messages_screen.dart';
 import 'package:legal_shield/screens/profile_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
@@ -35,7 +35,9 @@ class _AppNavBarState extends State<AppNavBar> {
 
   final screens = <Widget>[
     const HomeScreen(),
-    const MessagesScreen(),
+    const ChatbotScreen(
+      hideNotification: false,
+    ),
     const FaqScreen(
       collection: MyCollections.faqs,
     ),

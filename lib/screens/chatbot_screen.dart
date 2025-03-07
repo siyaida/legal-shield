@@ -15,14 +15,19 @@ import '../widgets/chat_bubble.dart';
 import '../widgets/chat_editor.dart';
 import '../widgets/custom_firestore_query_builder.dart';
 
-class MessagesScreen extends StatefulWidget {
-  const MessagesScreen({super.key});
+class ChatbotScreen extends StatefulWidget {
+  final bool hideNotification;
+
+  const ChatbotScreen({
+    super.key,
+    this.hideNotification = true,
+  });
 
   @override
-  State<MessagesScreen> createState() => _MessagesScreenState();
+  State<ChatbotScreen> createState() => _ChatbotScreenState();
 }
 
-class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAliveClientMixin {
+class _ChatbotScreenState extends State<ChatbotScreen> with AutomaticKeepAliveClientMixin {
   late ScrollController _scrollController;
   late TextEditingController _controller;
   bool _isSendButtonActive = true;
@@ -106,9 +111,11 @@ class _MessagesScreenState extends State<MessagesScreen> with AutomaticKeepAlive
                   Text(context.appLocalization.legalHelper),
                 ],
               ),
-              actions: const [
-                NotificationsButton(),
-              ],
+              actions: widget.hideNotification
+                  ? null
+                  : const [
+                      NotificationsButton(),
+                    ],
             ),
             body: Column(
               children: [

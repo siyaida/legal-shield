@@ -95,6 +95,7 @@ class _HajAndOmraRitualsState extends State<HajAndOmraRituals> {
                 ),
               ),
               Expanded(
+                key: ValueKey(_isHaj),
                 child: ListView.separated(
                   itemCount: docs.length,
                   padding: const EdgeInsets.all(kScreenMargin),
