@@ -3,10 +3,12 @@ import 'package:legal_shield/utils/base_extensions.dart';
 
 class MoreButton extends StatelessWidget {
   final VoidCallback onPressed;
+  final Color? foregroundColor;
 
   const MoreButton({
     super.key,
     required this.onPressed,
+    this.foregroundColor,
   });
 
   @override
@@ -16,10 +18,15 @@ class MoreButton extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(context.appLocalization.more),
+          Text(
+            context.appLocalization.more,
+            style: TextStyle(
+              color: foregroundColor,
+            ),
+          ),
           Icon(
             Icons.arrow_forward_ios,
-            color: context.colorPalette.secondary,
+            color: foregroundColor ?? context.colorPalette.secondary,
           ),
         ],
       ),

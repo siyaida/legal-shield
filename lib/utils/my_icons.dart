@@ -37,4 +37,5 @@ class MyIcons {
   static const String judge = '${_path}judge.svg';
   static const String messageQuestion = '${_path}message-question.svg';
   static const String robot = '${_path}robot.svg';
+  static const String informationWhite = '${_path}information_white.svg';
 }

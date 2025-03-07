@@ -217,6 +217,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                 title: Text(context.appLocalization.lawsAndRegulations),
                 trailing: MoreButton(
+                  foregroundColor: context.colorPalette.white,
                   onPressed: () {
                     context.navigate((context) {
                       return PoliciesScreen(
@@ -245,10 +246,11 @@ class _ServicesScreenState extends State<ServicesScreen> {
                   color: context.colorPalette.white,
                 ),
               BaseHeader(
-                leading: const CustomSvg(MyIcons.verify),
+                leading: const CustomSvg(MyIcons.informationWhite),
                 contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                 title: Text(context.appLocalization.licensedCompanies),
                 trailing: MoreButton(
+                  foregroundColor: context.colorPalette.white,
                   onPressed: () {
                     context.navigate((context) {
                       return const ProvidersScreen();
