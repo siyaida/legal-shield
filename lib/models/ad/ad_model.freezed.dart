@@ -32,6 +32,8 @@ mixin _$AdModel {
   set imageURL(String? value) => throw _privateConstructorUsedError;
   String? get destinationId => throw _privateConstructorUsedError;
   set destinationId(String? value) => throw _privateConstructorUsedError;
+  String? get link => throw _privateConstructorUsedError;
+  set link(String? value) => throw _privateConstructorUsedError;
 
   /// Serializes this AdModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -52,7 +54,8 @@ abstract class $AdModelCopyWith<$Res> {
       String? id,
       String? type,
       String? imageURL,
-      String? destinationId});
+      String? destinationId,
+      String? link});
 }
 
 /// @nodoc
@@ -75,6 +78,7 @@ class _$AdModelCopyWithImpl<$Res, $Val extends AdModel>
     Object? type = freezed,
     Object? imageURL = freezed,
     Object? destinationId = freezed,
+    Object? link = freezed,
   }) {
     return _then(_value.copyWith(
       createdAt: freezed == createdAt
@@ -97,6 +101,10 @@ class _$AdModelCopyWithImpl<$Res, $Val extends AdModel>
           ? _value.destinationId
           : destinationId // ignore: cast_nullable_to_non_nullable
               as String?,
+      link: freezed == link
+          ? _value.link
+          : link // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -113,7 +121,8 @@ abstract class _$$AdModelImplCopyWith<$Res> implements $AdModelCopyWith<$Res> {
       String? id,
       String? type,
       String? imageURL,
-      String? destinationId});
+      String? destinationId,
+      String? link});
 }
 
 /// @nodoc
@@ -134,6 +143,7 @@ class __$$AdModelImplCopyWithImpl<$Res>
     Object? type = freezed,
     Object? imageURL = freezed,
     Object? destinationId = freezed,
+    Object? link = freezed,
   }) {
     return _then(_$AdModelImpl(
       createdAt: freezed == createdAt
@@ -156,6 +166,10 @@ class __$$AdModelImplCopyWithImpl<$Res>
           ? _value.destinationId
           : destinationId // ignore: cast_nullable_to_non_nullable
               as String?,
+      link: freezed == link
+          ? _value.link
+          : link // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -168,7 +182,8 @@ class _$AdModelImpl implements _AdModel {
       this.id,
       this.type,
       this.imageURL,
-      this.destinationId});
+      this.destinationId,
+      this.link});
 
   factory _$AdModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$AdModelImplFromJson(json);
@@ -184,10 +199,12 @@ class _$AdModelImpl implements _AdModel {
   String? imageURL;
   @override
   String? destinationId;
+  @override
+  String? link;
 
   @override
   String toString() {
-    return 'AdModel(createdAt: $createdAt, id: $id, type: $type, imageURL: $imageURL, destinationId: $destinationId)';
+    return 'AdModel(createdAt: $createdAt, id: $id, type: $type, imageURL: $imageURL, destinationId: $destinationId, link: $link)';
   }
 
   /// Create a copy of AdModel
@@ -212,7 +229,8 @@ abstract class _AdModel implements AdModel {
       String? id,
       String? type,
       String? imageURL,
-      String? destinationId}) = _$AdModelImpl;
+      String? destinationId,
+      String? link}) = _$AdModelImpl;
 
   factory _AdModel.fromJson(Map<String, dynamic> json) = _$AdModelImpl.fromJson;
 
@@ -233,6 +251,9 @@ abstract class _AdModel implements AdModel {
   @override
   String? get destinationId;
   set destinationId(String? value);
+  @override
+  String? get link;
+  set link(String? value);
 
   /// Create a copy of AdModel
   /// with the given fields replaced by the non-null parameter values.

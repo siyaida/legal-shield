@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
+import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 import '../../models/policy/policy_model.dart';
 import '../../network/fire_queries.dart';
@@ -28,6 +30,7 @@ class _PolicyScreenState extends State<PolicyScreen> {
   late Future<PolicyModel> _policyFuture;
   String _selectedLanguage = MySharedPreferences.language;
 
+  bool get _isPolicies => widget.policy == null;
   FirebaseFirestore get _firebaseFirestore => FirebaseFirestore.instance;
   String get _policyId => widget.id;
 
@@ -79,12 +82,19 @@ class _PolicyScreenState extends State<PolicyScreen> {
       future: _policyFuture,
       withBackgroundColor: true,
       onComplete: (context, snapshot) {
-        return Scaffold(
+        return LegalScaffold(
+          image: _isPolicies ? null : MyImages.desert,
           appBar: AppBar(
-            title: Text(context.translate(
-              textEN: snapshot.data!.titleEn!,
-              textAR: snapshot.data!.titleAr!,
-            )),
+            forceMaterialTransparency: !_isPolicies,
+            title: Text(
+              context.translate(
+                textEN: snapshot.data!.titleEn,
+                textAR: snapshot.data!.titleAr,
+              ),
+              style: TextStyle(
+                color: _isPolicies ? null : context.colorPalette.white,
+              ),
+            ),
             actions: [
               if (_policyId == PolicyDocuments.laws)
                 DropdownButton(
@@ -110,36 +120,38 @@ class _PolicyScreenState extends State<PolicyScreen> {
             padding: const EdgeInsets.all(20),
             child: Builder(builder: (context) {
               final data = snapshot.data!;
+              String? content = '';
               switch (_selectedLanguage) {
                 case "en":
-                  return Html(
-                    data: data.contentEn,
-                  );
+                  content = data.contentEn;
+                  break;
                 case "ar":
-                  return Html(
-                    data: data.contentAr,
-                  );
+                  content = data.contentAr;
+                  break;
                 case "ur":
-                  return Html(
-                    data: data.contentUr,
-                  );
+                  content = data.contentUr;
+                  break;
                 case "fr":
-                  return Html(
-                    data: data.contentFr,
-                  );
+                  content = data.contentFr;
+                  break;
                 case "tr":
-                  return Html(
-                    data: data.contentTr,
-                  );
+                  content = data.contentTr;
+                  break;
                 case "fa":
-                  return Html(
-                    data: data.contentFa,
-                  );
+                  content = data.contentFa;
+                  break;
                 default:
-                  return Html(
-                    data: data.contentEn,
-                  );
+                  content = data.contentEn;
+                  break;
               }
+              return Html(
+                data: content,
+                style: {
+                  "body": Style(
+                    color: _isPolicies ? null : context.colorPalette.white,
+                  ),
+                },
+              );
             }),
           ),
         );

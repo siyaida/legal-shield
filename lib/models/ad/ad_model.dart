@@ -13,6 +13,7 @@ class AdModel with _$AdModel {
     String? type,
     String? imageURL,
     String? destinationId,
+    String? link,
   }) = _AdModel;
 
   factory AdModel.fromJson(Map<String, dynamic> json) => _$AdModelFromJson(json);

@@ -13,6 +13,7 @@ _$AdModelImpl _$$AdModelImplFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String?,
       imageURL: json['imageURL'] as String?,
       destinationId: json['destinationId'] as String?,
+      link: json['link'] as String?,
     );
 
 Map<String, dynamic> _$$AdModelImplToJson(_$AdModelImpl instance) =>
@@ -22,4 +23,5 @@ Map<String, dynamic> _$$AdModelImplToJson(_$AdModelImpl instance) =>
       'type': instance.type,
       'imageURL': instance.imageURL,
       'destinationId': instance.destinationId,
+      'link': instance.link,
     };

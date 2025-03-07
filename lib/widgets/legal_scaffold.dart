@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
-import 'package:legal_shield/utils/my_images.dart';
+import 'package:legal_shield/widgets/image_wrap.dart';
 
 import 'base_back_button.dart';
 
@@ -39,21 +39,9 @@ class LegalScaffold extends StatelessWidget {
               foregroundColor: image != null ? context.colorPalette.white : null,
             ),
       ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: context.colorScheme.surface,
-          image: DecorationImage(
-            image: AssetImage(image ?? MyImages.kaabaBackground),
-            alignment: image != null ? Alignment.center : alignment,
-            fit: image != null ? BoxFit.cover : BoxFit.contain,
-            colorFilter: image != null
-                ? ColorFilter.mode(
-                    Colors.black.withOpacity(0.75),
-                    BlendMode.darken,
-                  )
-                : null,
-          ),
-        ),
+      child: ImageWrap(
+        image: image,
+        alignment: alignment,
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: appBar,
