@@ -31,6 +31,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   late TextEditingController _controller;
   bool _isSendButtonActive = true;
 
+  ConsultationModel get _consultation => MySharedPreferences.consultation ?? ConsultationModel();
   UserProvider get _userProvider => context.userProvider;
   String get _userId => MySharedPreferences.user!.id!;
   DocumentReference<ConsultationModel> get _consultationRef => FirebaseFirestore.instance.consultations.doc(_userId);
@@ -48,6 +49,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     ).toJson();
     messageJson[MyFields.createTime] = FieldValue.serverTimestamp();
     _messagesRef.doc(messageJson['id']).set(messageJson);
+    if (!_consultation.adminInChat) {
+      _consultationRef.update({
+        MyFields.unreadCount: FieldValue.increment(1),
+      });
+    }
     setState(() {
       _controller.clear();
     });
@@ -77,6 +83,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         setState(() {
           _isSendButtonActive = true;
         });
+      }
+    });
+    _consultationRef.snapshots().listen((snapshot) {
+      if (snapshot.exists) {
+        final consultation = snapshot.data();
+        MySharedPreferences.consultation = consultation;
       }
     });
   }

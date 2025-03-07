@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:legal_shield/models/consultation/consultation_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/city/city_model.dart';
@@ -39,6 +40,20 @@ class MySharedPreferences {
     StateModel? model;
     if (value != null && value.isNotEmpty && value != 'null') {
       model = StateModel.fromJson(jsonDecode(value));
+    }
+    return model;
+  }
+
+  static set consultation(ConsultationModel? value) {
+    value?.createdAt = null;
+    _sharedPreferences.setString('consultation', jsonEncode(value?.toJson()));
+  }
+
+  static ConsultationModel? get consultation {
+    String? value = _sharedPreferences.getString('consultation');
+    ConsultationModel? model;
+    if (value != null && value.isNotEmpty && value != 'null') {
+      model = ConsultationModel.fromJson(jsonDecode(value));
     }
     return model;
   }
