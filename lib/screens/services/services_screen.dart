@@ -11,15 +11,12 @@ import 'package:legal_shield/screens/haj_and_omra_rituals/haj_and_omra_rituals.d
 import 'package:legal_shield/screens/services/widgets/law_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
-import 'package:legal_shield/utils/shared_pref.dart';
 import 'package:legal_shield/widgets/custom_future_builder.dart';
 import 'package:legal_shield/widgets/info_button.dart';
 import 'package:legal_shield/widgets/legal_scaffold.dart';
 
 import '../../models/ad/ad_model.dart';
-import '../../models/consultation/consultation_model.dart';
 import '../../models/policy/policy_model.dart';
-import '../../models/user/user_model.dart';
 import '../../network/my_fields.dart';
 import '../../utils/dimensions.dart';
 import '../../utils/enums.dart';
@@ -206,34 +203,9 @@ class _ServicesScreenState extends State<ServicesScreen> {
                             context.userProvider.handleGuest(
                               context,
                               action: () {
-                                if (MySharedPreferences.consultation == null) {
-                                  ApiService.fetch(
-                                    context,
-                                    callBack: () async {
-                                      final id = userProvider.userUid;
-                                      final data = ConsultationModel(
-                                        id: userProvider.userUid,
-                                        user: LightUserModel(
-                                          id: id,
-                                          displayName: userProvider.userModel.displayName,
-                                        ),
-                                        clientInChat: true,
-                                        createdAt: kNowDate,
-                                      );
-                                      await FirebaseFirestore.instance.consultations.doc(id).set(data);
-                                      MySharedPreferences.consultation = data;
-                                      if (context.mounted) {
-                                        context.navigate((context) {
-                                          return const ChatScreen();
-                                        });
-                                      }
-                                    },
-                                  );
-                                } else {
-                                  context.navigate((context) {
-                                    return const ChatScreen();
-                                  });
-                                }
+                                context.navigate((context) {
+                                  return const ChatScreen();
+                                });
                               },
                             );
                           },

@@ -31,7 +31,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   late TextEditingController _controller;
   bool _isSendButtonActive = true;
 
-  ConsultationModel get _consultation => MySharedPreferences.consultation ?? ConsultationModel();
+  ConsultationModel? get _consultation => MySharedPreferences.consultation;
+  bool get _hasConsultation => _consultation != null;
   UserProvider get _userProvider => context.userProvider;
   String get _userId => MySharedPreferences.user!.id!;
   String get _message => _controller.text.trim();
@@ -50,7 +51,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     ).toJson();
     messageJson[MyFields.createTime] = FieldValue.serverTimestamp();
     _messagesRef.doc(messageJson['id']).set(messageJson);
-    if (!_consultation.adminInChat) {
+    if (!_consultation!.adminInChat) {
       _consultationRef.update({
         MyFields.unreadCount: FieldValue.increment(1),
         MyFields.lastClientMsg: _message,
@@ -64,9 +65,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   void _updateInChat(bool inChat) {
-    _consultationRef.update({
-      MyFields.inChat: inChat,
-    });
+    if (_hasConsultation) {
+      _consultationRef.update({
+        MyFields.clientInChat: inChat,
+      });
+    }
   }
 
   @override
@@ -76,6 +79,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _controller = TextEditingController();
     WidgetsBinding.instance.addObserver(this);
     _updateInChat(true);
+
     _controller.addListener(() {
       final text = _message;
       if (text.isEmpty) {
@@ -171,19 +175,29 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     controller: _controller,
                     onPressed: _message.isNotEmpty
                         ? () async {
-                            if (!_userProvider.userModel.hasConsultation) {
-                              _userProvider.userDocRef.update({
-                                MyFields.hasConsultation: true,
-                              });
-                              await _consultationRef.set(
-                                ConsultationModel(
-                                  id: _userId,
-                                  createdAt: kNowDate,
-                                  user: LightUserModel(
-                                    id: _userId,
-                                    displayName: _userProvider.userModel.displayName,
-                                  ),
-                                ),
+                            if (!_hasConsultation) {
+                              await ApiService.fetch(
+                                context,
+                                callBack: () async {
+                                  final id = _userProvider.userUid;
+                                  final data = ConsultationModel(
+                                    id: _userProvider.userUid,
+                                    user: LightUserModel(
+                                      id: id,
+                                      displayName: _userProvider.userModel.displayName,
+                                    ),
+                                    clientInChat: true,
+                                    clientDeviceToken: _userProvider.userModel.deviceToken,
+                                    createdAt: kNowDate,
+                                  );
+                                  await FirebaseFirestore.instance.consultations.doc(id).set(data);
+                                  MySharedPreferences.consultation = data;
+                                  if (context.mounted) {
+                                    context.navigate((context) {
+                                      return const ChatScreen();
+                                    });
+                                  }
+                                },
                               );
                             }
                             _sendMessage();

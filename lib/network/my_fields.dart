@@ -21,7 +21,7 @@ class MyFields {
   static const String createTime = 'createTime';
   static const String languageCode = 'languageCode';
   static const String displayName = 'displayName';
-  static const String inChat = 'inChat';
+  static const String clientInChat = 'clientInChat';
   static const String unreadCount = 'unreadCount';
   static const String hasConsultation = 'hasConsultation';
   static const String lastClientMsg = 'lastClientMsg';
