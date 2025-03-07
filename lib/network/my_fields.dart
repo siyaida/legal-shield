@@ -24,4 +24,5 @@ class MyFields {
   static const String inChat = 'inChat';
   static const String unreadCount = 'unreadCount';
   static const String hasConsultation = 'hasConsultation';
+  static const String lastClientMsg = 'lastClientMsg';
 }

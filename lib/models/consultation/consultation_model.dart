@@ -17,6 +17,8 @@ class ConsultationModel with _$ConsultationModel {
     @Default(false) bool adminInChat,
     @Default(false) bool clientInChat,
     @Default(0) int unreadCount,
+    String? lastClientMsg,
+    String? lastAdminMsg,
   }) = _ConsultationModel;
 
   factory ConsultationModel.fromJson(Map<String, dynamic> json) => _$ConsultationModelFromJson(json);

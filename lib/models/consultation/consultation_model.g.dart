@@ -19,6 +19,8 @@ _$ConsultationModelImpl _$$ConsultationModelImplFromJson(
       adminInChat: json['adminInChat'] as bool? ?? false,
       clientInChat: json['clientInChat'] as bool? ?? false,
       unreadCount: (json['unreadCount'] as num?)?.toInt() ?? 0,
+      lastClientMsg: json['lastClientMsg'] as String?,
+      lastAdminMsg: json['lastAdminMsg'] as String?,
     );
 
 Map<String, dynamic> _$$ConsultationModelImplToJson(
@@ -32,4 +34,6 @@ Map<String, dynamic> _$$ConsultationModelImplToJson(
       'adminInChat': instance.adminInChat,
       'clientInChat': instance.clientInChat,
       'unreadCount': instance.unreadCount,
+      'lastClientMsg': instance.lastClientMsg,
+      'lastAdminMsg': instance.lastAdminMsg,
     };

@@ -34,6 +34,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   ConsultationModel get _consultation => MySharedPreferences.consultation ?? ConsultationModel();
   UserProvider get _userProvider => context.userProvider;
   String get _userId => MySharedPreferences.user!.id!;
+  String get _message => _controller.text.trim();
   DocumentReference<ConsultationModel> get _consultationRef => FirebaseFirestore.instance.consultations.doc(_userId);
   CollectionReference<Map<String, dynamic>> get _messagesRef => _consultationRef.collection(MyCollections.messages);
   CollectionReference<ChatMessageModel> get _messagesRefConverted => _messagesRef.withConverter<ChatMessageModel>(
@@ -44,7 +45,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   void _sendMessage() {
     var messageJson = ChatMessageModel(
       id: MyFactory.generateId,
-      msg: _controller.text,
+      msg: _message,
       senderId: _userId,
     ).toJson();
     messageJson[MyFields.createTime] = FieldValue.serverTimestamp();
@@ -52,11 +53,14 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!_consultation.adminInChat) {
       _consultationRef.update({
         MyFields.unreadCount: FieldValue.increment(1),
+        MyFields.lastClientMsg: _message,
+      });
+    } else {
+      _consultationRef.update({
+        MyFields.lastClientMsg: _message,
       });
     }
-    setState(() {
-      _controller.clear();
-    });
+    _controller.clear();
   }
 
   void _updateInChat(bool inChat) {
@@ -73,7 +77,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _updateInChat(true);
     _controller.addListener(() {
-      final text = _controller.text;
+      final text = _message;
       if (text.isEmpty) {
         setState(() {
           _isSendButtonActive = false;
@@ -165,7 +169,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   ),
                   ChatEditor(
                     controller: _controller,
-                    onPressed: _controller.text.trim().isNotEmpty
+                    onPressed: _message.isNotEmpty
                         ? () async {
                             if (!_userProvider.userModel.hasConsultation) {
                               _userProvider.userDocRef.update({
