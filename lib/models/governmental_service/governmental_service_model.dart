@@ -22,7 +22,7 @@ class GovernmentalServiceModel with _$GovernmentalServiceModel {
     String? targetEn,
     String? targetAr,
     String? link,
-    String? imageURL,
+    String? image,
   }) = _GovernmentalServiceModel;
 
   factory GovernmentalServiceModel.fromJson(Map<String, dynamic> json) => _$GovernmentalServiceModelFromJson(json);

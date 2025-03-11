@@ -21,6 +21,7 @@ class ConsultationModel with _$ConsultationModel {
     String? lastAdminMsg,
     String? clientDeviceToken,
     String? adminDeviceToken,
+    @TimestampSerializer() DateTime? lastClientMsgTime,
   }) = _ConsultationModel;
 
   factory ConsultationModel.fromJson(Map<String, dynamic> json) => _$ConsultationModelFromJson(json);

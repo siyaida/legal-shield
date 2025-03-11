@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_theme.dart';
 import 'package:legal_shield/widgets/custom_svg.dart';
 
 class IconTile extends StatelessWidget {
@@ -22,9 +23,14 @@ class IconTile extends StatelessWidget {
         fontWeight: FontWeight.w400,
         fontSize: 12,
         color: context.colorPalette.white,
+        fontFamily: MyTheme.fontFamily,
       ),
       leading: CustomSvg(icon),
-      title: Text(title),
+      title: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 }

@@ -49,8 +49,8 @@ mixin _$GovernmentalServiceModel {
   set targetAr(String? value) => throw _privateConstructorUsedError;
   String? get link => throw _privateConstructorUsedError;
   set link(String? value) => throw _privateConstructorUsedError;
-  String? get imageURL => throw _privateConstructorUsedError;
-  set imageURL(String? value) => throw _privateConstructorUsedError;
+  String? get image => throw _privateConstructorUsedError;
+  set image(String? value) => throw _privateConstructorUsedError;
 
   /// Serializes this GovernmentalServiceModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -82,7 +82,7 @@ abstract class $GovernmentalServiceModelCopyWith<$Res> {
       String? targetEn,
       String? targetAr,
       String? link,
-      String? imageURL});
+      String? image});
 }
 
 /// @nodoc
@@ -114,7 +114,7 @@ class _$GovernmentalServiceModelCopyWithImpl<$Res,
     Object? targetEn = freezed,
     Object? targetAr = freezed,
     Object? link = freezed,
-    Object? imageURL = freezed,
+    Object? image = freezed,
   }) {
     return _then(_value.copyWith(
       createdAt: freezed == createdAt
@@ -169,9 +169,9 @@ class _$GovernmentalServiceModelCopyWithImpl<$Res,
           ? _value.link
           : link // ignore: cast_nullable_to_non_nullable
               as String?,
-      imageURL: freezed == imageURL
-          ? _value.imageURL
-          : imageURL // ignore: cast_nullable_to_non_nullable
+      image: freezed == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -200,7 +200,7 @@ abstract class _$$GovernmentalServiceModelImplCopyWith<$Res>
       String? targetEn,
       String? targetAr,
       String? link,
-      String? imageURL});
+      String? image});
 }
 
 /// @nodoc
@@ -231,7 +231,7 @@ class __$$GovernmentalServiceModelImplCopyWithImpl<$Res>
     Object? targetEn = freezed,
     Object? targetAr = freezed,
     Object? link = freezed,
-    Object? imageURL = freezed,
+    Object? image = freezed,
   }) {
     return _then(_$GovernmentalServiceModelImpl(
       createdAt: freezed == createdAt
@@ -286,9 +286,9 @@ class __$$GovernmentalServiceModelImplCopyWithImpl<$Res>
           ? _value.link
           : link // ignore: cast_nullable_to_non_nullable
               as String?,
-      imageURL: freezed == imageURL
-          ? _value.imageURL
-          : imageURL // ignore: cast_nullable_to_non_nullable
+      image: freezed == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -311,7 +311,7 @@ class _$GovernmentalServiceModelImpl extends _GovernmentalServiceModel {
       this.targetEn,
       this.targetAr,
       this.link,
-      this.imageURL})
+      this.image})
       : super._();
 
   factory _$GovernmentalServiceModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -345,11 +345,11 @@ class _$GovernmentalServiceModelImpl extends _GovernmentalServiceModel {
   @override
   String? link;
   @override
-  String? imageURL;
+  String? image;
 
   @override
   String toString() {
-    return 'GovernmentalServiceModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, valueEn: $valueEn, valueAr: $valueAr, issuingEn: $issuingEn, issuingAr: $issuingAr, targetEn: $targetEn, targetAr: $targetAr, link: $link, imageURL: $imageURL)';
+    return 'GovernmentalServiceModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, valueEn: $valueEn, valueAr: $valueAr, issuingEn: $issuingEn, issuingAr: $issuingAr, targetEn: $targetEn, targetAr: $targetAr, link: $link, image: $image)';
   }
 
   /// Create a copy of GovernmentalServiceModel
@@ -384,7 +384,7 @@ abstract class _GovernmentalServiceModel extends GovernmentalServiceModel {
       String? targetEn,
       String? targetAr,
       String? link,
-      String? imageURL}) = _$GovernmentalServiceModelImpl;
+      String? image}) = _$GovernmentalServiceModelImpl;
   _GovernmentalServiceModel._() : super._();
 
   factory _GovernmentalServiceModel.fromJson(Map<String, dynamic> json) =
@@ -432,8 +432,8 @@ abstract class _GovernmentalServiceModel extends GovernmentalServiceModel {
   String? get link;
   set link(String? value);
   @override
-  String? get imageURL;
-  set imageURL(String? value);
+  String? get image;
+  set image(String? value);
 
   /// Create a copy of GovernmentalServiceModel
   /// with the given fields replaced by the non-null parameter values.

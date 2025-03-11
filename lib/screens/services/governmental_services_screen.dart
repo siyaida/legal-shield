@@ -54,10 +54,10 @@ class GovernmentalServicesScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomNetworkImage(
-                        "${data.imageURL}",
+                        "${data.image}",
                         height: 74,
                         width: 74,
-                        margin: EdgeInsetsDirectional.only(end: 10),
+                        margin: const EdgeInsetsDirectional.only(end: 10),
                       ),
                       Expanded(
                         child: Column(

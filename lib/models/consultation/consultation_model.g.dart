@@ -23,6 +23,8 @@ _$ConsultationModelImpl _$$ConsultationModelImplFromJson(
       lastAdminMsg: json['lastAdminMsg'] as String?,
       clientDeviceToken: json['clientDeviceToken'] as String?,
       adminDeviceToken: json['adminDeviceToken'] as String?,
+      lastClientMsgTime:
+          const TimestampSerializer().fromJson(json['lastClientMsgTime']),
     );
 
 Map<String, dynamic> _$$ConsultationModelImplToJson(
@@ -40,4 +42,6 @@ Map<String, dynamic> _$$ConsultationModelImplToJson(
       'lastAdminMsg': instance.lastAdminMsg,
       'clientDeviceToken': instance.clientDeviceToken,
       'adminDeviceToken': instance.adminDeviceToken,
+      'lastClientMsgTime':
+          const TimestampSerializer().toJson(instance.lastClientMsgTime),
     };

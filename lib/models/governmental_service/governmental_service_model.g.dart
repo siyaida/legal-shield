@@ -22,7 +22,7 @@ _$GovernmentalServiceModelImpl _$$GovernmentalServiceModelImplFromJson(
       targetEn: json['targetEn'] as String?,
       targetAr: json['targetAr'] as String?,
       link: json['link'] as String?,
-      imageURL: json['imageURL'] as String?,
+      image: json['image'] as String?,
     );
 
 Map<String, dynamic> _$$GovernmentalServiceModelImplToJson(
@@ -41,5 +41,5 @@ Map<String, dynamic> _$$GovernmentalServiceModelImplToJson(
       'targetEn': instance.targetEn,
       'targetAr': instance.targetAr,
       'link': instance.link,
-      'imageURL': instance.imageURL,
+      'image': instance.image,
     };

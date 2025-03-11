@@ -26,4 +26,5 @@ class MyFields {
   static const String hasConsultation = 'hasConsultation';
   static const String lastClientMsg = 'lastClientMsg';
   static const String clientDeviceToken = 'clientDeviceToken';
+  static const String lastClientMsgTime = 'lastClientMsgTime';
 }

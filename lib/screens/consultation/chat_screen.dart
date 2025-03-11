@@ -60,6 +60,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     } else {
       _consultationRef.update({
         MyFields.lastClientMsg: _message,
+        MyFields.lastClientMsgTime: FieldValue.serverTimestamp(),
       });
     }
     _controller.clear();
