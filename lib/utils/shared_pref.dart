@@ -46,6 +46,7 @@ class MySharedPreferences {
 
   static set consultation(ConsultationModel? value) {
     value?.createdAt = null;
+    value?.lastClientMsgTime = null;
     _sharedPreferences.setString('consultation', jsonEncode(value?.toJson()));
   }
 

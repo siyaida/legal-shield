@@ -56,6 +56,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       _consultationRef.update({
         MyFields.unreadCount: FieldValue.increment(1),
         MyFields.lastClientMsg: _message,
+        MyFields.lastClientMsgTime: FieldValue.serverTimestamp(),
       });
     } else {
       _consultationRef.update({
@@ -195,11 +196,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                   );
                                   await FirebaseFirestore.instance.consultations.doc(id).set(data);
                                   MySharedPreferences.consultation = data;
-                                  if (context.mounted) {
-                                    context.navigate((context) {
-                                      return const ChatScreen();
-                                    });
-                                  }
                                 },
                               );
                             }
