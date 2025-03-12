@@ -96,8 +96,10 @@ class _ChatbotScreenState extends State<ChatbotScreen> with AutomaticKeepAliveCl
             FocusScope.of(context).unfocus();
           },
           child: LegalScaffold(
+            image: MyImages.desert,
             appBar: AppBar(
               centerTitle: false,
+              forceMaterialTransparency: true,
               title: Row(
                 children: [
                   Image.asset(
