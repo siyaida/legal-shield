@@ -58,6 +58,7 @@ class _AppNavBarState extends State<AppNavBar> {
     _userProvider = context.userProvider;
     _pageController = PageController(initialPage: 0);
     cloudMessagingService.requestPermission();
+    cloudMessagingService.init(context);
     _userProvider.updateDeviceToken(context);
   }
 
