@@ -27,9 +27,6 @@ class ChatEditor extends StatelessWidget {
         maxLines: null,
         padding: const EdgeInsetsDirectional.only(end: 10),
         hintText: context.appLocalization.aiHint,
-        hintStyle: TextStyle(
-          color: context.colorPalette.greyE6E,
-        ),
         suffixIconConstraints: const BoxConstraints(
           maxHeight: 60,
         ),

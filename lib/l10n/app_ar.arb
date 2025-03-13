@@ -223,5 +223,16 @@
   "omraRituals": "مناسك العمرة",
   "nextStep": "الخطوة التالية",
   "subscription": "الإشتراك",
-  "subscribeNowText": "إشترك الآن في {appName}"
+  "subscribeNowText": "إشترك الآن في {appName}",
+  "proShieldFeatures": "المزايا الخاصة بالدرع Pro",
+  "bookLawyerAppointment": "إحجز موعد مع محامي قانوني للإجابة على جميع إستفساراتك.",
+  "chatWithLawyer": "دردشة مباشرة مع محامي مختص في أي وقت ودون حدود على مدار الساعة.",
+  "currentSubscription": "إشتراكك الحالي",
+  "subscriptionActiveUntil": "إشتراكك الحالي فعال حتى تاريخ {date}",
+  "noActiveSubscription": "لا يوجد لديك إشتراك حالياً، ادخل رمز الإشتراك الذي حصلت عليه من الشركة المسؤولة عن حملتك لتفعيل الإشتراك.",
+  "provideIdToActivate": "يرجى تزويدنا برقم الإقامة لتفعيل الإشتراك",
+  "activationCode": "رمز التفعيل",
+  "activateSubscription": "تفعيل الإشتراك",
+  "codeAlreadyUsed": "الرقم المدخل مستخدم مسبقاً، يرجى إدخال رمز فعال",
+  "contactCustomerService": "تواصل مع خدمة العملاء"
 }

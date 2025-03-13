@@ -223,5 +223,16 @@
   "omraRituals": "Omra Rituals",
   "nextStep": "Next Step",
   "subscription": "Subscription",
-  "subscribeNowText": "Subscribe now in {appName}"
+  "subscribeNowText": "Subscribe now in {appName}",
+  "proShieldFeatures": "Pro Shield Features",
+  "bookLawyerAppointment": "Book an appointment with a legal lawyer to answer all your inquiries.",
+  "chatWithLawyer": "Chat directly with a specialized lawyer anytime without limits, 24/7.",
+  "currentSubscription": "Your Current Subscription",
+  "subscriptionActiveUntil": "Your current subscription is active until {date}.",
+  "noActiveSubscription": "You do not have an active subscription. Enter the subscription code you received from the company managing your campaign to activate your subscription.",
+  "provideIdToActivate": "Please provide your residency number to activate the subscription.",
+  "activationCode": "Activation Code",
+  "activateSubscription": "Activate Subscription",
+  "codeAlreadyUsed": "The entered code has already been used. Please enter a valid activation code.",
+  "contactCustomerService": "Contact Customer Service"
 }

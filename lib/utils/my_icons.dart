@@ -40,4 +40,8 @@ class MyIcons {
   static const String informationWhite = '${_path}information_white.svg';
   static const String whatsapp = '${_path}whatsapp.svg';
   static const String crown = '${_path}crown.svg';
+  static const String calendar2 = '${_path}calendar-2.svg';
+  static const String messages3 = '${_path}messages-3.svg';
+  static const String userRemove = '${_path}user-remove.svg';
+  static const String userTick = '${_path}user-tick.svg';
 }

@@ -35,4 +35,5 @@ class ColorPalette {
 
   //Green
   Color get green1B4 => const Color(0xFFAEE1B4);
+  Color get green773 => const Color(0xFF6CA773);
 }
