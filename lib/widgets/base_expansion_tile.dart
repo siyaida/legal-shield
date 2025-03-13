@@ -75,7 +75,7 @@ class _BaseExpansionTileState extends State<BaseExpansionTile> with TickerProvid
               leading: null,
               title: Text(
                 widget.title,
-                style: context.textTheme.titleMedium!.copyWith(
+                style: context.textTheme.titleSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                   color: _fullyExpanded ? context.colorScheme.primary : null,
                 ),

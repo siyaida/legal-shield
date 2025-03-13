@@ -57,40 +57,43 @@ class _HajAndOmraRitualsState extends State<HajAndOmraRituals> {
           return Column(
             children: [
               Center(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: context.colorPalette.grey8E8,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: ToggleButtons(
-                    constraints: const BoxConstraints(
-                      minWidth: 200,
-                      minHeight: 48.0,
+                child: SizedBox(
+                  height: 35,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: context.colorPalette.grey8E8,
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    isSelected: [_isHaj, !_isHaj],
-                    fillColor: context.colorPalette.primary,
-                    selectedColor: context.colorPalette.white,
-                    color: context.colorPalette.secondary,
-                    textStyle: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      fontFamily: MyTheme.fontFamily,
+                    child: ToggleButtons(
+                      constraints: const BoxConstraints(
+                        minWidth: 200,
+                        minHeight: 35.0,
+                      ),
+                      isSelected: [_isHaj, !_isHaj],
+                      fillColor: context.colorPalette.primary,
+                      selectedColor: context.colorPalette.white,
+                      color: context.colorPalette.secondary,
+                      textStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        fontFamily: MyTheme.fontFamily,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                      onPressed: (value) {
+                        setState(() {
+                          _isHaj = value == 0;
+                          _initialize();
+                        });
+                      },
+                      children: [
+                        Text(
+                          context.appLocalization.hajRituals,
+                        ),
+                        Text(
+                          context.appLocalization.omraRituals,
+                        ),
+                      ],
                     ),
-                    borderRadius: BorderRadius.circular(10),
-                    onPressed: (value) {
-                      setState(() {
-                        _isHaj = value == 0;
-                        _initialize();
-                      });
-                    },
-                    children: [
-                      Text(
-                        context.appLocalization.hajRituals,
-                      ),
-                      Text(
-                        context.appLocalization.omraRituals,
-                      ),
-                    ],
                   ),
                 ),
               ),
@@ -110,6 +113,7 @@ class _HajAndOmraRitualsState extends State<HajAndOmraRituals> {
 
                     return BaseExpansionTile(
                       title: data.title,
+                      startValue: index == 0 ? 1 : 0,
                       onExpansionChanged: (value) {
                         setState(() {
                           pauseVide = true;

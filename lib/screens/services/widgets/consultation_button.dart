@@ -22,10 +22,11 @@ class ConsultationButton extends StatelessWidget {
           },
         );
       },
+      textAlign: TextAlign.center,
       backgroundColor: context.colorPalette.primary,
       foregroundColor: context.colorPalette.white,
       text: context.appLocalization.immediateLegalConsultation,
-      icon: MyIcons.faqs,
+      icon: MyIcons.whatsapp,
     );
   }
 }

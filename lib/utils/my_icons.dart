@@ -38,4 +38,6 @@ class MyIcons {
   static const String messageQuestion = '${_path}message-question.svg';
   static const String robot = '${_path}robot.svg';
   static const String informationWhite = '${_path}information_white.svg';
+  static const String whatsapp = '${_path}whatsapp.svg';
+  static const String crown = '${_path}crown.svg';
 }
