@@ -222,5 +222,6 @@
   "hajRituals": "Haj Rituals",
   "omraRituals": "Omra Rituals",
   "nextStep": "Next Step",
-  "subscription": "Subscription"
+  "subscription": "Subscription",
+  "subscribeNowText": "Subscribe now in {appName}"
 }

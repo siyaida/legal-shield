@@ -222,5 +222,6 @@
   "hajRituals": "مناسك الحج",
   "omraRituals": "مناسك العمرة",
   "nextStep": "الخطوة التالية",
-  "subscription": "الإشتراك"
+  "subscription": "الإشتراك",
+  "subscribeNowText": "إشترك الآن في {appName}"
 }

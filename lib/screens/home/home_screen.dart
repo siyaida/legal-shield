@@ -5,6 +5,7 @@ import 'package:legal_shield/models/ad/ad_model.dart';
 import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/screens/home/widgets/service_container.dart';
+import 'package:legal_shield/screens/home/widgets/subscription_button.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
 import 'package:legal_shield/screens/services/governmental_services_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
@@ -217,7 +218,15 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                 ),
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: kScreenMargin, vertical: 10),
-                  child: ConsultationButton(),
+                  child: ListBody(
+                    children: [
+                      ConsultationButton(),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      SubscriptionButton(),
+                    ],
+                  ),
                 ),
                 BaseHeader(
                   leading: const CustomSvg(MyIcons.verify),
