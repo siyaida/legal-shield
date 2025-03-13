@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
+import 'package:legal_shield/utils/my_theme.dart';
 import 'package:legal_shield/widgets/image_wrap.dart';
 
 import 'base_back_button.dart';
@@ -37,6 +38,12 @@ class LegalScaffold extends StatelessWidget {
         ),
         appBarTheme: Theme.of(context).appBarTheme.copyWith(
               foregroundColor: image != null ? context.colorPalette.white : null,
+              titleTextStyle: TextStyle(
+                fontFamily: MyTheme.fontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: image == null ? context.colorScheme.onSurface : null,
+              ),
             ),
       ),
       child: ImageWrap(
