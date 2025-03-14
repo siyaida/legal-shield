@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/helper/separator.dart';
+import 'package:legal_shield/helper/sub_date_extension.dart';
 import 'package:legal_shield/network/api_service.dart';
 import 'package:legal_shield/network/my_collections.dart';
 import 'package:legal_shield/network/my_fields.dart';
@@ -30,7 +31,7 @@ class SubscriptionScreen extends StatefulWidget {
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
   var _number = '';
 
-  DateTime? get _subscriptionDate => MySharedPreferences.user?.subscriptionDate;
+  String? get _subscriptionDate => MySharedPreferences.user?.subscriptionDate;
   bool get _hasSubscription => _subscriptionDate != null;
 
   void _subscribe(BuildContext context) {
@@ -48,7 +49,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             .get();
         if (snapshot.docs.isNotEmpty && context.mounted) {
           await context.userProvider.userDocRef.update({
-            MyFields.subscriptionDate: DateTime.now(),
+            MyFields.subscriptionDate: DateTime.now().toIso8601String(),
           });
           if (context.mounted) {
             context.showSnackBar(context.appLocalization.subscriptionSuccessMsg);
@@ -63,6 +64,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print("user::: ${MySharedPreferences.user}");
     return ListTileTheme(
       data: ListTileThemeData(
         minTileHeight: 30,
@@ -129,7 +131,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ListTile(
                       leading: const CustomSvg(MyIcons.userTick),
                       title: Text(
-                        context.appLocalization.subscriptionActiveUntil(_subscriptionDate!),
+                        context.appLocalization.subscriptionActiveUntil(_subscriptionDate!.formatSub),
                       ),
                     )
                   else ...[

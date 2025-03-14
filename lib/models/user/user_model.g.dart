@@ -9,8 +9,7 @@ part of 'user_model.dart';
 _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
     _$UserModelImpl(
       createdAt: const TimestampSerializer().fromJson(json['createdAt']),
-      subscriptionDate:
-          const TimestampSerializer().fromJson(json['subscriptionDate']),
+      subscriptionDate: json['subscriptionDate'] as String?,
       id: json['id'] as String?,
       displayName: json['displayName'] as String?,
       phone: json['phone'] as String?,
@@ -26,8 +25,7 @@ _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) =>
     <String, dynamic>{
       'createdAt': const TimestampSerializer().toJson(instance.createdAt),
-      'subscriptionDate':
-          const TimestampSerializer().toJson(instance.subscriptionDate),
+      'subscriptionDate': instance.subscriptionDate,
       'id': instance.id,
       'displayName': instance.displayName,
       'phone': instance.phone,
