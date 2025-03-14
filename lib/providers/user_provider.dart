@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -13,6 +14,7 @@ import 'package:legal_shield/screens/registration/name_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/shared_pref.dart';
 
+import '../helper/ui_helper.dart';
 import '../models/otp_model.dart';
 import '../models/user/user_model.dart';
 import '../network/api_service.dart';
@@ -300,6 +302,24 @@ class UserProvider extends ChangeNotifier {
           action();
         }
       });
+    }
+  }
+
+  void toggleSubscription() {
+    final user = MySharedPreferences.user;
+    final subscriptionDate = user?.subscriptionDate;
+    final now = DateTime.now();
+    if (subscriptionDate != null) {
+      final endTime = UiHelper.getSubEndTime(subscriptionDate);
+      if (now.isAfter(endTime)) {
+        log("Subscription Ended");
+        userDocRef.update({
+          MyFields.subscriptionDate: null,
+        });
+      } else {
+        final diff = endTime.difference(now).inDays;
+        log("$diff days left for subscription");
+      }
     }
   }
 }

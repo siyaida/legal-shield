@@ -64,7 +64,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print("user::: ${MySharedPreferences.user}");
     return ListTileTheme(
       data: ListTileThemeData(
         minTileHeight: 30,

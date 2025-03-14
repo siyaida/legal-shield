@@ -10,6 +10,7 @@ class InfoButton extends StatelessWidget {
   final String text, icon;
   final Color? backgroundColor;
   final Color? foregroundColor;
+  final Color? iconColor;
   final FontWeight? fontWeight;
   final TextAlign? textAlign;
 
@@ -22,6 +23,7 @@ class InfoButton extends StatelessWidget {
     this.foregroundColor,
     this.fontWeight,
     this.textAlign,
+    this.iconColor,
   });
 
   @override
@@ -33,7 +35,10 @@ class InfoButton extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          CustomSvg(icon),
+          CustomSvg(
+            icon,
+            color: iconColor,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: AutoSizeText(

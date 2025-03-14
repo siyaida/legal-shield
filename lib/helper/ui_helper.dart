@@ -28,4 +28,12 @@ class UiHelper {
         return textAR ?? '';
     }
   }
+
+  static DateTime getSubEndTime(String date) {
+    final createdAt = DateTime.parse(date);
+    const duration = 30;
+    print("duration::: $duration");
+    final endTime = createdAt.add(const Duration(days: duration));
+    return endTime;
+  }
 }

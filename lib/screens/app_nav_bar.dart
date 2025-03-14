@@ -60,6 +60,7 @@ class _AppNavBarState extends State<AppNavBar> {
     cloudMessagingService.requestPermission();
     cloudMessagingService.init(context);
     _userProvider.updateDeviceToken(context);
+    _userProvider.toggleSubscription();
   }
 
   void _onSelect(index) {

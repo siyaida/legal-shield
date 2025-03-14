@@ -7,7 +7,14 @@ import '../../../utils/my_icons.dart';
 import '../../../widgets/info_button.dart';
 
 class SubscriptionButton extends StatelessWidget {
-  const SubscriptionButton({super.key});
+  final String? icon;
+  final String? label;
+
+  const SubscriptionButton({
+    super.key,
+    this.icon,
+    this.label,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +32,9 @@ class SubscriptionButton extends StatelessWidget {
       textAlign: TextAlign.center,
       backgroundColor: context.colorPalette.green1B4,
       foregroundColor: context.colorScheme.onSurface,
-      text: context.appLocalization.subscribeNowText(context.appLocalization.appName),
-      icon: MyIcons.crown,
+      text: label ?? context.appLocalization.subscribeNowText(context.appLocalization.appName),
+      icon: icon ?? MyIcons.crown,
+      iconColor: icon != null ? context.colorPalette.green919 : null,
     );
   }
 }
