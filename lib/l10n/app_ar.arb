@@ -234,5 +234,7 @@
   "activationCode": "رمز التفعيل",
   "activateSubscription": "تفعيل الإشتراك",
   "codeAlreadyUsed": "الرقم المدخل مستخدم مسبقاً، يرجى إدخال رمز فعال",
-  "contactCustomerService": "تواصل مع خدمة العملاء"
+  "codeError": "يرجى إدخال رمز فعال",
+  "contactCustomerService": "تواصل مع خدمة العملاء",
+  "subscriptionSuccessMsg": "تم الإشتراك بنجاح"
 }

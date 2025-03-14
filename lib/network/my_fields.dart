@@ -27,4 +27,5 @@ class MyFields {
   static const String lastClientMsg = 'lastClientMsg';
   static const String clientDeviceToken = 'clientDeviceToken';
   static const String lastClientMsgTime = 'lastClientMsgTime';
+  static const String subscriptionDate = 'subscriptionDate';
 }

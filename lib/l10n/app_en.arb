@@ -234,5 +234,7 @@
   "activationCode": "Activation Code",
   "activateSubscription": "Activate Subscription",
   "codeAlreadyUsed": "The entered code has already been used. Please enter a valid activation code.",
-  "contactCustomerService": "Contact Customer Service"
+  "codeError": "Please enter a valid activation code.",
+  "contactCustomerService": "Contact Customer Service",
+  "subscriptionSuccessMsg": "You have been subscribed successfully"
 }

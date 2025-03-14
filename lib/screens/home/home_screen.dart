@@ -216,16 +216,22 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                     ],
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: kScreenMargin, vertical: 10),
-                  child: ListBody(
-                    children: [
-                      ConsultationButton(),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      SubscriptionButton(),
-                    ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: kScreenMargin, vertical: 10),
+                  child: UserSelector(
+                    builder: (context, user) {
+                      return ListBody(
+                        children: [
+                          const ConsultationButton(),
+                          if (user?.subscriptionDate == null) ...[
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            const SubscriptionButton(),
+                          ],
+                        ],
+                      );
+                    },
                   ),
                 ),
                 BaseHeader(

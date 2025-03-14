@@ -24,6 +24,10 @@ mixin _$UserModel {
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @TimestampSerializer()
   set createdAt(DateTime? value) => throw _privateConstructorUsedError;
+  @TimestampSerializer()
+  DateTime? get subscriptionDate => throw _privateConstructorUsedError;
+  @TimestampSerializer()
+  set subscriptionDate(DateTime? value) => throw _privateConstructorUsedError;
   String? get id => throw _privateConstructorUsedError;
   set id(String? value) => throw _privateConstructorUsedError;
   String? get displayName => throw _privateConstructorUsedError;
@@ -62,6 +66,7 @@ abstract class $UserModelCopyWith<$Res> {
   @useResult
   $Res call(
       {@TimestampSerializer() DateTime? createdAt,
+      @TimestampSerializer() DateTime? subscriptionDate,
       String? id,
       String? displayName,
       String? phone,
@@ -90,6 +95,7 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
   @override
   $Res call({
     Object? createdAt = freezed,
+    Object? subscriptionDate = freezed,
     Object? id = freezed,
     Object? displayName = freezed,
     Object? phone = freezed,
@@ -105,6 +111,10 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      subscriptionDate: freezed == subscriptionDate
+          ? _value.subscriptionDate
+          : subscriptionDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
       id: freezed == id
           ? _value.id
@@ -160,6 +170,7 @@ abstract class _$$UserModelImplCopyWith<$Res>
   @useResult
   $Res call(
       {@TimestampSerializer() DateTime? createdAt,
+      @TimestampSerializer() DateTime? subscriptionDate,
       String? id,
       String? displayName,
       String? phone,
@@ -186,6 +197,7 @@ class __$$UserModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? createdAt = freezed,
+    Object? subscriptionDate = freezed,
     Object? id = freezed,
     Object? displayName = freezed,
     Object? phone = freezed,
@@ -201,6 +213,10 @@ class __$$UserModelImplCopyWithImpl<$Res>
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      subscriptionDate: freezed == subscriptionDate
+          ? _value.subscriptionDate
+          : subscriptionDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
       id: freezed == id
           ? _value.id
@@ -251,6 +267,7 @@ class __$$UserModelImplCopyWithImpl<$Res>
 class _$UserModelImpl implements _UserModel {
   _$UserModelImpl(
       {@TimestampSerializer() this.createdAt,
+      @TimestampSerializer() this.subscriptionDate,
       this.id,
       this.displayName,
       this.phone,
@@ -268,6 +285,9 @@ class _$UserModelImpl implements _UserModel {
   @override
   @TimestampSerializer()
   DateTime? createdAt;
+  @override
+  @TimestampSerializer()
+  DateTime? subscriptionDate;
   @override
   String? id;
   @override
@@ -294,7 +314,7 @@ class _$UserModelImpl implements _UserModel {
 
   @override
   String toString() {
-    return 'UserModel(createdAt: $createdAt, id: $id, displayName: $displayName, phone: $phone, photoURL: $photoURL, deviceToken: $deviceToken, provider: $provider, phoneCountryCode: $phoneCountryCode, blocked: $blocked, hasConsultation: $hasConsultation, languageCode: $languageCode)';
+    return 'UserModel(createdAt: $createdAt, subscriptionDate: $subscriptionDate, id: $id, displayName: $displayName, phone: $phone, photoURL: $photoURL, deviceToken: $deviceToken, provider: $provider, phoneCountryCode: $phoneCountryCode, blocked: $blocked, hasConsultation: $hasConsultation, languageCode: $languageCode)';
   }
 
   /// Create a copy of UserModel
@@ -316,6 +336,7 @@ class _$UserModelImpl implements _UserModel {
 abstract class _UserModel implements UserModel {
   factory _UserModel(
       {@TimestampSerializer() DateTime? createdAt,
+      @TimestampSerializer() DateTime? subscriptionDate,
       String? id,
       String? displayName,
       String? phone,
@@ -335,6 +356,11 @@ abstract class _UserModel implements UserModel {
   DateTime? get createdAt;
   @TimestampSerializer()
   set createdAt(DateTime? value);
+  @override
+  @TimestampSerializer()
+  DateTime? get subscriptionDate;
+  @TimestampSerializer()
+  set subscriptionDate(DateTime? value);
   @override
   String? get id;
   set id(String? value);

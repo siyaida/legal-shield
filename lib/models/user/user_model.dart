@@ -10,6 +10,7 @@ part 'user_model.g.dart';
 class UserModel with _$UserModel {
   factory UserModel({
     @TimestampSerializer() DateTime? createdAt,
+    @TimestampSerializer() DateTime? subscriptionDate,
     String? id,
     String? displayName,
     String? phone,

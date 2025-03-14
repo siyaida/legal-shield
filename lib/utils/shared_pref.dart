@@ -32,6 +32,7 @@ class MySharedPreferences {
 
   static set user(UserModel? value) {
     value?.createdAt = null;
+    value?.subscriptionDate = null;
     _sharedPreferences.setString('user', jsonEncode(value?.toJson()));
   }
 

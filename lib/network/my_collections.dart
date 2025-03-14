@@ -29,4 +29,5 @@ class MyCollections {
   static const governmentalServices = 'governmentalServices';
   static const hajRituals = 'hajRituals';
   static const omraRituals = 'omraRituals';
+  static const residencePermits = 'residencePermits';
 }
