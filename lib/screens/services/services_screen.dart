@@ -40,6 +40,7 @@ class ServicesScreen extends StatefulWidget {
   final bool withRituals;
   final List<ProviderModel> providers;
   final String image;
+  final String providersTitle;
 
   const ServicesScreen({
     super.key,
@@ -50,6 +51,7 @@ class ServicesScreen extends StatefulWidget {
     required this.adsCollection,
     required this.providers,
     required this.image,
+    required this.providersTitle,
   });
 
   @override
@@ -81,7 +83,19 @@ class _ServicesScreenState extends State<ServicesScreen> {
             )
             .limit(5)
             .get();
-        list.addAll([adsFuture, policesFuture]);
+        late Future<List<ProviderModel>> providersFuture;
+        if (widget.providers.isNotEmpty) {
+          providersFuture = Future.value(widget.providers);
+        } else {
+          providersFuture = FirebaseFirestore.instance.providers
+              .where(MyFields.isTourism, isEqualTo: true)
+              .orderBy(MyFields.order)
+              .orderBy(MyFields.createdAt, descending: true)
+              .limit(10)
+              .get()
+              .then((value) => value.docs.map((e) => e.data()).toList());
+        }
+        list.addAll([adsFuture, policesFuture, providersFuture]);
         if (!_withRituals) {
           final adviceFuture = kFirebaseInstant.legalAdvices.doc(LegalAdviceDocId.saudiVisitors).get();
           list.add(adviceFuture);
@@ -111,9 +125,10 @@ class _ServicesScreenState extends State<ServicesScreen> {
         onComplete: (context, snapshot) {
           final ads = (snapshot.data![0] as QuerySnapshot<AdModel>).docs.map((e) => e.data()).toList();
           final policies = (snapshot.data![1] as QuerySnapshot<PolicyModel>).docs.map((e) => e.data()).toList();
+          final providers = (snapshot.data![2] as List<ProviderModel>);
           LegalAdviceModel? advice;
           if (!_withRituals) {
-            advice = (snapshot.data![2] as DocumentSnapshot<LegalAdviceModel>).data()!;
+            advice = (snapshot.data![3] as DocumentSnapshot<LegalAdviceModel>).data()!;
           }
           return ListView(
             children: [
@@ -240,7 +255,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
               BaseHeader(
                 leading: const CustomSvg(MyIcons.informationWhite),
                 contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
-                title: Text(context.appLocalization.licensedCompanies),
+                title: Text(widget.providersTitle),
                 trailing: MoreButton(
                   foregroundColor: context.colorPalette.white,
                   onPressed: () {
@@ -253,12 +268,12 @@ class _ServicesScreenState extends State<ServicesScreen> {
               SizedBox(
                 height: 150,
                 child: ListView.separated(
-                  itemCount: widget.providers.length,
+                  itemCount: providers.length,
                   separatorBuilder: (context, index) => const SizedBox(width: 10),
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
                   itemBuilder: (context, index) {
-                    final element = widget.providers[index];
+                    final element = providers[index];
                     return ProviderCard(
                       element: element,
                     );

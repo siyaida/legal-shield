@@ -48,6 +48,8 @@ mixin _$ProviderModel {
   set images(List<String>? value) => throw _privateConstructorUsedError;
   GeoModel? get geo => throw _privateConstructorUsedError;
   set geo(GeoModel? value) => throw _privateConstructorUsedError;
+  String? get type => throw _privateConstructorUsedError;
+  set type(String? value) => throw _privateConstructorUsedError;
   String get phoneCountryCode => throw _privateConstructorUsedError;
   set phoneCountryCode(String value) => throw _privateConstructorUsedError;
   String? get phoneNum => throw _privateConstructorUsedError;
@@ -83,6 +85,7 @@ abstract class $ProviderModelCopyWith<$Res> {
       String? fileName,
       List<String>? images,
       GeoModel? geo,
+      String? type,
       String phoneCountryCode,
       String? phoneNum});
 
@@ -119,6 +122,7 @@ class _$ProviderModelCopyWithImpl<$Res, $Val extends ProviderModel>
     Object? fileName = freezed,
     Object? images = freezed,
     Object? geo = freezed,
+    Object? type = freezed,
     Object? phoneCountryCode = null,
     Object? phoneNum = freezed,
   }) {
@@ -175,6 +179,10 @@ class _$ProviderModelCopyWithImpl<$Res, $Val extends ProviderModel>
           ? _value.geo
           : geo // ignore: cast_nullable_to_non_nullable
               as GeoModel?,
+      type: freezed == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String?,
       phoneCountryCode: null == phoneCountryCode
           ? _value.phoneCountryCode
           : phoneCountryCode // ignore: cast_nullable_to_non_nullable
@@ -251,6 +259,7 @@ abstract class _$$ProviderModelImplCopyWith<$Res>
       String? fileName,
       List<String>? images,
       GeoModel? geo,
+      String? type,
       String phoneCountryCode,
       String? phoneNum});
 
@@ -288,6 +297,7 @@ class __$$ProviderModelImplCopyWithImpl<$Res>
     Object? fileName = freezed,
     Object? images = freezed,
     Object? geo = freezed,
+    Object? type = freezed,
     Object? phoneCountryCode = null,
     Object? phoneNum = freezed,
   }) {
@@ -344,6 +354,10 @@ class __$$ProviderModelImplCopyWithImpl<$Res>
           ? _value.geo
           : geo // ignore: cast_nullable_to_non_nullable
               as GeoModel?,
+      type: freezed == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String?,
       phoneCountryCode: null == phoneCountryCode
           ? _value.phoneCountryCode
           : phoneCountryCode // ignore: cast_nullable_to_non_nullable
@@ -373,6 +387,7 @@ class _$ProviderModelImpl implements _ProviderModel {
       this.fileName,
       this.images,
       this.geo,
+      this.type,
       this.phoneCountryCode = kFallBackCountryCode,
       this.phoneNum});
 
@@ -407,6 +422,8 @@ class _$ProviderModelImpl implements _ProviderModel {
   @override
   GeoModel? geo;
   @override
+  String? type;
+  @override
   @JsonKey()
   String phoneCountryCode;
   @override
@@ -414,7 +431,7 @@ class _$ProviderModelImpl implements _ProviderModel {
 
   @override
   String toString() {
-    return 'ProviderModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, thumbnail: $thumbnail, vlogImageURL: $vlogImageURL, state: $state, city: $city, fileName: $fileName, images: $images, geo: $geo, phoneCountryCode: $phoneCountryCode, phoneNum: $phoneNum)';
+    return 'ProviderModel(createdAt: $createdAt, id: $id, nameEn: $nameEn, nameAr: $nameAr, descriptionEn: $descriptionEn, descriptionAr: $descriptionAr, thumbnail: $thumbnail, vlogImageURL: $vlogImageURL, state: $state, city: $city, fileName: $fileName, images: $images, geo: $geo, type: $type, phoneCountryCode: $phoneCountryCode, phoneNum: $phoneNum)';
   }
 
   /// Create a copy of ProviderModel
@@ -448,6 +465,7 @@ abstract class _ProviderModel implements ProviderModel {
       String? fileName,
       List<String>? images,
       GeoModel? geo,
+      String? type,
       String phoneCountryCode,
       String? phoneNum}) = _$ProviderModelImpl;
 
@@ -495,6 +513,9 @@ abstract class _ProviderModel implements ProviderModel {
   @override
   GeoModel? get geo;
   set geo(GeoModel? value);
+  @override
+  String? get type;
+  set type(String? value);
   @override
   String get phoneCountryCode;
   set phoneCountryCode(String value);

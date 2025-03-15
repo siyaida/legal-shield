@@ -1,3 +1,6 @@
+import 'package:flutter/cupertino.dart';
+import 'package:legal_shield/utils/base_extensions.dart';
+
 import '../utils/enums.dart';
 import '../utils/shared_pref.dart';
 
@@ -32,8 +35,18 @@ class UiHelper {
   static DateTime getSubEndTime(String date) {
     final createdAt = DateTime.parse(date);
     const duration = 30;
-    print("duration::: $duration");
     final endTime = createdAt.add(const Duration(days: duration));
     return endTime;
+  }
+
+  static String getProviderTypeLabel(BuildContext context, ProviderType type) {
+    switch (type) {
+      case ProviderType.haj:
+        return context.appLocalization.haj;
+      case ProviderType.omra:
+        return context.appLocalization.omra;
+      default:
+        return context.appLocalization.hajAndOmra;
+    }
   }
 }

@@ -236,5 +236,9 @@
   "codeAlreadyUsed": "الرقم المدخل مستخدم مسبقاً، يرجى إدخال رمز فعال",
   "codeError": "يرجى إدخال رمز فعال",
   "contactCustomerService": "تواصل مع خدمة العملاء",
-  "subscriptionSuccessMsg": "تم الإشتراك بنجاح"
+  "subscriptionSuccessMsg": "تم الإشتراك بنجاح",
+  "haj": "حج",
+  "omra": "عمرة",
+  "hajAndOmra": "حج وعمرة",
+  "licensedTravelAgencies": "الشركات السياحية المرخصة"
 }

@@ -236,5 +236,9 @@
   "codeAlreadyUsed": "The entered code has already been used. Please enter a valid activation code.",
   "codeError": "Please enter a valid activation code.",
   "contactCustomerService": "Contact Customer Service",
-  "subscriptionSuccessMsg": "You have been subscribed successfully"
+  "subscriptionSuccessMsg": "You have been subscribed successfully",
+  "haj": "Haj",
+  "omra": "Omra",
+  "hajAndOmra": "Haj And Omra",
+  "licensedTravelAgencies": "Licensed travel agencies"
 }

@@ -128,3 +128,12 @@ enum ProviderStatusEnum {
 class LegalAdviceDocId {
   static const String saudiVisitors = 'EOrwcJkJVwNy9xJbpEkB';
 }
+
+enum ProviderType {
+  hajAndOmra('HAJ-AND-OMRA'),
+  haj('HAJ'),
+  omra('OMRA');
+
+  const ProviderType(this.value);
+  final String value;
+}

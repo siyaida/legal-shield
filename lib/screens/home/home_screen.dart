@@ -188,6 +188,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                                 policyCollection: MyCollections.ritualsLawsAndRegulations,
                                 faqsCollection: MyCollections.ritualsFAQS,
                                 adsCollection: MyCollections.ritualsAds,
+                                providersTitle: context.appLocalization.licensedCompanies,
                                 providers: providers,
                               );
                             });
@@ -207,7 +208,8 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                                 policyCollection: MyCollections.saudiVisitorsLawsAndRegulations,
                                 faqsCollection: MyCollections.saudiVisitorsFAQS,
                                 adsCollection: MyCollections.saudiVisitorsAds,
-                                providers: providers,
+                                providersTitle: context.appLocalization.licensedTravelAgencies,
+                                providers: const [],
                               );
                             });
                           },

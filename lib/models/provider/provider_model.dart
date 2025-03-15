@@ -25,6 +25,7 @@ class ProviderModel with _$ProviderModel {
     String? fileName,
     List<String>? images,
     GeoModel? geo,
+    String? type,
     @Default(kFallBackCountryCode) String phoneCountryCode,
     String? phoneNum,
   }) = _ProviderModel;
