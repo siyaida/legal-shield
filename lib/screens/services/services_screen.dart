@@ -260,7 +260,10 @@ class _ServicesScreenState extends State<ServicesScreen> {
                   foregroundColor: context.colorPalette.white,
                   onPressed: () {
                     context.navigate((context) {
-                      return const ProvidersScreen();
+                      return ProvidersScreen(
+                        isTourism: widget.providers.isEmpty,
+                        title: widget.providersTitle,
+                      );
                     });
                   },
                 ),

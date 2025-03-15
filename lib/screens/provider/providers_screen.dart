@@ -19,7 +19,14 @@ import '../../widgets/provider_card.dart';
 import '../../widgets/providers_search_screen.dart';
 
 class ProvidersScreen extends StatefulWidget {
-  const ProvidersScreen({super.key});
+  final bool? isTourism;
+  final String? title;
+
+  const ProvidersScreen({
+    super.key,
+    this.isTourism,
+    this.title,
+  });
 
   @override
   State<ProvidersScreen> createState() => _ProvidersScreenState();
@@ -48,7 +55,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
     final bool hasSelection = selectedState != null || selectedCity != null;
     return LegalScaffold(
       appBar: AppBar(
-        title: Text(context.appLocalization.licensedCompanies),
+        title: Text(widget.title ?? context.appLocalization.licensedCompanies),
         forceMaterialTransparency: true,
         actions: [
           IconButton(
@@ -124,6 +131,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
             child: FirePaginator(
               key: ValueKey("${selectedState?.id}${selectedCity?.id}"),
               query: FirebaseFirestore.instance.providers
+                  .where(MyFields.isTourism, isEqualTo: widget.isTourism)
                   .orderBy(MyFields.order)
                   .orderBy(MyFields.createdAt, descending: true)
                   .where("state.id", isEqualTo: selectedState?.id)
