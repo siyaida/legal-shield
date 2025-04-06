@@ -177,7 +177,6 @@
   "call": "اتصال مباشرة",
   "companyVlog": "سجل الشركة",
   "faqs": "الأسئلة الشائعة",
-  "legalHelper": "مساعدك القانوني",
   "personalProfile": "الملف الشخصي",
   "menu": "القائمة",
   "changeLanguage": "تغيير اللغة",
@@ -216,7 +215,7 @@
   "hajAndOmraRituals" : "مناسك الحج والعمرة",
   "legalAdvice": "نصيحة قانونية",
   "legalQuestions": "الأسئلة القانونية",
-  "smartGuide": "مرشدي الذكي",
+  "smartGuide": "مرشد آل ذكي",
   "immediateLegalConsultation": "استشارة قانونية فورية مع محامي",
   "consultation": "إستشارة",
   "hajRituals": "مناسك الحج",
@@ -240,5 +239,9 @@
   "haj": "حج",
   "omra": "عمرة",
   "hajAndOmra": "حج وعمرة",
-  "licensedTravelAgencies": "الشركات السياحية المرخصة"
+  "licensedTravelAgencies": "الشركات السياحية المرخصة",
+  "noSubscriptionText": "لا يوجد لديك اشتراك فعال حتى الآن",
+  "subscribeNow": "إشترك الآن",
+  "contactUs": "تواصل معنا",
+  "contactUsOnWhatsAppText": "تواصل مع خدمة العملاء عبر الواتساب"
 }

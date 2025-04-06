@@ -7,7 +7,6 @@ import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_images.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
 import 'package:legal_shield/widgets/legal_scaffold.dart';
-import 'package:legal_shield/widgets/notifications_button.dart';
 
 import '../helper/my_factory.dart';
 import '../models/message/message_model.dart';
@@ -110,14 +109,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> with AutomaticKeepAliveCl
                   const SizedBox(
                     width: 10,
                   ),
-                  Text(context.appLocalization.legalHelper),
+                  Text(context.appLocalization.smartGuide),
                 ],
               ),
-              actions: widget.hideNotification
-                  ? null
-                  : const [
-                      NotificationsButton(),
-                    ],
             ),
             body: Column(
               children: [

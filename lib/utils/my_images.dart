@@ -12,4 +12,5 @@ class MyImages {
   static const String desert = '${_path}desert.jpg';
   static const String kaaba = '${_path}kaaba.jpg';
   static const String saudiFlag = '${_path}saudi_flag.jpg';
+  static const String subCover = '${_path}sub_cover.png';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/alerts/feedback/app_feedback.dart';
 import 'package:legal_shield/helper/separator.dart';
+import 'package:legal_shield/screens/home/widgets/whatsapp_button.dart';
 import 'package:legal_shield/screens/policy_screen.dart';
 import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
@@ -106,6 +107,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   ListTile(
                     onTap: () {
+                      WhatsappButton.openWhatsApp(context);
+                    },
+                    leading: const CustomSvg(MyIcons.messages2),
+                    title: Text(
+                      context.appLocalization.contactUs,
+                    ),
+                    trailing: const ArrowForward(),
+                  ),
+                  ListTile(
+                    onTap: () {
                       context.navigate((context) {
                         return const LanguageScreen();
                       });
@@ -113,6 +124,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     leading: const CustomSvg(MyIcons.translate),
                     title: Text(
                       context.appLocalization.changeLanguage,
+                    ),
+                    trailing: const ArrowForward(),
+                  ),
+                  ListTile(
+                    onTap: () {
+                      WhatsappButton.openWhatsApp(context);
+                    },
+                    leading: const CustomSvg(MyIcons.danger),
+                    title: Text(
+                      context.appLocalization.complaintsAndSuggestions,
                     ),
                     trailing: const ArrowForward(),
                   ),

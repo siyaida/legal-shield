@@ -5,6 +5,7 @@ import 'package:legal_shield/helper/sub_date_extension.dart';
 import 'package:legal_shield/network/api_service.dart';
 import 'package:legal_shield/network/my_collections.dart';
 import 'package:legal_shield/network/my_fields.dart';
+import 'package:legal_shield/screens/home/widgets/whatsapp_button.dart';
 import 'package:legal_shield/screens/policy_screen.dart';
 import 'package:legal_shield/utils/app_constants.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
@@ -84,7 +85,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               flexibleSpace: FlexibleSpaceBar(
                 centerTitle: true,
                 background: Image.asset(
-                  MyImages.desert,
+                  MyImages.subCover,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -130,7 +131,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ListTile(
                       leading: const CustomSvg(MyIcons.userTick),
                       title: Text(
-                        context.appLocalization.subscriptionActiveUntil(_subscriptionDate!.formatSub),
+                        context.appLocalization
+                            .subscriptionActiveUntil(_subscriptionDate!.formatSub),
                       ),
                     )
                   else ...[
@@ -198,6 +200,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         },
                         leading: const CustomSvg(MyIcons.information),
                         title: Text(context.appLocalization.privacyPolicy),
+                        trailing: const ArrowForward(),
+                      ),
+                      ListTile(
+                        onTap: () {
+                          WhatsappButton.openWhatsApp(context);
+                        },
+                        leading: const CustomSvg(MyIcons.messages2),
+                        title: Text(context.appLocalization.contactCustomerService),
                         trailing: const ArrowForward(),
                       ),
                     ].separator(const Divider(height: 0)).toList(),

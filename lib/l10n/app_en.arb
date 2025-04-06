@@ -177,7 +177,6 @@
   "call": "Call",
   "companyVlog": "Company Vlog",
   "faqs": "FAQS",
-  "legalHelper": "Legal Helper",
   "personalProfile": "Personal Profile",
   "menu": "Menu",
   "changeLanguage": "Change language",
@@ -240,5 +239,9 @@
   "haj": "Haj",
   "omra": "Omra",
   "hajAndOmra": "Haj And Omra",
-  "licensedTravelAgencies": "Licensed travel agencies"
+  "licensedTravelAgencies": "Licensed travel agencies",
+  "noSubscriptionText": "You don't have any active subscription yet",
+  "subscribeNow": "Subscribe now",
+  "contactUs": "Contact Us",
+  "contactUsOnWhatsAppText": "Contact customer service via WhatsApp"
 }

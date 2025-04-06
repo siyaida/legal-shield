@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:legal_shield/helper/sub_date_extension.dart';
 import 'package:legal_shield/screens/registration/login_screen.dart';
+import 'package:legal_shield/screens/subscription/widgets/no_subscription_container.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
 import 'package:legal_shield/utils/providers_extension.dart';
@@ -118,10 +119,14 @@ class ProfileHeader extends StatelessWidget {
                 ],
               ),
             ),
-            SubscriptionButton(
-              icon: hasSub ? MyIcons.tickCircle : null,
-              label: hasSub ? context.appLocalization.subscriptionActiveUntil(user.subscriptionDate!.formatSub) : null,
-            ),
+            if (hasSub)
+              SubscriptionButton(
+                icon: MyIcons.tickCircle,
+                label: context.appLocalization
+                    .subscriptionActiveUntil(user.subscriptionDate!.formatSub),
+              )
+            else
+              const NoSubscriptionContainer(),
           ],
         );
       },

@@ -6,6 +6,7 @@ import 'package:legal_shield/models/provider/provider_model.dart';
 import 'package:legal_shield/network/fire_queries.dart';
 import 'package:legal_shield/screens/home/widgets/service_container.dart';
 import 'package:legal_shield/screens/home/widgets/subscription_button.dart';
+import 'package:legal_shield/screens/home/widgets/whatsapp_button.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
 import 'package:legal_shield/screens/services/governmental_services_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
@@ -42,7 +43,10 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
   void _initialize() {
     _futures = ApiService.build(
       callBack: () async {
-        final adsFuture = FirebaseFirestore.instance.ads.orderBy(MyFields.createdAt, descending: true).get().then((value) => value.docs.map((e) => e.data()).toList());
+        final adsFuture = FirebaseFirestore.instance.ads
+            .orderBy(MyFields.createdAt, descending: true)
+            .get()
+            .then((value) => value.docs.map((e) => e.data()).toList());
         final providersFuture = FirebaseFirestore.instance.providers
             .limit(10)
             .orderBy(MyFields.order)
@@ -149,15 +153,9 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                   ads: ads,
                 ),
                 BaseHeader(
-                  contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                  contentPadding:
+                      const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                   title: Text(context.appLocalization.services),
-                  trailing: MoreButton(
-                    onPressed: () {
-                      context.navigate((context) {
-                        return const ProvidersScreen();
-                      });
-                    },
-                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
@@ -225,6 +223,10 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                       return ListBody(
                         children: [
                           const ConsultationButton(),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          const WhatsappButton(),
                           if (user?.subscriptionDate == null) ...[
                             const SizedBox(
                               height: 10,
@@ -238,7 +240,8 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                 ),
                 BaseHeader(
                   leading: const CustomSvg(MyIcons.verify),
-                  contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                  contentPadding:
+                      const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                   title: Text(context.appLocalization.licensedCompanies),
                   trailing: MoreButton(
                     onPressed: () {
@@ -264,7 +267,8 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                   ),
                 ),
                 Advice(
-                  text: "حافظ على جواز سفرك من الضياع او الفقدان وفي حال فقدانه، توجه إلى الجهات المختصة وقدم بلاغاً رسمياً عنه في اسرع وقت",
+                  text:
+                      "حافظ على جواز سفرك من الضياع او الفقدان وفي حال فقدانه، توجه إلى الجهات المختصة وقدم بلاغاً رسمياً عنه في اسرع وقت",
                 ),
               ],
             ),

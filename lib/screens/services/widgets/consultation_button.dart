@@ -26,7 +26,7 @@ class ConsultationButton extends StatelessWidget {
       backgroundColor: context.colorPalette.primary,
       foregroundColor: context.colorPalette.white,
       text: context.appLocalization.immediateLegalConsultation,
-      icon: MyIcons.whatsapp,
+      icon: MyIcons.messages4,
     );
   }
 }

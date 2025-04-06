@@ -44,4 +44,7 @@ class MyIcons {
   static const String messages3 = '${_path}messages-3.svg';
   static const String userRemove = '${_path}user-remove.svg';
   static const String userTick = '${_path}user-tick.svg';
+  static const String close = '${_path}close.svg';
+  static const String whatsappDark = '${_path}whatsapp_dark.svg';
+  static const String messages4 = '${_path}messages-4.svg';
 }
