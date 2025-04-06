@@ -37,9 +37,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   UserProvider get _userProvider => context.userProvider;
   String get _userId => MySharedPreferences.user!.id!;
   String get _message => _controller.text.trim();
-  DocumentReference<ConsultationModel> get _consultationRef => FirebaseFirestore.instance.consultations.doc(_userId);
-  CollectionReference<Map<String, dynamic>> get _messagesRef => _consultationRef.collection(MyCollections.messages);
-  CollectionReference<ChatMessageModel> get _messagesRefConverted => _messagesRef.withConverter<ChatMessageModel>(
+  DocumentReference<ConsultationModel> get _consultationRef =>
+      FirebaseFirestore.instance.consultations.doc(_userId);
+  CollectionReference<Map<String, dynamic>> get _messagesRef =>
+      _consultationRef.collection(MyCollections.messages);
+  CollectionReference<ChatMessageModel> get _messagesRefConverted =>
+      _messagesRef.withConverter<ChatMessageModel>(
         fromFirestore: (snapshot, _) => ChatMessageModel.fromJson(snapshot.data()!),
         toFirestore: (snapshot, _) => snapshot.toJson(),
       );
@@ -101,6 +104,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       if (snapshot.exists) {
         final consultation = snapshot.data();
         MySharedPreferences.consultation = consultation;
+      } else {
+        MySharedPreferences.consultation = null;
       }
     });
   }
