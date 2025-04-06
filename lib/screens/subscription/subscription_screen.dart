@@ -82,6 +82,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             SliverAppBar(
               expandedHeight: 248,
               pinned: true,
+              title: Text(context.appLocalization.subscription),
               flexibleSpace: FlexibleSpaceBar(
                 centerTitle: true,
                 background: Image.asset(

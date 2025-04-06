@@ -25,6 +25,8 @@ import 'models/user/user_model.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey(debugLabel: "Main Navigator");
 
+// _kLeadingWidth
+
 @pragma('vm:entry-point')
 Future<void> onBackgroundMessage(RemoteMessage message) async {
   final data = message.notification;
@@ -43,7 +45,8 @@ Future<void> main() async {
   // MySharedPreferences.clearStorage();
   // await FirebaseAuth.instance.signOut();
   // MySharedPreferences.passedIntro = false;
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  await SystemChrome.setPreferredOrientations(
+      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   FirebaseMessaging.onBackgroundMessage(onBackgroundMessage);
   runApp(
     MultiProvider(
@@ -105,7 +108,9 @@ class _MyAppState extends State<MyApp> {
           providers: [
             StreamProvider<UserModel?>.value(
               key: ValueKey(userProvider.isAuthenticated),
-              value: userProvider.isAuthenticated ? userProvider.userDocRef.snapshots().map((event) => event.data()) : null,
+              value: userProvider.isAuthenticated
+                  ? userProvider.userDocRef.snapshots().map((event) => event.data())
+                  : null,
               initialData: MySharedPreferences.user,
               lazy: false,
               updateShouldNotify: (initialValue, value) {
