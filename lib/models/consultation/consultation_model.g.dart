@@ -14,6 +14,9 @@ _$ConsultationModelImpl _$$ConsultationModelImplFromJson(
       user: json['user'] == null
           ? null
           : LightUserModel.fromJson(json['user'] as Map<String, dynamic>),
+      admin: json['admin'] == null
+          ? null
+          : LightUserModel.fromJson(json['admin'] as Map<String, dynamic>),
       status: json['status'] as String? ?? "PENDING",
       attorneyId: json['attorneyId'] as String? ?? '',
       adminInChat: json['adminInChat'] as bool? ?? false,
@@ -33,6 +36,7 @@ Map<String, dynamic> _$$ConsultationModelImplToJson(
       'createdAt': const TimestampSerializer().toJson(instance.createdAt),
       'id': instance.id,
       'user': instance.user?.toJson(),
+      'admin': instance.admin?.toJson(),
       'status': instance.status,
       'attorneyId': instance.attorneyId,
       'adminInChat': instance.adminInChat,

@@ -12,6 +12,7 @@ class ConsultationModel with _$ConsultationModel {
     @TimestampSerializer() DateTime? createdAt,
     String? id,
     LightUserModel? user,
+    LightUserModel? admin,
     @Default("PENDING") String status,
     @Default('') String attorneyId,
     @Default(false) bool adminInChat,
@@ -24,5 +25,6 @@ class ConsultationModel with _$ConsultationModel {
     @TimestampSerializer() DateTime? lastClientMsgTime,
   }) = _ConsultationModel;
 
-  factory ConsultationModel.fromJson(Map<String, dynamic> json) => _$ConsultationModelFromJson(json);
+  factory ConsultationModel.fromJson(Map<String, dynamic> json) =>
+      _$ConsultationModelFromJson(json);
 }

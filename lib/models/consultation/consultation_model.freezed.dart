@@ -28,6 +28,8 @@ mixin _$ConsultationModel {
   set id(String? value) => throw _privateConstructorUsedError;
   LightUserModel? get user => throw _privateConstructorUsedError;
   set user(LightUserModel? value) => throw _privateConstructorUsedError;
+  LightUserModel? get admin => throw _privateConstructorUsedError;
+  set admin(LightUserModel? value) => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   set status(String value) => throw _privateConstructorUsedError;
   String get attorneyId => throw _privateConstructorUsedError;
@@ -71,6 +73,7 @@ abstract class $ConsultationModelCopyWith<$Res> {
       {@TimestampSerializer() DateTime? createdAt,
       String? id,
       LightUserModel? user,
+      LightUserModel? admin,
       String status,
       String attorneyId,
       bool adminInChat,
@@ -83,6 +86,7 @@ abstract class $ConsultationModelCopyWith<$Res> {
       @TimestampSerializer() DateTime? lastClientMsgTime});
 
   $LightUserModelCopyWith<$Res>? get user;
+  $LightUserModelCopyWith<$Res>? get admin;
 }
 
 /// @nodoc
@@ -103,6 +107,7 @@ class _$ConsultationModelCopyWithImpl<$Res, $Val extends ConsultationModel>
     Object? createdAt = freezed,
     Object? id = freezed,
     Object? user = freezed,
+    Object? admin = freezed,
     Object? status = null,
     Object? attorneyId = null,
     Object? adminInChat = null,
@@ -126,6 +131,10 @@ class _$ConsultationModelCopyWithImpl<$Res, $Val extends ConsultationModel>
       user: freezed == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
+              as LightUserModel?,
+      admin: freezed == admin
+          ? _value.admin
+          : admin // ignore: cast_nullable_to_non_nullable
               as LightUserModel?,
       status: null == status
           ? _value.status
@@ -183,6 +192,20 @@ class _$ConsultationModelCopyWithImpl<$Res, $Val extends ConsultationModel>
       return _then(_value.copyWith(user: value) as $Val);
     });
   }
+
+  /// Create a copy of ConsultationModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $LightUserModelCopyWith<$Res>? get admin {
+    if (_value.admin == null) {
+      return null;
+    }
+
+    return $LightUserModelCopyWith<$Res>(_value.admin!, (value) {
+      return _then(_value.copyWith(admin: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -197,6 +220,7 @@ abstract class _$$ConsultationModelImplCopyWith<$Res>
       {@TimestampSerializer() DateTime? createdAt,
       String? id,
       LightUserModel? user,
+      LightUserModel? admin,
       String status,
       String attorneyId,
       bool adminInChat,
@@ -210,6 +234,8 @@ abstract class _$$ConsultationModelImplCopyWith<$Res>
 
   @override
   $LightUserModelCopyWith<$Res>? get user;
+  @override
+  $LightUserModelCopyWith<$Res>? get admin;
 }
 
 /// @nodoc
@@ -228,6 +254,7 @@ class __$$ConsultationModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? id = freezed,
     Object? user = freezed,
+    Object? admin = freezed,
     Object? status = null,
     Object? attorneyId = null,
     Object? adminInChat = null,
@@ -251,6 +278,10 @@ class __$$ConsultationModelImplCopyWithImpl<$Res>
       user: freezed == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
+              as LightUserModel?,
+      admin: freezed == admin
+          ? _value.admin
+          : admin // ignore: cast_nullable_to_non_nullable
               as LightUserModel?,
       status: null == status
           ? _value.status
@@ -303,6 +334,7 @@ class _$ConsultationModelImpl implements _ConsultationModel {
       {@TimestampSerializer() this.createdAt,
       this.id,
       this.user,
+      this.admin,
       this.status = "PENDING",
       this.attorneyId = '',
       this.adminInChat = false,
@@ -324,6 +356,8 @@ class _$ConsultationModelImpl implements _ConsultationModel {
   String? id;
   @override
   LightUserModel? user;
+  @override
+  LightUserModel? admin;
   @override
   @JsonKey()
   String status;
@@ -353,7 +387,7 @@ class _$ConsultationModelImpl implements _ConsultationModel {
 
   @override
   String toString() {
-    return 'ConsultationModel(createdAt: $createdAt, id: $id, user: $user, status: $status, attorneyId: $attorneyId, adminInChat: $adminInChat, clientInChat: $clientInChat, unreadCount: $unreadCount, lastClientMsg: $lastClientMsg, lastAdminMsg: $lastAdminMsg, clientDeviceToken: $clientDeviceToken, adminDeviceToken: $adminDeviceToken, lastClientMsgTime: $lastClientMsgTime)';
+    return 'ConsultationModel(createdAt: $createdAt, id: $id, user: $user, admin: $admin, status: $status, attorneyId: $attorneyId, adminInChat: $adminInChat, clientInChat: $clientInChat, unreadCount: $unreadCount, lastClientMsg: $lastClientMsg, lastAdminMsg: $lastAdminMsg, clientDeviceToken: $clientDeviceToken, adminDeviceToken: $adminDeviceToken, lastClientMsgTime: $lastClientMsgTime)';
   }
 
   /// Create a copy of ConsultationModel
@@ -378,6 +412,7 @@ abstract class _ConsultationModel implements ConsultationModel {
           {@TimestampSerializer() DateTime? createdAt,
           String? id,
           LightUserModel? user,
+          LightUserModel? admin,
           String status,
           String attorneyId,
           bool adminInChat,
@@ -404,6 +439,9 @@ abstract class _ConsultationModel implements ConsultationModel {
   @override
   LightUserModel? get user;
   set user(LightUserModel? value);
+  @override
+  LightUserModel? get admin;
+  set admin(LightUserModel? value);
   @override
   String get status;
   set status(String value);
