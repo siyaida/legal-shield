@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:legal_shield/alerts/loading/app_loading_indicators.dart';
 import 'package:legal_shield/models/countries_model.dart';
 import 'package:legal_shield/providers/app_provider.dart';
@@ -8,6 +7,8 @@ import 'package:legal_shield/utils/app_routes.dart';
 import 'package:legal_shield/utils/color_palette.dart';
 import 'package:legal_shield/utils/countries.dart';
 import 'package:legal_shield/utils/enums.dart';
+
+import '../l10n/app_localizations.dart';
 
 extension LanguageExtension on BuildContext {
   AppLocalizations get appLocalization => AppLocalizations.of(this)!;
@@ -43,7 +44,10 @@ extension CommonExtensions on BuildContext {
   void unFocusKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
   double get systemButtonHeight => Theme.of(this).buttonTheme.height;
   String? get countryCode => AppProvider.countryCode;
-  String getDialCode(String code) => kCountries.singleWhere((element) => element.code == code, orElse: () => CountryModel(code: kFallBackCountryCode)).dialCode!;
+  String getDialCode(String code) => kCountries
+      .singleWhere((element) => element.code == code,
+          orElse: () => CountryModel(code: kFallBackCountryCode))
+      .dialCode!;
   String get currency => isLTR ? 'JD' : 'د.أ';
   String getToken(String code, String phone) => "legal-shield-$code-$phone";
 
