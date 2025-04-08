@@ -88,7 +88,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
           providersFuture = Future.value(widget.providers);
         } else {
           providersFuture = FirebaseFirestore.instance.providers
-              .where(MyFields.isTourism, isEqualTo: true)
+              .where(MyFields.type, isEqualTo: ProviderType.tourism.value)
               .orderBy(MyFields.order)
               .orderBy(MyFields.createdAt, descending: true)
               .limit(10)
@@ -97,7 +97,8 @@ class _ServicesScreenState extends State<ServicesScreen> {
         }
         list.addAll([adsFuture, policesFuture, providersFuture]);
         if (!_withRituals) {
-          final adviceFuture = kFirebaseInstant.legalAdvices.doc(LegalAdviceDocId.saudiVisitors).get();
+          final adviceFuture =
+              kFirebaseInstant.legalAdvices.doc(LegalAdviceDocId.saudiVisitors).get();
           list.add(adviceFuture);
         }
         return Future.wait(list);
@@ -123,8 +124,10 @@ class _ServicesScreenState extends State<ServicesScreen> {
       body: CustomFutureBuilder(
         future: _futures,
         onComplete: (context, snapshot) {
-          final ads = (snapshot.data![0] as QuerySnapshot<AdModel>).docs.map((e) => e.data()).toList();
-          final policies = (snapshot.data![1] as QuerySnapshot<PolicyModel>).docs.map((e) => e.data()).toList();
+          final ads =
+              (snapshot.data![0] as QuerySnapshot<AdModel>).docs.map((e) => e.data()).toList();
+          final policies =
+              (snapshot.data![1] as QuerySnapshot<PolicyModel>).docs.map((e) => e.data()).toList();
           final providers = (snapshot.data![2] as List<ProviderModel>);
           LegalAdviceModel? advice;
           if (!_withRituals) {
@@ -221,7 +224,8 @@ class _ServicesScreenState extends State<ServicesScreen> {
               ),
               BaseHeader(
                 leading: const CustomSvg(MyIcons.judge),
-                contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                contentPadding:
+                    const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                 title: Text(context.appLocalization.lawsAndRegulations),
                 trailing: MoreButton(
                   foregroundColor: context.colorPalette.white,
@@ -254,7 +258,8 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 ),
               BaseHeader(
                 leading: const CustomSvg(MyIcons.informationWhite),
-                contentPadding: const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
+                contentPadding:
+                    const EdgeInsetsDirectional.only(start: 15, end: 10, bottom: 10, top: 10),
                 title: Text(widget.providersTitle),
                 trailing: MoreButton(
                   foregroundColor: context.colorPalette.white,

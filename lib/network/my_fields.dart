@@ -29,4 +29,5 @@ class MyFields {
   static const String lastClientMsgTime = 'lastClientMsgTime';
   static const String subscriptionDate = 'subscriptionDate';
   static const String isTourism = 'isTourism';
+  static const String type = 'type';
 }

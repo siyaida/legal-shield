@@ -132,7 +132,8 @@ class LegalAdviceDocId {
 enum ProviderType {
   hajAndOmra('HAJ-AND-OMRA'),
   haj('HAJ'),
-  omra('OMRA');
+  omra('OMRA'),
+  tourism('TOURISM');
 
   const ProviderType(this.value);
   final String value;

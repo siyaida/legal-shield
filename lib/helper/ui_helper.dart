@@ -41,6 +41,8 @@ class UiHelper {
 
   static String getProviderTypeLabel(BuildContext context, ProviderType type) {
     switch (type) {
+      case ProviderType.tourism:
+        return context.appLocalization.tourism;
       case ProviderType.haj:
         return context.appLocalization.haj;
       case ProviderType.omra:
