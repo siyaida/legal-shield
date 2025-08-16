@@ -12,13 +12,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generalErrorTitle => 'Something Went Wrong';
 
   @override
-  String get generalErrorBody => 'An unexpected error occurred. Please try again later or contact support.';
+  String get generalErrorBody =>
+      'An unexpected error occurred. Please try again later or contact support.';
 
   @override
   String get connectionErrorTitle => 'Connection Error';
 
   @override
-  String get connectionErrorBody => 'Unable to reach the server. Please check your internet connection and try again.';
+  String get connectionErrorBody =>
+      'Unable to reach the server. Please check your internet connection and try again.';
 
   @override
   String get retry => 'Retry';
@@ -27,7 +29,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverErrorTitle => 'Data Unavailable';
 
   @override
-  String get serverErrorBody => 'We\'re currently having trouble retrieving data from the server. Please try again later.';
+  String get serverErrorBody =>
+      'We\'re currently having trouble retrieving data from the server. Please try again later.';
 
   @override
   String get generalError => 'Oops, Something went wrong !';
@@ -45,7 +48,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helloAndWelcome => 'Hello and welcome';
 
   @override
-  String get joinUsButTellUsWhoYou => 'Please join us, but tell us who you are?';
+  String get joinUsButTellUsWhoYou =>
+      'Please join us, but tell us who you are?';
 
   @override
   String get yourPhoneNumber => 'Your phone number';
@@ -108,7 +112,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nashmi => 'dear';
 
   @override
-  String get fillForm => 'Please fill out the following form to create your own account';
+  String get fillForm =>
+      'Please fill out the following form to create your own account';
 
   @override
   String get whatYourName => 'What is your name?';
@@ -144,13 +149,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get receivedCodeOnYourPhone => 'You have received the code on your phone, please fill it in the following field';
+  String get receivedCodeOnYourPhone =>
+      'You have received the code on your phone, please fill it in the following field';
 
   @override
   String get codeHintText => 'Enter your code here';
 
   @override
-  String get didntReceiveCode => 'Didn\'t receive the code? You can resend the code again after ';
+  String get didntReceiveCode =>
+      'Didn\'t receive the code? You can resend the code again after ';
 
   @override
   String get enterTheCode => 'Enter the code';
@@ -162,7 +169,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helloHello => 'Hello, welcome';
 
   @override
-  String get thanksFollowing => 'Thank you for following. From now on, you can do anything with us in Nashmi Market however you want. Don’t forget to see what happens to us on Nashmi Day.';
+  String get thanksFollowing =>
+      'Thank you for following. From now on, you can do anything with us in Nashmi Market however you want. Don’t forget to see what happens to us on Nashmi Day.';
 
   @override
   String get cont => 'Continue';
@@ -174,7 +182,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yaNashmi => 'dear';
 
   @override
-  String get enterYourPhoneNumber => 'Please enter your phone number in the following field to identify you. We will send you a code to your phone';
+  String get enterYourPhoneNumber =>
+      'Please enter your phone number in the following field to identify you. We will send you a code to your phone';
 
   @override
   String get sendTheCode => 'Send the code';
@@ -258,10 +267,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toContactNashmiMarket => 'To contact Nashmi Market management';
 
   @override
-  String get joinNashmiTitle => 'Join the directory of service and product providers in Nashmi Market';
+  String get joinNashmiTitle =>
+      'Join the directory of service and product providers in Nashmi Market';
 
   @override
-  String get joinNashmiBody => 'Fill in your information here and we will contact you as soon as possible.';
+  String get joinNashmiBody =>
+      'Fill in your information here and we will contact you as soon as possible.';
 
   @override
   String joinNashmi(Object appName) {
@@ -272,13 +283,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Legal Shield';
 
   @override
-  String get fillInfoToContactYou => 'Fill in your information and we will contact you as soon as possible';
+  String get fillInfoToContactYou =>
+      'Fill in your information and we will contact you as soon as possible';
 
   @override
   String get forComplaints => 'For complaints and suggestions';
 
   @override
-  String get fillComplaintToContactYou => 'Fill out your complaint or suggestion here and we will contact you as soon as possible';
+  String get fillComplaintToContactYou =>
+      'Fill out your complaint or suggestion here and we will contact you as soon as possible';
 
   @override
   String get title => 'Title';
@@ -341,10 +354,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nashmiMarket => 'Nashmi Market';
 
   @override
-  String get commercialAndServiceFacilities => 'Commercial and service facilities in ';
+  String get commercialAndServiceFacilities =>
+      'Commercial and service facilities in ';
 
   @override
-  String get allRegionsAndGovernorates => 'In all regions and governorates It is ';
+  String get allRegionsAndGovernorates =>
+      'In all regions and governorates It is ';
 
   @override
   String get present => 'present';
@@ -353,13 +368,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
-  String get introDes0 => 'Get ready for an ideal experience in seeking services from professionals And technicians simply with the click of a button.Browse professionals by ratings and check expertise And the skills and evaluations of each professional that he obtained through us';
+  String get introDes0 =>
+      'Get ready for an ideal experience in seeking services from professionals And technicians simply with the click of a button.Browse professionals by ratings and check expertise And the skills and evaluations of each professional that he obtained through us';
 
   @override
-  String get introDes1 => 'Restaurants, stores, commercial and service facilities can all be found here Only one place, Nashmi Market.Simply search and browse by departments and regions';
+  String get introDes1 =>
+      'Restaurants, stores, commercial and service facilities can all be found here Only one place, Nashmi Market.Simply search and browse by departments and regions';
 
   @override
-  String get introDes2 => 'Search from anywhere in the Hashemite Kingdom of Jordan for any A service or facility you need within the Hashemite Kingdom of Jordan simply.';
+  String get introDes2 =>
+      'Search from anywhere in the Hashemite Kingdom of Jordan for any A service or facility you need within the Hashemite Kingdom of Jordan simply.';
 
   @override
   String get skip => 'Skip';
@@ -371,10 +389,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
-  String get requireRecentLogin => 'This operation is sensitive and requires recent authentication. Log in again before retrying this request.';
+  String get requireRecentLogin =>
+      'This operation is sensitive and requires recent authentication. Log in again before retrying this request.';
 
   @override
-  String get deleteAccountSuccess => 'Your account has been deleted successfully.';
+  String get deleteAccountSuccess =>
+      'Your account has been deleted successfully.';
 
   @override
   String get authFailed => 'Authorization Failed';
@@ -383,7 +403,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviews => 'Reviews';
 
   @override
-  String get reviewSubmittedMsg => 'Your review has been submitted successfully';
+  String get reviewSubmittedMsg =>
+      'Your review has been submitted successfully';
 
   @override
   String get comment => 'Comment';
@@ -447,13 +468,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationAccess => 'Location Access';
 
   @override
-  String get locationAccessBody => 'Allow location access so that we can display the stores closest to you';
+  String get locationAccessBody =>
+      'Allow location access so that we can display the stores closest to you';
 
   @override
   String get allow => 'Allow';
 
   @override
-  String get locationServiceDisabled => 'Location services are disabled in your device';
+  String get locationServiceDisabled =>
+      'Location services are disabled in your device';
 
   @override
   String get states => 'States';
@@ -483,7 +506,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountTitle => 'Delete Account';
 
   @override
-  String get deleteAccountBody => 'Are you sure you want to delete your account ?\nAll of your data will be erased.';
+  String get deleteAccountBody =>
+      'Are you sure you want to delete your account ?\nAll of your data will be erased.';
 
   @override
   String get belNashmi => 'Nashmi';
@@ -575,13 +599,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkYourPhone => 'Check your messages';
 
   @override
-  String get checkPhoneLabel => 'An OTP verification code has been sent to your phone via WhatsApp. Please enter the received code to log in.';
+  String get checkPhoneLabel =>
+      'An OTP verification code has been sent to your phone via WhatsApp. Please enter the received code to log in.';
 
   @override
   String get congrats => 'Congrats';
 
   @override
-  String get congratsText => 'The account has been successfully activated, you can now browse the application and use all the features without limits.';
+  String get congratsText =>
+      'The account has been successfully activated, you can now browse the application and use all the features without limits.';
 
   @override
   String get providerName => 'Whats your name?';
@@ -590,37 +616,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistanceTitle => 'Welcome to Your Legal Assistant';
 
   @override
-  String get assistanceBody => 'I am here to assist you with any legal questions or concerns. Start a conversation to get the help you need!';
+  String get assistanceBody =>
+      'I am here to assist you with any legal questions or concerns. Start a conversation to get the help you need!';
 
   @override
   String get intro1Title => 'Welcome to Legal Shield';
 
   @override
-  String get intro1Body => 'Your comprehensive legal guide for Hajj and Umrah, ensuring you a safe and secure journey.';
+  String get intro1Body =>
+      'Your comprehensive legal guide for Hajj and Umrah, ensuring you a safe and secure journey.';
 
   @override
   String get intro2Title => 'Learn About Laws and Regulations';
 
   @override
-  String get intro2Body => 'Easily discover all the laws and regulations governing Hajj and Umrah in one place.';
+  String get intro2Body =>
+      'Easily discover all the laws and regulations governing Hajj and Umrah in one place.';
 
   @override
   String get intro3Title => 'Get Legal Insurance';
 
   @override
-  String get intro3Body => 'Request legal insurance tailored to protect your rights during Hajj and Umrah.';
+  String get intro3Body =>
+      'Request legal insurance tailored to protect your rights during Hajj and Umrah.';
 
   @override
   String get intro4Title => 'Your Legal Inquiries in One Step';
 
   @override
-  String get intro4Body => 'Connect with AI designed to provide accurate and instant answers to your legal questions about Hajj and Umrah.';
+  String get intro4Body =>
+      'Connect with AI designed to provide accurate and instant answers to your legal questions about Hajj and Umrah.';
 
   @override
   String get intro5Title => 'Choose Wisely';
 
   @override
-  String get intro5Body => 'Learn about officially approved companies offering reliable Hajj and Umrah services. Start your journey with confidence and security through Legal Shield.';
+  String get intro5Body =>
+      'Learn about officially approved companies offering reliable Hajj and Umrah services. Start your journey with confidence and security through Legal Shield.';
 
   @override
   String get aiHint => 'Message you legal helper..';
@@ -632,13 +664,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyMsgPrompt1 => 'Hello';
 
   @override
-  String get emptyMsgResponse1 => 'I am your smart legal assistant. I am here to help you with any legal questions.';
+  String get emptyMsgResponse1 =>
+      'I am your smart legal assistant. I am here to help you with any legal questions.';
 
   @override
   String get emptyMsgPrompt2 => 'I lost my passport, what should I do?';
 
   @override
-  String get emptyMsgResponse2 => 'You should go to the nearest security unit located in all areas and facilities of the premises, and report it immediately.';
+  String get emptyMsgResponse2 =>
+      'You should go to the nearest security unit located in all areas and facilities of the premises, and report it immediately.';
 
   @override
   String get selectStateAndCity => 'Select state an city';
@@ -668,7 +702,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get smartGuide => 'My Smart Guide';
 
   @override
-  String get immediateLegalConsultation => 'Immediate legal consultation with a lawyer';
+  String get immediateLegalConsultation =>
+      'Immediate legal consultation with a lawyer';
 
   @override
   String get consultation => 'Consultation';
@@ -694,10 +729,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proShieldFeatures => 'Pro Shield Features';
 
   @override
-  String get bookLawyerAppointment => 'Book an appointment with a legal lawyer to answer all your inquiries.';
+  String get bookLawyerAppointment =>
+      'Book an appointment with a legal lawyer to answer all your inquiries.';
 
   @override
-  String get chatWithLawyer => 'Chat directly with a specialized lawyer anytime without limits, 24/7.';
+  String get chatWithLawyer =>
+      'Chat directly with a specialized lawyer anytime without limits, 24/7.';
 
   @override
   String get currentSubscription => 'Your Current Subscription';
@@ -708,10 +745,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noActiveSubscription => 'You do not have an active subscription. Enter the subscription code you received from the company managing your campaign to activate your subscription.';
+  String get noActiveSubscription =>
+      'You do not have an active subscription. Enter the subscription code you received from the company managing your campaign to activate your subscription.';
 
   @override
-  String get provideIdToActivate => 'Please provide your residency number to activate the subscription.';
+  String get provideIdToActivate =>
+      'Please provide your residency number to activate the subscription.';
 
   @override
   String get activationCode => 'Activation Code';
@@ -720,7 +759,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activateSubscription => 'Activate Subscription';
 
   @override
-  String get codeAlreadyUsed => 'The entered code has already been used. Please enter a valid activation code.';
+  String get codeAlreadyUsed =>
+      'The entered code has already been used. Please enter a valid activation code.';
 
   @override
   String get codeError => 'Please enter a valid activation code.';
@@ -744,7 +784,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licensedTravelAgencies => 'Licensed travel agencies';
 
   @override
-  String get noSubscriptionText => 'You don\'t have any active subscription yet';
+  String get noSubscriptionText =>
+      'You don\'t have any active subscription yet';
 
   @override
   String get subscribeNow => 'Subscribe now';

@@ -8,7 +8,6 @@ import 'package:legal_shield/screens/home/widgets/service_container.dart';
 import 'package:legal_shield/screens/home/widgets/subscription_button.dart';
 import 'package:legal_shield/screens/home/widgets/whatsapp_button.dart';
 import 'package:legal_shield/screens/provider/providers_screen.dart';
-import 'package:legal_shield/screens/services/governmental_services_screen.dart';
 import 'package:legal_shield/utils/base_extensions.dart';
 import 'package:legal_shield/utils/dimensions.dart';
 import 'package:legal_shield/utils/my_icons.dart';
@@ -161,19 +160,21 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                   padding: const EdgeInsets.symmetric(horizontal: kScreenMargin),
                   child: Row(
                     spacing: 15,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Expanded(
-                        child: ServiceContainer(
-                          icon: MyIcons.personalCard,
-                          label: context.appLocalization.governmentServices,
-                          onPressed: () {
-                            context.navigate((context) {
-                              return const GovernmentalServicesScreen();
-                            });
-                          },
-                        ),
-                      ),
-                      Expanded(
+                      // Expanded(
+                      //   child: ServiceContainer(
+                      //     icon: MyIcons.personalCard,
+                      //     label: context.appLocalization.governmentServices,
+                      //     onPressed: () {
+                      //       context.navigate((context) {
+                      //         return const GovernmentalServicesScreen();
+                      //       });
+                      //     },
+                      //   ),
+                      // ),
+                      SizedBox(
+                        width: 120,
                         child: ServiceContainer(
                           icon: MyIcons.kaaba,
                           label: context.appLocalization.hajjAndUmrah,
@@ -193,7 +194,8 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
                           },
                         ),
                       ),
-                      Expanded(
+                      SizedBox(
+                        width: 120,
                         child: ServiceContainer(
                           icon: MyIcons.people,
                           label: context.appLocalization.saudiVisitors,

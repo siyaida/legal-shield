@@ -12,13 +12,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get generalErrorTitle => 'حدث خطأ ما';
 
   @override
-  String get generalErrorBody => 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقًا أو الاتصال بالدعم.';
+  String get generalErrorBody =>
+      'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقًا أو الاتصال بالدعم.';
 
   @override
   String get connectionErrorTitle => 'خطأ في الاتصال';
 
   @override
-  String get connectionErrorBody => 'تعذر الوصول إلى الخادم. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+  String get connectionErrorBody =>
+      'تعذر الوصول إلى الخادم. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
 
   @override
   String get retry => 'إعادة المحاولة';
@@ -27,7 +29,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get serverErrorTitle => 'البيانات غير متوفرة';
 
   @override
-  String get serverErrorBody => 'نواجه حاليًا مشكلة في استرداد البيانات من الخادم. يرجى المحاولة مرة أخرى لاحقًا.';
+  String get serverErrorBody =>
+      'نواجه حاليًا مشكلة في استرداد البيانات من الخادم. يرجى المحاولة مرة أخرى لاحقًا.';
 
   @override
   String get generalError => 'عذرًا، حدث خطأ!';
@@ -150,7 +153,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get codeHintText => 'اكتب الكود هان';
 
   @override
-  String get didntReceiveCode => 'لم تستلم الرمز ؟ يمكنك اعادة ارسال الرمز مجدداً بعد ';
+  String get didntReceiveCode =>
+      'لم تستلم الرمز ؟ يمكنك اعادة ارسال الرمز مجدداً بعد ';
 
   @override
   String get enterTheCode => 'تفضل الكود';
@@ -162,7 +166,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helloHello => 'هلا يا هلا';
 
   @override
-  String get thanksFollowing => 'غلبناك معنا ، بس مثل ما قلتلك معرفة الناس مكسب هسا تقدر تسوي كل شي ودكياه عنا بسوق نشمي على كيفك ، ولا تنسى تشوف يوم نشمي شو يصير عنا';
+  String get thanksFollowing =>
+      'غلبناك معنا ، بس مثل ما قلتلك معرفة الناس مكسب هسا تقدر تسوي كل شي ودكياه عنا بسوق نشمي على كيفك ، ولا تنسى تشوف يوم نشمي شو يصير عنا';
 
   @override
   String get cont => 'تفضل فوت';
@@ -174,7 +179,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yaNashmi => 'يالنشمي/ ـة';
 
   @override
-  String get enterYourPhoneNumber => 'بس اكتبلنا هان رقم تلفونك ، عشان نتعرف عليك رح نبعثلك كود على تلفونك';
+  String get enterYourPhoneNumber =>
+      'بس اكتبلنا هان رقم تلفونك ، عشان نتعرف عليك رح نبعثلك كود على تلفونك';
 
   @override
   String get sendTheCode => 'ابعث الكود';
@@ -258,7 +264,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toContactNashmiMarket => 'للتواصل مع ادارة سوق نشمي';
 
   @override
-  String get joinNashmiTitle => 'للانضمام لدليل مقدمي الخدمات والمنتجات في سوق نشمي';
+  String get joinNashmiTitle =>
+      'للانضمام لدليل مقدمي الخدمات والمنتجات في سوق نشمي';
 
   @override
   String get joinNashmiBody => 'عبي بياناتك هان واحنا رح نتواصل معك بأقرب وقت';
@@ -272,13 +279,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appName => 'الدرع القانوني';
 
   @override
-  String get fillInfoToContactYou => 'عبي بياناتك هان واحنا رح نتواصل معك بأقرب وقت';
+  String get fillInfoToContactYou =>
+      'عبي بياناتك هان واحنا رح نتواصل معك بأقرب وقت';
 
   @override
   String get forComplaints => 'للشكاوي والإقتراحات';
 
   @override
-  String get fillComplaintToContactYou => 'عبي شكوتك او اقتراحك هان واحنا رح نتواصل معك بأقرب وقت';
+  String get fillComplaintToContactYou =>
+      'عبي شكوتك او اقتراحك هان واحنا رح نتواصل معك بأقرب وقت';
 
   @override
   String get title => 'الموضوع';
@@ -353,13 +362,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next => 'التالي';
 
   @override
-  String get introDes0 => 'استعد لتجربة مثالية في طلب الخدمات من المهنيين والفنيين بكل بساطة وبضغطة زر. تصفح المهنيين حسب التصنيفات وتحقق من خبرات ومهارات كل مهني وتقييماته التي حصل عليها من خلالنا';
+  String get introDes0 =>
+      'استعد لتجربة مثالية في طلب الخدمات من المهنيين والفنيين بكل بساطة وبضغطة زر. تصفح المهنيين حسب التصنيفات وتحقق من خبرات ومهارات كل مهني وتقييماته التي حصل عليها من خلالنا';
 
   @override
-  String get introDes1 => 'مطاعم، متاجر ، منشآت تجارية وخدمية جميعها تجدها في مكان واحد فقط سوق نشمي . ابحث وتصفح بكل بساطة حسب الأقسام والمناطق';
+  String get introDes1 =>
+      'مطاعم، متاجر ، منشآت تجارية وخدمية جميعها تجدها في مكان واحد فقط سوق نشمي . ابحث وتصفح بكل بساطة حسب الأقسام والمناطق';
 
   @override
-  String get introDes2 => 'ابحث من اي مكان في المملكة الأردنية الهاشمية عن اي خدمة او منشئة تحتاجها داخل المملكة الأردنية الهاشمية بكل بساطة.';
+  String get introDes2 =>
+      'ابحث من اي مكان في المملكة الأردنية الهاشمية عن اي خدمة او منشئة تحتاجها داخل المملكة الأردنية الهاشمية بكل بساطة.';
 
   @override
   String get skip => 'تخطي';
@@ -371,7 +383,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
-  String get requireRecentLogin => 'هذه العملية حساسة وتتطلب مصادقة حديثة. قم بتسجيل الدخول مرة أخرى قبل إعادة محاولة هذا الطلب.';
+  String get requireRecentLogin =>
+      'هذه العملية حساسة وتتطلب مصادقة حديثة. قم بتسجيل الدخول مرة أخرى قبل إعادة محاولة هذا الطلب.';
 
   @override
   String get deleteAccountSuccess => 'تم حذف حسابك بنجاح.';
@@ -447,7 +460,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationAccess => 'السماح بالوصول للموقع';
 
   @override
-  String get locationAccessBody => 'يرجى اعطاء صلاحية بالوصول إلى الموقع لنتمكن من عرض المحلات الأقرب منك';
+  String get locationAccessBody =>
+      'يرجى اعطاء صلاحية بالوصول إلى الموقع لنتمكن من عرض المحلات الأقرب منك';
 
   @override
   String get allow => 'السماح';
@@ -483,7 +497,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteAccountTitle => 'حذف الحساب';
 
   @override
-  String get deleteAccountBody => 'هل أنت متأكد أنك تريد حذف حسابك ؟\nسيتم حذف جميع بياناتك.';
+  String get deleteAccountBody =>
+      'هل أنت متأكد أنك تريد حذف حسابك ؟\nسيتم حذف جميع بياناتك.';
 
   @override
   String get belNashmi => 'بالنشمي/ة';
@@ -575,13 +590,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkYourPhone => 'تحقق من هاتفك';
 
   @override
-  String get checkPhoneLabel => 'تم إرسال رمز تحقق OTP إلى هاتفك من خلال واتساب يرجى ادخال الرمز المستلم لتسجيل الدخول';
+  String get checkPhoneLabel =>
+      'تم إرسال رمز تحقق OTP إلى هاتفك من خلال واتساب يرجى ادخال الرمز المستلم لتسجيل الدخول';
 
   @override
   String get congrats => 'تهانينا';
 
   @override
-  String get congratsText => 'تم تفعيل الحساب بنجاح، يمكنك الآن تصفح التطبيق واستخدام كافة المزايا دون حدود.';
+  String get congratsText =>
+      'تم تفعيل الحساب بنجاح، يمكنك الآن تصفح التطبيق واستخدام كافة المزايا دون حدود.';
 
   @override
   String get providerName => 'يرجى تزويدنا بإسمك';
@@ -590,37 +607,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get assistanceTitle => 'مرحباً بك في مساعدك القانوني';
 
   @override
-  String get assistanceBody => 'أنا هنا لمساعدتك في الإجابة على أي أسئلة أو استفسارات قانونية. ابدأ المحادثة للحصول على المساعدة التي تحتاجها!';
+  String get assistanceBody =>
+      'أنا هنا لمساعدتك في الإجابة على أي أسئلة أو استفسارات قانونية. ابدأ المحادثة للحصول على المساعدة التي تحتاجها!';
 
   @override
   String get intro1Title => 'مرحبًا بك في الدرع القانوني';
 
   @override
-  String get intro1Body => 'دليلك القانوني الشامل للحج والعمرة، لنضمن لك رحلة آمنة ومطمئنة';
+  String get intro1Body =>
+      'دليلك القانوني الشامل للحج والعمرة، لنضمن لك رحلة آمنة ومطمئنة';
 
   @override
   String get intro2Title => 'تعرف على القوانين والأنظمة';
 
   @override
-  String get intro2Body => 'اكتشف جميع القوانين واللوائح المنظمة للحج والعمرة بسهولة في مكان واحد';
+  String get intro2Body =>
+      'اكتشف جميع القوانين واللوائح المنظمة للحج والعمرة بسهولة في مكان واحد';
 
   @override
   String get intro3Title => 'احصل على تأمين قانوني';
 
   @override
-  String get intro3Body => 'اطلب تأمينًا قانونيًا مصممًا خصيصًا لضمان حقوقك أثناء أداء الحج والعمرة';
+  String get intro3Body =>
+      'اطلب تأمينًا قانونيًا مصممًا خصيصًا لضمان حقوقك أثناء أداء الحج والعمرة';
 
   @override
   String get intro4Title => 'استفساراتك القانونية بخطوة واحدة';
 
   @override
-  String get intro4Body => 'تواصل مع الذكاء الاصطناعي الذي تم بناءه خصيصاً لتحصل على إجابات دقيقة وفورية لاستفساراتك القانونية المتعلقة بالحج والعمرة.';
+  String get intro4Body =>
+      'تواصل مع الذكاء الاصطناعي الذي تم بناءه خصيصاً لتحصل على إجابات دقيقة وفورية لاستفساراتك القانونية المتعلقة بالحج والعمرة.';
 
   @override
   String get intro5Title => 'اختر بحكمة';
 
   @override
-  String get intro5Body => 'تعرف على الشركات المعتمدة رسميًا لتقديم خدمات ورحلات الحج والعمرة الموثوقة ابدأ رحلتك بثقة وأمان مع الدرع القانوني.';
+  String get intro5Body =>
+      'تعرف على الشركات المعتمدة رسميًا لتقديم خدمات ورحلات الحج والعمرة الموثوقة ابدأ رحلتك بثقة وأمان مع الدرع القانوني.';
 
   @override
   String get aiHint => 'تحدث مع مساعدك القانوني';
@@ -632,13 +655,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyMsgPrompt1 => 'السلام عليكم';
 
   @override
-  String get emptyMsgResponse1 => 'انا مساعدك القانوني الذكي.\nانا هنا لمساعدك في الإجابة على اي سؤال قانوني';
+  String get emptyMsgResponse1 =>
+      'انا مساعدك القانوني الذكي.\nانا هنا لمساعدك في الإجابة على اي سؤال قانوني';
 
   @override
   String get emptyMsgPrompt2 => 'فقدت جواز سفري ، ماذا علي ان افعل ؟';
 
   @override
-  String get emptyMsgResponse2 => 'يجب عليك التوجه إلى اقرب وحده امنيه المتواجده في جميع مناطق ومرافق الحرم ، والإبلاغ عنه فوراً. ';
+  String get emptyMsgResponse2 =>
+      'يجب عليك التوجه إلى اقرب وحده امنيه المتواجده في جميع مناطق ومرافق الحرم ، والإبلاغ عنه فوراً. ';
 
   @override
   String get selectStateAndCity => 'اختر المحافظة والمدينة';
@@ -694,10 +719,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proShieldFeatures => 'المزايا الخاصة بالدرع Pro';
 
   @override
-  String get bookLawyerAppointment => 'إحجز موعد مع محامي قانوني للإجابة على جميع إستفساراتك.';
+  String get bookLawyerAppointment =>
+      'إحجز موعد مع محامي قانوني للإجابة على جميع إستفساراتك.';
 
   @override
-  String get chatWithLawyer => 'دردشة مباشرة مع محامي مختص في أي وقت ودون حدود على مدار الساعة.';
+  String get chatWithLawyer =>
+      'دردشة مباشرة مع محامي مختص في أي وقت ودون حدود على مدار الساعة.';
 
   @override
   String get currentSubscription => 'إشتراكك الحالي';
@@ -708,7 +735,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get noActiveSubscription => 'لا يوجد لديك إشتراك حالياً، ادخل رمز الإشتراك الذي حصلت عليه من الشركة المسؤولة عن حملتك لتفعيل الإشتراك.';
+  String get noActiveSubscription =>
+      'لا يوجد لديك إشتراك حالياً، ادخل رمز الإشتراك الذي حصلت عليه من الشركة المسؤولة عن حملتك لتفعيل الإشتراك.';
 
   @override
   String get provideIdToActivate => 'يرجى تزويدنا برقم الإقامة لتفعيل الإشتراك';
@@ -720,7 +748,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activateSubscription => 'تفعيل الإشتراك';
 
   @override
-  String get codeAlreadyUsed => 'الرقم المدخل مستخدم مسبقاً، يرجى إدخال رمز فعال';
+  String get codeAlreadyUsed =>
+      'الرقم المدخل مستخدم مسبقاً، يرجى إدخال رمز فعال';
 
   @override
   String get codeError => 'يرجى إدخال رمز فعال';
