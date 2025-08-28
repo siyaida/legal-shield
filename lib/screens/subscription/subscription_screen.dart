@@ -41,7 +41,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       callBack: () async {
         final snapshot = await kFirebaseInstant
             .collectionGroup(MyCollections.residencePermits)
-            .where(MyFields.id, isEqualTo: _number)
+            .where(MyFields.id, isEqualTo: _number.trim().toLowerCase())
             .withConverter<ResidenceModel>(
               fromFirestore: (snapshot, _) => ResidenceModel.fromJson(snapshot.data()!),
               toFirestore: (snapshot, _) => snapshot.toJson(),
